@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Responda como quer se sentir, onde vai assistir e o DeveSerIsso indica o filme ou a série certa para hoje — com crítica, nota e onde ler mais." />
+    <link rel="icon" href="https://deveserisso.com.br/blog/wp-content/uploads/2021/02/logo-dsi_laranja_bc-300x300.png" />
+    <link rel="canonical" href="https://deveserisso.com.br/o-que-assistir-hoje/" />
+    <link rel="mcp" href="https://deveserisso.com.br/mcp" />
+    <meta name="webmcp" content="enabled" />
+    <meta http-equiv="origin-trial" content="ApJy1xesSZ0PyoBijab+j6AHQ7EPXYYtP9mLthIw82Uq6aKgKIhN/nTH9IKddwHzS0F38UYoZMhsm93X5S6qjQMAAABleyJvcmlnaW4iOiJodHRwczovL2RldmVzZXJpc3NvLmNvbS5icjo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxNzk0ODczNjAwLCJpc1N1YmRvbWFpbiI6dHJ1ZX0=" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="DeveSerIsso" />
+    <meta property="og:title" content="O que assistir hoje? - DeveSerIsso" />
+    <meta property="og:description" content="Responda como quer se sentir, onde vai assistir e o DeveSerIsso indica o filme ou a série certa para hoje — com crítica, nota e onde ler mais." />
+    <meta property="og:url" content="https://deveserisso.com.br/o-que-assistir-hoje/" />
+    <meta property="og:image" content="https://deveserisso.com.br/blog/wp-content/uploads/2021/02/logo-dsi_laranja_bc-300x300.png" />
+    <meta name="twitter:card" content="summary" />
+    <title>O que assistir hoje? - DeveSerIsso</title>
+    <style>
+      @font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url('https://deveserisso.com.br/blog/wp-content/themes/dsi-magazine/assets/fonts/dm-serif-normal.woff2') format('woff2')}
+      @font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;font-display:swap;src:url('https://deveserisso.com.br/blog/wp-content/themes/dsi-magazine/assets/fonts/dm-serif-italic.woff2') format('woff2')}
+      @font-face{font-family:'Manrope';font-style:normal;font-weight:300 800;font-display:swap;src:url('https://deveserisso.com.br/blog/wp-content/themes/dsi-magazine/assets/fonts/manrope.woff2') format('woff2')}
+    </style>
+    <style>
+      :root{
+        --bg:#f4eee2; --bg2:#ece1cb; --paper:#fffdf7; --ink:#1d1a14; --muted:#6f6250;
+        --line:#ddd0b4; --accent:#bc4a17; --accent-deep:#9c3f14; --gold:#e8a83c;
+        --chip:#f3ecd9; --chip-ink:#4c4232; --shadow:0 10px 30px rgba(60,42,18,.10);
+        color-scheme:light;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#171310; --bg2:#100d0a; --paper:#231d15; --ink:#f3ecdc; --muted:#b8ab93;
+          --line:#3d3424; --accent:#e0682f; --accent-deep:#e0682f; --gold:#e8a83c;
+          --chip:#2b2417; --chip-ink:#e6dcc4; --shadow:0 10px 30px rgba(0,0,0,.45);
+          color-scheme:dark;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+      img{display:block;max-width:100%}
+      a{color:inherit}
+      button,[role="button"],select,input,summary{min-height:2.75rem}
+      .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+      .serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+
+      /* ---------- top bar ---------- */
+      .topbar{border-bottom:1px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:30}
+      .topbar-in{display:flex;align-items:center;gap:20px;padding:10px 0}
+      .brand{font-family:"DM Serif Display",Georgia,serif;font-size:1.45rem;text-decoration:none;letter-spacing:.01em}
+      .brand em{color:var(--accent);font-style:italic}
+      .topnav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+      .topnav a{text-decoration:none;font-size:.86rem;font-weight:700;padding:10px 12px;border-radius:999px;color:var(--muted)}
+      .topnav a:hover{color:var(--ink);background:var(--chip)}
+      @media(max-width:560px){.topnav a{padding:10px 8px;font-size:.8rem}.brand{font-size:1.25rem}}
+
+      /* ---------- hero ---------- */
+      .hero{padding:44px 0 8px}
+      .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+      @media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
+      .kicker{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+      h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(2.6rem,6.5vw,4.3rem);line-height:1.02;margin:0 0 14px}
+      h1 em{font-style:italic;color:var(--accent)}
+      .lede{font-size:1.08rem;color:var(--muted);max-width:34rem;margin:0 0 22px}
+      .quick{display:flex;flex-wrap:wrap;gap:8px}
+      .quick span{width:100%;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:2px}
+      .mood-chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;min-height:2.75rem}
+      .mood-chip:hover{background:var(--ink);color:var(--bg)}
+
+      .pick-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+      .pick-card .ph{position:relative;aspect-ratio:16/9;background:var(--bg2)}
+      .pick-card .ph img{width:100%;height:100%;object-fit:cover}
+      .pick-tag{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--bg);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:6px}
+      .nota{position:absolute;bottom:12px;right:12px;background:var(--gold);color:#221a08;font-weight:800;font-size:.95rem;padding:6px 11px;border-radius:8px;display:flex;align-items:center;gap:5px}
+      .pick-body{padding:18px 20px 20px}
+      .pick-body h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.7rem;line-height:1.1;margin:0 0 6px}
+      .meta{font-size:.85rem;color:var(--muted);font-weight:600;display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:10px}
+      .sinopse{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+      .genres{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+      .genres i{font-style:normal;font-size:.75rem;font-weight:700;background:var(--chip);color:var(--chip-ink);padding:5px 10px;border-radius:999px}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;padding:12px 22px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;min-height:3rem}
+      .btn:hover{background:var(--accent-deep)}
+      .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+      .btn.ghost:hover{background:var(--ink);color:var(--bg)}
+      .btn.small{padding:9px 16px;min-height:2.6rem;font-size:.88rem}
+
+      /* ---------- sections ---------- */
+      section{padding:38px 0}
+      .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+      .sec-head h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3.6vw,2.3rem);margin:0}
+      .sec-head .rule{flex:1;height:1px;background:var(--ink);opacity:.55}
+      .sec-sub{color:var(--muted);margin:0 0 22px;max-width:44rem}
+
+      /* ---------- finder ---------- */
+      .finder{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+      @media(max-width:560px){.finder{padding:18px 16px}}
+      .fgroup{margin-bottom:20px}
+      .fgroup>span{display:block;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+      .pills{display:flex;flex-wrap:wrap;gap:8px}
+      .pill{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;min-height:2.75rem}
+      .pill:hover{border-color:var(--ink)}
+      .pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+      .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      @media(max-width:640px){.frow{grid-template-columns:1fr}}
+      .frow label{display:block;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+      select,input[type="search"],input[type="text"]{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;min-height:3rem}
+      select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+      .finder-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+      .status{font-size:.88rem;color:var(--muted);margin:14px 0 0;min-height:1.3em}
+      .status.err{color:var(--accent);font-weight:700}
+
+      /* ---------- result cards ---------- */
+      .results{margin-top:26px}
+      .feat{display:grid;grid-template-columns:1.1fr .9fr;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+      @media(max-width:760px){.feat{grid-template-columns:1fr}}
+      .feat .ph{position:relative;min-height:240px;background:var(--bg2)}
+      .feat .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .feat-body{padding:22px}
+      .feat-body h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.9rem;line-height:1.08;margin:0 0 6px}
+      .why{display:inline-block;background:var(--gold);color:#221a08;font-weight:800;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:6px;margin-bottom:12px}
+      .people{font-size:.88rem;color:var(--muted);margin:0 0 4px}
+      .people b{color:var(--ink)}
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:18px}
+      .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+      .card .ph{position:relative;aspect-ratio:16/9;background:var(--bg2)}
+      .card .ph img{width:100%;height:100%;object-fit:cover}
+      .card .nota{font-size:.85rem;padding:4px 9px;bottom:8px;right:8px}
+      .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+      .card-body h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.28rem;line-height:1.12;margin:0}
+      .card-body .sinopse{font-size:.88rem;margin:0}
+      .card-body .foot{margin-top:auto;padding-top:8px}
+      .card-link{font-weight:800;font-size:.9rem;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:6px 0;min-height:2.25rem}
+      .card-link:hover{text-decoration:underline}
+      .skeleton{border-radius:12px;background:linear-gradient(100deg,var(--bg2) 40%,var(--chip) 50%,var(--bg2) 60%);background-size:200% 100%;animation:sh 1.2s infinite;min-height:180px}
+      @keyframes sh{to{background-position:-200% 0}}
+      @media (prefers-reduced-motion: reduce){.skeleton{animation:none}html{scroll-behavior:auto}}
+
+      /* ---------- search / recent ---------- */
+      .searchbar{display:flex;gap:10px;flex-wrap:wrap}
+      .searchbar input{flex:1 1 260px}
+      .article-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:20px}
+      .article{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+      .article:hover{border-color:var(--ink)}
+      .article h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.22rem;line-height:1.15;margin:0}
+      .article p{color:var(--muted);font-size:.88rem;margin:0}
+      .article time{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.05em;text-transform:uppercase}
+      .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+      .cats a{text-decoration:none;background:var(--chip);color:var(--chip-ink);font-weight:700;font-size:.88rem;padding:10px 16px;border-radius:999px;min-height:2.75rem;display:inline-flex;align-items:center}
+      .cats a:hover{background:var(--ink);color:var(--bg)}
+      .cats small{opacity:.7;font-weight:600}
+
+      /* ---------- IA section ---------- */
+      .ia-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+      .ia-card{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px}
+      .ia-card h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.4rem;margin:0 0 8px}
+      .ia-card p{color:inherit;opacity:.82;font-size:.92rem;margin:0 0 14px}
+      .codebox{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}
+      .codebox code{flex:1;background:rgba(127,127,127,.18);border:1px solid rgba(127,127,127,.35);border-radius:8px;padding:10px 12px;font-size:.8rem;word-break:break-all;display:flex;align-items:center;font-family:ui-monospace,Menlo,monospace}
+      .copy-btn{flex:none;background:var(--gold);color:#221a08;border:none;border-radius:8px;font:inherit;font-weight:800;font-size:.85rem;padding:10px 14px;cursor:pointer;min-height:2.75rem}
+      .ia-card a.ext{color:var(--gold);font-weight:800;text-decoration:none;display:inline-flex;padding:6px 0;min-height:2.25rem;align-items:center}
+      .ia-card a.ext:hover{text-decoration:underline}
+
+      footer{border-top:1px solid var(--ink);margin-top:20px;padding:26px 0 40px}
+      .foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline}
+      .foot-in p{color:var(--muted);font-size:.9rem;margin:0}
+      .foot-in nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+      .foot-in nav a{font-weight:700;font-size:.9rem;text-decoration:none;padding:8px 0;min-height:2.25rem;display:inline-flex;align-items:center}
+      .foot-in nav a:hover{color:var(--accent)}
+      .empty{border:1.5px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--muted);font-weight:600;margin-top:20px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="https://deveserisso.com.br" target="_blank" rel="noopener">Deve<em>Ser</em>Isso</a>
+        <nav class="topnav" aria-label="Navegação">
+          <a href="#encontrar">Encontrar</a>
+          <a href="#buscar">Buscar</a>
+          <a href="#recentes">Recentes</a>
+          <a href="#ia">Para sua IA</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="kicker">Guia de filmes e séries · DeveSerIsso</p>
+            <h1>O que assistir <em>hoje?</em></h1>
+            <p class="lede">Nada de rolar o catálogo por 40 minutos. Diga como você quer se sentir e onde vai assistir — a gente indica, com nota, sinopse e a crítica completa no DeveSerIsso.</p>
+            <div class="quick">
+              <span>Comece pelo seu humor:</span>
+              <button class="mood-chip" data-mood="rir" type="button">Quero rir 😄</button>
+              <button class="mood-chip" data-mood="medo" type="button">Quero tensão 😱</button>
+              <button class="mood-chip" data-mood="chorar" type="button">Pode me fazer chorar 🥲</button>
+              <button class="mood-chip" data-mood="adrenalina" type="button">Adrenalina pura 🔥</button>
+              <button class="mood-chip" data-mood="paixao" type="button">Clima de romance 💘</button>
+            </div>
+          </div>
+          <article class="pick-card" id="dailyPick" aria-label="Escolha do dia"></article>
+        </div>
+      </div>
+
+      <!-- FINDER -->
+      <section id="encontrar">
+        <div class="wrap">
+          <div class="sec-head"><h2 class="serif">Monte sua noite</h2><div class="rule"></div></div>
+          <p class="sec-sub">Combine os filtros do seu jeito — pode deixar qualquer um em “tanto faz”. A indicação vem do catálogo de críticas do DeveSerIsso.</p>
+
+          <form class="finder" id="finderForm">
+            <div class="fgroup" data-group="emocao">
+              <span>Como você quer se sentir?</span>
+              <div class="pills">
+                <button type="button" class="pill" data-value="" aria-pressed="true">Tanto faz</button>
+                <button type="button" class="pill" data-value="rir" aria-pressed="false">Rir</button>
+                <button type="button" class="pill" data-value="medo" aria-pressed="false">Ter medo</button>
+                <button type="button" class="pill" data-value="chorar" aria-pressed="false">Chorar</button>
+                <button type="button" class="pill" data-value="adrenalina" aria-pressed="false">Adrenalina</button>
+                <button type="button" class="pill" data-value="paixao" aria-pressed="false">Me apaixonar</button>
+              </div>
+            </div>
+
+            <div class="fgroup" data-group="plataforma">
+              <span>Onde vai assistir?</span>
+              <div class="pills">
+                <button type="button" class="pill" data-value="" aria-pressed="true">Tanto faz</button>
+                <button type="button" class="pill" data-value="netflix" aria-pressed="false">Netflix</button>
+                <button type="button" class="pill" data-value="amazon-prime" aria-pressed="false">Prime Video</button>
+                <button type="button" class="pill" data-value="disney" aria-pressed="false">Disney+</button>
+                <button type="button" class="pill" data-value="globoplay" aria-pressed="false">Globoplay</button>
+                <button type="button" class="pill" data-value="telecine" aria-pressed="false">Telecine</button>
+              </div>
+            </div>
+
+            <div class="fgroup" data-group="tipo">
+              <span>Filme ou série?</span>
+              <div class="pills">
+                <button type="button" class="pill" data-value="" aria-pressed="true">Tanto faz</button>
+                <button type="button" class="pill" data-value="filme" aria-pressed="false">Filme</button>
+                <button type="button" class="pill" data-value="serie" aria-pressed="false">Série</button>
+              </div>
+            </div>
+
+            <div class="frow">
+              <div>
+                <label for="generoSel">Gênero</label>
+                <select id="generoSel">
+                  <option value="">Tanto faz</option>
+                  <option>Ação</option><option>Animação</option><option>Aventura</option>
+                  <option>Biografia</option><option>Comédia</option><option>Crime</option>
+                  <option>Documentário</option><option>Drama</option><option>Família</option>
+                  <option>Fantasia</option><option>Ficção Científica</option><option>Guerra</option>
+                  <option>Mistério</option><option>Musical</option><option>Romance</option>
+                  <option>Suspense</option><option>Terror</option>
+                </select>
+              </div>
+              <div>
+                <label for="qInput">Um ator, diretor ou filme parecido…</label>
+                <input type="text" id="qInput" placeholder="Ex.: Keanu Reeves, Nolan, Matrix…" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="fgroup" data-group="fatos" style="margin-top:20px">
+              <span>Baseado em fatos reais?</span>
+              <div class="pills">
+                <button type="button" class="pill" data-value="" aria-pressed="true">Tanto faz</button>
+                <button type="button" class="pill" data-value="sim" aria-pressed="false">Sim, prefiro história real</button>
+                <button type="button" class="pill" data-value="nao" aria-pressed="false">Melhor ficção</button>
+              </div>
+            </div>
+
+            <div class="finder-actions">
+              <button class="btn" type="submit" id="goBtn">🎬 Encontrar minha recomendação</button>
+              <button class="btn ghost" type="button" id="surpriseBtn">🎲 Surpreenda-me</button>
+            </div>
+            <p class="status" id="statusLine" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="results" id="results" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- SEARCH -->
+      <section id="buscar" style="padding-top:6px">
+        <div class="wrap">
+          <div class="sec-head"><h2 class="serif">Já tem algo em mente?</h2><div class="rule"></div></div>
+          <p class="sec-sub">Busque por um título, ator ou tema e veja o que o DeveSerIsso já publicou sobre isso — críticas, listas e onde assistir.</p>
+          <form class="searchbar" id="searchForm">
+            <input type="search" id="searchInput" placeholder="Ex.: terror, Adam Sandler, animes de luta…" aria-label="Buscar no DeveSerIsso" />
+            <button class="btn" type="submit">Buscar no site</button>
+          </form>
+          <div id="searchResults"></div>
+        </div>
+      </section>
+
+      <!-- RECENT -->
+      <section id="recentes" style="padding-top:6px">
+        <div class="wrap">
+          <div class="sec-head"><h2 class="serif">Publicado recentemente</h2><div class="rule"></div></div>
+          <p class="sec-sub">As críticas e listas mais novas do DeveSerIsso, para quem quer algo fresquinho.</p>
+          <div class="article-list" id="recentList"></div>
+          <div class="cats" id="catList" aria-label="Categorias do site"></div>
+        </div>
+      </section>
+
+      <!-- IA -->
+      <section id="ia" style="padding-top:6px">
+        <div class="wrap">
+          <div class="sec-head"><h2 class="serif">Leve o DeveSerIsso para a sua IA</h2><div class="rule"></div></div>
+          <p class="sec-sub">O DeveSerIsso é aberto para agentes: qualquer pessoa pode conectar o site ao Muse, ChatGPT ou outra IA e pedir recomendações direto do nosso catálogo. É grátis e não precisa de cadastro.</p>
+          <div class="ia-grid">
+            <div class="ia-card">
+              <h3>Servidor MCP</h3>
+              <p>Cole este endereço nas configurações de MCP da sua IA para ela buscar críticas, a recomendação do dia e a filmografia direto no DeveSerIsso:</p>
+              <div class="codebox"><code>https://deveserisso.com.br/mcp</code><button class="copy-btn" type="button" data-copy="https://deveserisso.com.br/mcp">Copiar</button></div>
+              <a class="ext" href="https://deveserisso.com.br/.well-known/mcp.json" target="_blank" rel="noopener">Ver o manifesto MCP →</a>
+            </div>
+            <div class="ia-card">
+              <h3>API pública</h3>
+              <p>API REST de leitura — busca, artigos recentes e categorias, sem autenticação. Base:</p>
+              <div class="codebox"><code>https://deveserisso.com.br/wp-json/webmcp/v1/</code><button class="copy-btn" type="button" data-copy="https://deveserisso.com.br/wp-json/webmcp/v1/">Copiar</button></div>
+              <a class="ext" href="https://deveserisso.com.br/openapi.json" target="_blank" rel="noopener">Ver a especificação OpenAPI →</a>
+            </div>
+            <div class="ia-card">
+              <h3>Para desenvolvedores</h3>
+              <p>O guia completo de integração — MCP, API, conteúdo em Markdown e o arquivo <i>llms.txt</i> que descreve o site para agentes:</p>
+              <div class="codebox"><code>https://deveserisso.com.br/llms.txt</code><button class="copy-btn" type="button" data-copy="https://deveserisso.com.br/llms.txt">Copiar</button></div>
+              <a class="ext" href="https://deveserisso.com.br/desenvolvedores/" target="_blank" rel="noopener">Abrir a página de desenvolvedores →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-in">
+        <p><b class="serif" style="font-size:1.1rem;color:var(--ink)">DeveSerIsso</b> · Filmes, séries, trailers e programação da TV — recomendações em português, feitas por gente que assiste.</p>
+        <nav>
+          <a href="https://deveserisso.com.br/filmes/" target="_blank" rel="noopener">Filmes</a>
+          <a href="https://deveserisso.com.br/series/" target="_blank" rel="noopener">Séries</a>
+          <a href="https://deveserisso.com.br/sobre/" target="_blank" rel="noopener">Sobre</a>
+          <a href="https://deveserisso.com.br" target="_blank" rel="noopener">deveserisso.com.br</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      "use strict";
+      var API_REC = "https://deveserisso.com.br/wp-json/dsi/v1/recomendar-filme";
+      var API_BASE = "https://deveserisso.com.br/wp-json/webmcp/v1/tools/";
+      var BAKED = [{"id":70845,"t":"Lado a Lado","to":null,"tipo":"filme","ano":"1998","g":["Drama","Comédia"],"emo":["chorar"],"nota":9.1,"sin":"Uma fotógrafa faz de tudo pra conquistar os filhos do noivo, enfrentando a resistência natural da mãe biológica das crianças, até um diagnóstico inesperado mudar completamente as prioridades das duas …","el":["Julia Roberts","Susan Sarandon","Ed Harris","Jena Malone"],"dir":["Chris Columbus"],"class":"12","fatos":null,"link":"https://deveserisso.com.br/filme-lado-a-lado-e-bom-onde-assistir-trailer-sinopse-e-muito-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2022/02/filme-lado-a-lado-768x432.jpg"},{"id":55624,"t":"Amor Assombrado","to":null,"tipo":"filme","ano":"2019","g":["Drama"],"emo":[],"nota":9,"sin":"A protagonista escreve contos e aos poucos perde a fronteira entre o que é ficção e o que é vida real, misturando os dois de um jeito cada vez mais perturbador. O drama nacional aposta no mistério psi…","el":["Vanessa Gerbelli","Carmo Dalla Vecchia","Guilherme Prates","Carolina Oliveira"],"dir":["Wagner de Assis"],"class":null,"fatos":null,"link":"https://deveserisso.com.br/amor-assombrado-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2019/10/amor-assombrado-1024x576.jpg"},{"id":63966,"t":"Demon Slayer","to":null,"tipo":"filme","ano":"2020","g":["Animação","Ação","Fantasia"],"emo":[],"nota":8.8,"sin":"Tanjiro embarca no Trem Infinito pra enfrentar o demônio Enmu, e o primeiro trailer do filme já deixa claro que a sequência direta da primeira temporada não vai economizar em ação. A saga sobre o garo…","el":["Natsuki Hanae","Akari Kito","Hiro Shimono","Yoshitsugu Matsuoka"],"dir":["外崎春雄"],"class":"14","fatos":null,"link":"https://deveserisso.com.br/demon-slayer-veja-o-trailer-do-filme-que-continua-a-primeira-temporada-do-anime/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/08/demon-slayer-1024x460.jpg"},{"id":64256,"t":"Rick e Morty","to":null,"tipo":"serie","ano":"2013","g":["Animação","Comédia","Sci-Fi & Fantasy","Action & Adventure"],"emo":[],"nota":8.7,"sin":"Uma família disfuncional embarca em aventuras interdimensionais puxadas pelo avô cientista mais irresponsável da TV, arrastando os netos para o caos junto. Justin Roiland empresta a voz caótica que fa…","el":["Chris Parnell","Spencer Grammer","Sarah Chalke","Ian Cardoni"],"dir":["Dan Harmon","Justin Roiland"],"class":"16","fatos":null,"link":"https://deveserisso.com.br/rick-and-morty-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2018/07/rick-and-morty.jpg"},{"id":62663,"t":"Kasanova","to":null,"tipo":"filme","ano":"2019","g":["Drama"],"emo":[],"nota":8.7,"sin":"Uma comédia romântica nigeriana que passeia por vários tipos de relacionamento, do familiar ao afetivo, sem perder a leveza. Boa oportunidade pra quem quer conhecer mais da cinematografia nigeriana se…","el":["Toyin Abraham","Ruby Akubueze","Yomi Alvin","Ireti Doyle"],"dir":["Asurf Oluseyi"],"class":null,"fatos":null,"link":"https://deveserisso.com.br/kasanova-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/06/kasanova-1024x576.jpg"},{"id":60957,"t":"Família Soprano","to":null,"tipo":"serie","ano":"1999","g":["Crime","Drama"],"emo":[],"nota":8.7,"sin":"Um chefão da máfia de Nova Jersey tenta equilibrar os negócios sujos da família com os problemas bem mais banais de qualquer família comum, terapia inclusa. Se você é fã de O Poderoso Chefão e clássic…","el":["James Gandolfini","Edie Falco","Jamie-Lynn Sigler","Robert Iler"],"dir":["David Chase"],"class":"18","fatos":null,"link":"https://deveserisso.com.br/os-sopranos-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/05/os-sopranos-1024x576.jpg"},{"id":58729,"t":"Better Call Saul","to":null,"tipo":"serie","ano":"2015","g":["Crime","Drama"],"emo":[],"nota":8.7,"sin":"Antes de virar o advogado picareta que roubou a cena em Breaking Bad, Jimmy McGill só queria um lugar ao sol longe da sombra do irmão mais velho. Bob Odenkirk entrega uma atuação tão boa que dá pra as…","el":["Bob Odenkirk","Jonathan Banks","Rhea Seehorn","Tony Dalton"],"dir":["Vince Gilligan","Peter Gould"],"class":"18","fatos":null,"link":"https://deveserisso.com.br/better-call-saul/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2018/08/better-call-saul-capa.jpg"},{"id":76880,"t":"A Lista de Schindler","to":"Schindler's List","tipo":"filme","ano":"1993","g":["Drama histórico","Guerra"],"emo":["chorar"],"nota":8.6,"sin":"Steven Spielberg reconta a história real de Oskar Schindler, um empresário alemão que começou motivado pelo lucro e acabou arriscando tudo para salvar mais de mil judeus do extermínio nazista. Filmado…","el":["Liam Neeson","Ben Kingsley","Ralph Fiennes"],"dir":["Steven Spielberg"],"class":"14","fatos":true,"link":"https://deveserisso.com.br/a-lista-de-schindler/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2026/04/filme-a-Lista_de_Schindler-768x512.jpg"},{"id":61070,"t":"Hospital Playlist","to":null,"tipo":"serie","ano":"2020","g":["Drama","Comédia"],"emo":[],"nota":8.6,"sin":"Cinco amigos de faculdade viram médicos no mesmo hospital e dividem tanto o plantão quanto os dramas e alegrias do dia a dia. O dorama equilibra humor e emoção com uma leveza rara, ótima opção para qu…","el":["Cho Jung-seok","유연석","Jung Kyung Ho","김대명"],"dir":["이우정","신원호"],"class":"12","fatos":null,"link":"https://deveserisso.com.br/hospital-playlist-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/05/hospital-playlist-1024x576.png"},{"id":57228,"t":"HAIKYU!!","to":null,"tipo":"serie","ano":"2014","g":["Animação","Comédia","Drama"],"emo":[],"nota":8.6,"sin":"A quarta temporada de Haikyuu!! chega trazendo de volta a jornada de Hinata Shouyo tentando virar uma lenda do vôlei, mesmo sendo mais baixo que praticamente todo mundo em quadra. Com trilha sonora no…","el":["Ayumu Murase","Kaito Ishikawa"],"dir":[],"class":"10","fatos":null,"link":"https://deveserisso.com.br/haikyuu-melhor-anime-esportivo-ganha-trailer-da-4a-temporada/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/01/haikyuu-anime--1024x535.jpeg"},{"id":47585,"t":"O Poderoso Chefão: Parte II","to":null,"tipo":"filme","ano":"1974","g":["Drama","Crime"],"emo":[],"nota":8.6,"sin":"A saga Corleone se divide entre o passado de Vito construindo seu império na Little Italy e o presente de Michael afundando cada vez mais na paranoia do poder. Al Pacino e Robert De Niro entregam atua…","el":["Al Pacino","Robert Duvall","Diane Keaton","Robert De Niro"],"dir":["Francis Ford Coppola"],"class":"14","fatos":null,"link":"https://deveserisso.com.br/o-poderoso-chefao-parte-ii-trailer-legendado-elenco-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2022/02/poderoso-chefao-2-768x598.jpeg"},{"id":58648,"t":"My Hero Academia: Heroes Rising","to":null,"tipo":"filme","ano":"2019","g":["Animação","Ação","Fantasia","Aventura"],"emo":[],"nota":8.6,"sin":"O segundo filme de My Hero Academia ganha um trailer inédito mostrando os alunos da U.A. enfrentando os vilões Nine, Slice, Chimera e Mummy sem qualquer supervisão profissional por perto. Já estreou n…","el":["Daiki Yamashita","Nobuhiko Okamoto","井上芳雄","今田美桜"],"dir":["長崎健司"],"class":"12","fatos":null,"link":"https://deveserisso.com.br/boku-no-hero-my-hero-academia-heroes-rising-ganha-trailer-inedito/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/02/my-hero-academia-heroes-rising-1024x536.jpeg"},{"id":67818,"t":"Batman: O Cavaleiro das Trevas","to":"The Dark Knight","tipo":"filme","ano":"2008","g":["Ação","Crime","Drama"],"emo":["adrenalina","medo"],"nota":8.5,"sin":"Com a cidade de Gotham relativamente sob controle, um jovem criminoso anárquico conhecido como Coringa decide instaurar o caos completo e testa Batman como nunca antes. Heath Ledger entrega uma atuaçã…","el":["Christian Bale","Heath Ledger","Aaron Eckhart","Michael Caine"],"dir":["Christopher Nolan"],"class":"12","fatos":false,"link":"https://deveserisso.com.br/batman-o-cavaleiro-das-trevas-e-bom-e-vale-a-pena-assistir-filmes-parecidos-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2021/04/batman-o-cavaleiro-das-trevas-768x432.jpg"},{"id":57260,"t":"The Good Doctor","to":null,"tipo":"serie","ano":"2017","g":["Drama"],"emo":["chorar"],"nota":8.5,"sin":"Um jovem cirurgião com autismo e savantismo enfrenta o preconceito dos colegas enquanto prova, caso a caso, que seu jeito diferente de enxergar a medicina pode salvar vidas que ninguém mais consegue. …","el":["Freddie Highmore","Nicholas Gonzalez","Antonia Thomas","Richard Schiff"],"dir":["David Shore"],"class":"12","fatos":null,"link":"https://deveserisso.com.br/the-good-doctor-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2017/11/the-good-doctor-serie-abc.jpg"},{"id":61406,"t":"The Umbrella Academy","to":null,"tipo":"serie","ano":"2019","g":["Ação","Ficção científica"],"emo":["adrenalina"],"nota":8.5,"sin":"Sete crianças nascidas misteriosamente no mesmo dia são adotadas por um milionário excêntrico e treinadas desde cedo para salvar o mundo do apocalipse, só que ninguém avisou que crescer juntos ia ser …","el":["Elliot Page","Tom Hopper","David Castañeda","Emmy Raver-Lampman"],"dir":["Steve Blackman"],"class":"16","fatos":null,"link":"https://deveserisso.com.br/the-umbrella-academy-netflix-apresenta-video-de-lancamento-e-data-da-nova-temporada/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2018/12/umbrella-academy.jpg"},{"id":65406,"t":"Malcolm & Marie","to":null,"tipo":"filme","ano":"2021","g":["Drama","Romance"],"emo":["paixao"],"nota":8.5,"sin":"Malcolm &amp; Marie foi gravado durante a pandemia e será distribuído globalmente pela Netflix, ainda sem data de estreia confirmada.","el":["Zendaya","John David Washington"],"dir":["Sam Levinson"],"class":"14","fatos":null,"link":"https://deveserisso.com.br/netflix-compra-malcolm-e-marie-filme-zendaya-john-david-washington/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/09/malcolm-and-marie-1024x538.jpg"},{"id":64220,"t":"Tudo Bem Não Ser Normal","to":null,"tipo":"serie","ano":"2020","g":["Drama","Comédia"],"emo":[],"nota":8.5,"sin":"Com um visual que lembra Tim Burton e um quê de Estranho Mundo de Jack, o dorama coreano é um presente pra quem gosta de histórias sensíveis contadas com cuidado. Soo-hyun Kim entrega atuação primoros…","el":["Kim Soo-hyun","서예지","Oh Jung-se","박규영"],"dir":["박신우","조용"],"class":"12","fatos":null,"link":"https://deveserisso.com.br/tudo-bem-nao-ser-normal-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/08/tudo-bem-nao-ser-normal-1024x702.jpg"},{"id":58436,"t":"Naruto Shippuden","to":null,"tipo":"serie","ano":"2007","g":["Animação","Action & Adventure","Sci-Fi & Fantasy"],"emo":[],"nota":8.5,"sin":"Por trás da máscara enigmática de Tobi está Obito Uchiha, um dos personagens mais trágicos de Naruto Shippuden, que conseguiu enganar até os próprios aliados dentro da Akatsuki. A matéria reconstrói c…","el":["竹内順子","Noriaki Sugiyama","中村千絵","Kazuhiko Inoue"],"dir":[],"class":"14","fatos":null,"link":"https://deveserisso.com.br/naruto-shippuden-quem-conhecia-a-identidade-de-tobi-no-anime/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/02/tobi-naruto-1024x576.png"},{"id":59502,"t":"Black Clover","to":null,"tipo":"serie","ano":"2017","g":["Animação","Action & Adventure","Sci-Fi & Fantasy"],"emo":[],"nota":8.5,"sin":"No capítulo mais recente do mangá, o capitão Yami mostra que a diferença de poder entre ele e seus subordinados ainda é gigantesca, resistindo a uma técnica de gravidade e estreando um golpe novo em c…","el":["Gakuto Kajiwara","Nobunaga Shimazaki","優木かな","Junichi Suwabe"],"dir":[],"class":"14","fatos":null,"link":"https://deveserisso.com.br/black-clover-novo-capitulo-do-manga-mostra-yami-ainda-mais-poderoso/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/03/black-clover-manga-245.jpg"},{"id":57413,"t":"Sherlock","to":null,"tipo":"serie","ano":"2010","g":["Crime","Drama","Mistério"],"emo":[],"nota":8.5,"sin":"Um detetive genial e um pouco insuportável resolve os casos mais intrincados de Londres ao lado de um parceiro que serve tanto de conselheiro quanto de saco de pancadas paciente. Benedict Cumberbatch …","el":["Benedict Cumberbatch","Martin Freeman"],"dir":["Mark Gatiss","Steven Moffat"],"class":"14","fatos":null,"link":"https://deveserisso.com.br/sherlock-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/01/sherlock-1024x576.jpg"},{"id":46450,"t":"Forrest Gump: O Contador de Histórias","to":null,"tipo":"filme","ano":"1994","g":["Comédia","Drama","Romance"],"emo":[],"nota":8.5,"sin":"Forrest não é o cara mais esperto da sala, mas atravessa décadas de história americana rindo mais que qualquer um. Tom Hanks faz parecer fácil carregar um filme inteiro com uma caixa de chocolates e u…","el":["Tom Hanks","Robin Wright","Gary Sinise","Sally Field"],"dir":["Robert Zemeckis"],"class":"14","fatos":null,"link":"https://deveserisso.com.br/forrest-gump-trailer-curiosidades-sinopse-e-tudo-mais-sobre-o-filme/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2018/12/forrest-gump.png"},{"id":64434,"t":"The Boys","to":null,"tipo":"serie","ano":"2019","g":["Ação","Ficção Científica"],"emo":["adrenalina","medo"],"nota":8.4,"sin":"Jensen Ackles troca os caçadores de monstros de Supernatural pelo grupo de super-heróis moralmente duvidosos de The Boys, assumindo o papel do poderoso Soldier Boy. A escalação promete turbinar ainda …","el":["Karl Urban","Jack Quaid","Antony Starr","Erin Moriarty"],"dir":["Eric Kripke"],"class":"18","fatos":null,"link":"https://deveserisso.com.br/jensen-ackles-de-supernatural-confirmado-em-the-boys/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/08/jensen-ackles-supernatural-the-boys-1024x576.jpg"},{"id":69812,"t":"Rebelde","to":null,"tipo":"serie","ano":"2022","g":["Drama","Musical","Romance"],"emo":["paixao"],"nota":8.4,"sin":"O remake segue um grupo de estudantes bolsistas e ricaços dividindo salas na Elite Way School, entre romances, rivalidades e a reformação da banda RBD que fez a novela original estourar no mundo todo.…","el":["Azul Guaita","Sergio Mayer Mori","Franco Masini","Giovanna Grigio"],"dir":["Santiago Limón","Yibrán Asuad"],"class":"14","fatos":false,"link":"https://deveserisso.com.br/rebelde-e-bom-e-vale-assistir-critica-trailer-series-parecidos-e-muito-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2022/01/rebelde-netflix-motivos-768x510.jpg"},{"id":64421,"t":"Supernatural","to":null,"tipo":"serie","ano":"2005","g":["Terror","Fantasia"],"emo":["medo"],"nota":8.3,"sin":"Os irmãos Winchester finalmente ganharam data para encarar os últimos episódios de Supernatural, depois de 15 temporadas de demônios, anjos e apocalipses evitados por pouco. A despedida chega em fase …","el":["Jared Padalecki","Jensen Ackles","Misha Collins","Mark Sheppard"],"dir":["Eric Kripke"],"class":"14","fatos":null,"link":"https://deveserisso.com.br/supernatural-ja-tem-data-de-retorno-dos-episodios-da-temporada-final/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2018/03/supernatural-scooby-doo-2.png"},{"id":70573,"t":"Pose","to":null,"tipo":"serie","ano":"2018","g":["Drama","Musical"],"emo":["chorar","paixao"],"nota":8.3,"sin":"Ambientada em 1987, a série acompanha Blanca, uma frequentadora de bailes LGBTQ que acolhe como filhos um dançarino talentoso sem-teto e uma garota de programa apaixonada pelo cliente errado. Mj Rodri…","el":["Michaela Jaé Rodriguez","Billy Porter","Indya Moore","Dominique Jackson"],"dir":["Ryan Murphy","Brad Falchuk"],"class":"16","fatos":false,"link":"https://deveserisso.com.br/pose-serie-e-boa-vale-assistir-trailer-series-parecidas-sinopse-e-muito-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2022/01/pose-serie-768x384.jpg"},{"id":77887,"t":"Matrix","to":"The Matrix","tipo":"filme","ano":"1999","g":["Ação","Ficção Científica"],"emo":[],"nota":8.3,"sin":"Muito além da ação, descubra as metáforas ocultas e por que a filosofia de Matrix continua tão atual.","el":["Keanu Reeves","Laurence Fishburne","Carrie-Anne Moss","Hugo Weaving"],"dir":["Lana Wachowski e Lilly Wachowski"],"class":"12","fatos":null,"link":"https://deveserisso.com.br/matrix/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2026/04/filme-matrix-768x432.jpg"},{"id":61700,"t":"Obsessão","to":"The Paperboy","tipo":"filme","ano":"2012","g":["Drama","Suspense"],"emo":["adrenalina","medo"],"nota":8.2,"sin":"Dois irmãos se envolvem na investigação de um crime que pode inocentar um condenado à morte, e a coisa fica bem mais suja do que eles imaginavam. A adaptação é visceral e tensa, com o elenco todo entr…","el":["Zac Efron","Matthew McConaughey","Nicole Kidman","John Cusack"],"dir":["Lee Daniels"],"class":"14","fatos":false,"link":"https://deveserisso.com.br/obsessao-the-paperboy/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/05/obsessao-the-paperboy-1024x575.jpg"},{"id":61694,"t":"A Divisão","to":null,"tipo":"serie","ano":"2020","g":["Ação","Policial"],"emo":["adrenalina","medo"],"nota":8.2,"sin":"Inspirada em fatos reais, a série mostra como um grupo de policiais monta a Divisão de Antissequestro pra enfrentar a onda de sequestros que assustava o Rio de Janeiro dos anos 1990. Entre um policial…","el":["Oscar Calixto","Erom Cordeiro","Vanessa Gerbelli","Marcos Palmeira"],"dir":["Rodrigo Monte","Vicente Amorim"],"class":"16","fatos":false,"link":"https://deveserisso.com.br/a-divisao-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/05/a-divisao.jpg"},{"id":62445,"t":"Meu Amigo Enzo","to":null,"tipo":"filme","ano":"2019","g":["Drama","Família"],"emo":["chorar"],"nota":8.2,"sin":"Um cachorro com alma quase humana relembra tudo que aprendeu sobre a vida ao lado do dono, um piloto de corridas que vira sua família inteira. É o tipo de dramalhão que sabe exatamente onde apertar pr…","el":["Milo Ventimiglia","Amanda Seyfried","Kevin Costner"],"dir":["Simon Curtis"],"class":"10","fatos":null,"link":"https://deveserisso.com.br/meu-amigo-enzo-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/06/meu-amigo-enzo-1024x512.jpg"},{"id":72913,"t":"Star Wars: Episódio IV – Uma Nova Esperança","to":null,"tipo":"filme","ano":"1977","g":["Ficção Científica","Aventura","Ação"],"emo":["adrenalina"],"nota":8.2,"sin":"A princesa Leia é mantida refém pelo Império sob o comando de Darth Vader, e cabe a Luke Skywalker e ao capitão Han Solo embarcar numa missão quase impossível pra resgatá-la e devolver a esperança à g…","el":["Mark Hamill","Harrison Ford","Carrie Fisher","Alec Guinness"],"dir":["George Lucas"],"class":"10","fatos":false,"link":"https://deveserisso.com.br/star-wars-episodio-iv-uma-nova-esperanca/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2023/06/star-wars-4-uma-nova-esperanca-768x511.jpg"},{"id":62460,"t":"Os Infiltrados","to":"The Departed","tipo":"filme","ano":"2006","g":["Crime","Drama","Thriller"],"emo":["adrenalina"],"nota":8.2,"sin":"Um policial se infiltra na máfia de Boston ao mesmo tempo em que um criminoso se infiltra na própria polícia, e os dois vão descobrindo que estão cada vez mais perto um do outro. Martin Scorsese tira …","el":["Leonardo DiCaprio","Matt Damon","Jack Nicholson","Mark Wahlberg"],"dir":["Martin Scorsese"],"class":"18","fatos":false,"link":"https://deveserisso.com.br/os-infiltrados-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/06/os-infiltrados-1024x576.jpg"},{"id":60829,"t":"Battlestar Galactica","to":null,"tipo":"serie","ano":"2004","g":["Ficção Científica","Drama"],"emo":["adrenalina"],"nota":8.2,"sin":"Quarenta anos depois de uma guerra que dava como encerrada, os robôs Cylons voltam com sede de vingança e dizimam a humanidade quase por completo. A série entrelaça ficção científica com personagens p…","el":["Edward James Olmos","Mary McDonnell","Katee Sackhoff","Jamie Bamber"],"dir":["Ronald D. Moore"],"class":"14","fatos":null,"link":"https://deveserisso.com.br/battlestar-galactica-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/05/battlestar-galactica-1024x576.jpg"},{"id":62457,"t":"Me Chame Pelo Seu Nome","to":"Call Me by Your Name","tipo":"filme","ano":"2017","g":["Drama","Romance"],"emo":["paixao"],"nota":8.1,"sin":"Elio vive mais um verão preguiçoso na Itália até a chegada de Oliver, o acadêmico que vem ajudar seu pai e acaba mudando tudo entre eles. Delicado e intenso ao mesmo tempo, é um daqueles filmes que fi…","el":["Timothée Chalamet","Armie Hammer","Michael Stuhlbarg","Amira Casar"],"dir":["Luca Guadagnino"],"class":"14","fatos":false,"link":"https://deveserisso.com.br/me-chame-pelo-seu-nome-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/06/me-chame-pelo-seu-nome-1024x576.jpg"},{"id":66134,"t":"A Onda","to":null,"tipo":"filme","ano":"2015","g":["Ação","Thriller","Drama"],"emo":[],"nota":8.1,"sin":"Um geólogo percebe os sinais de um deslizamento gigante prestes a provocar um tsunami num vilarejo cercado por fiordes noruegueses. As paisagens são de tirar o fôlego e os efeitos especiais convencem,…","el":["Kristoffer Joner","Ane Dahl Torp","Jonas Hoff Oftebro","Edith Haagenrud-Sande"],"dir":["Roar Uthaug"],"class":"14","fatos":null,"link":"https://deveserisso.com.br/a-onda-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2021/02/a-onda-768x432.jpg"},{"id":69629,"t":"Juntos Para Sempre","to":"A Dog's Journey","tipo":"filme","ano":"2019","g":["Drama","Família","Fantasia"],"emo":["chorar"],"nota":8,"sin":"Ethan e a neta CJ vivem numa fazenda em Michigan ao lado do cachorro Bailey, até a mãe da garota decidir levá-la embora, dessa vez para bem longe do avô. Bailey não aceita a separação assim tão fácil,…","el":["Dennis Quaid","Kathryn Prescott","Josh Gad","Marg Helgenberger"],"dir":["Gail Mancuso"],"class":"12","fatos":false,"link":"https://deveserisso.com.br/juntos-para-sempre-e-bom-e-vale-ver-veja-a-critica-trailer-filmes-parecidos-e-muito-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2022/01/juntos-para-sempre-768x432.jpg"},{"id":60663,"t":"S.W.A.T.: Força de Intervenção","to":null,"tipo":"serie","ano":"2017","g":["Ação","Drama"],"emo":["adrenalina"],"nota":8,"sin":"Um tenente do esquadrão tático mais durão da polícia comanda uma equipe de nomes conhecidos das séries policiais, tentando equilibrar lealdade à corporação e às ruas de onde veio. O roteiro não reinve…","el":["Shemar Moore","Alex Russell","Lina Esco","Jay Harrington"],"dir":["Aaron Thomas"],"class":"L","fatos":null,"link":"https://deveserisso.com.br/swat-forca-de-intervencao-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/05/swat-forca-de-intervencao-1024x576.jpg"},{"id":62594,"t":"Em Nome de Deus","to":null,"tipo":"serie","ano":"2021","g":["Documentário","Drama policial"],"emo":["chorar","medo"],"nota":7.9,"sin":"O documentário reúne depoimentos que reconstroem a ascensão e a queda do médium mais famoso do Brasil, incluindo os relatos das mulheres que denunciaram os crimes cometidos por ele. É um retrato sério…","el":["Pedro Bial"],"dir":["Monica Almeida","Gian Carlo Bellotti"],"class":"14","fatos":true,"link":"https://deveserisso.com.br/em-nome-de-deus-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/06/em-nome-de-deus-1024x445.jpg"},{"id":64500,"t":"Warrior Nun","to":null,"tipo":"serie","ano":"2020","g":["Ação","Fantasia","Aventura"],"emo":["adrenalina"],"nota":7.9,"sin":"Uma jovem acorda no necrotério com superpoderes recém-descobertos e logo se vê recrutada por uma seita secreta de caçadoras de demônios. A ideia é ótima e rendeu uma segunda temporada, mas o roteiro t…","el":["Alba Baptista","Toya Turner","Lorena Andrea","Kristina Tonteri-Young"],"dir":["Simon Barry"],"class":"16","fatos":null,"link":"https://deveserisso.com.br/netflix-confirma-renovacao-de-warrior-nun-para-2a-temporada/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/07/warrior-nun-1024x576.jpg"},{"id":60514,"t":"Kill Bill: Volume 2","to":null,"tipo":"filme","ano":"2004","g":["Ação","Drama"],"emo":["adrenalina"],"nota":7.9,"sin":"A Noiva está de volta com sede de vingança, e os únicos dois nomes que sobraram na sua lista são justamente os mais difíceis de riscar. Tarantino fecha a saga com flashbacks reveladores e aquele estil…","el":["Uma Thurman","David Carradine","Michael Madsen","Daryl Hannah"],"dir":["Quentin Tarantino"],"class":"16","fatos":null,"link":"https://deveserisso.com.br/kill-bill-volume-2-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/04/kill-bill-volume-2-1024x576.jpg"},{"id":58397,"t":"Arcanjo Renegado","to":null,"tipo":"serie","ano":"2020","g":["Drama","Action & Adventure"],"emo":[],"nota":7.9,"sin":"A série acompanha o sargento Mikhael e sua equipe de elite dentro do Bope, numa trama de ação policial que lembra de perto Tropa de Elite, mesmo sem ser baseada em fatos reais. A matéria reúne curiosi…","el":["Marcelo Mello Jr.","Erika Januza","Álamo Facó","Flávio Bauraqui"],"dir":["José Júnior"],"class":"18","fatos":null,"link":"https://deveserisso.com.br/tela-quente-arcanjo-renegado-curiosidades-fatos-reais-preparacao-de-elenco/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/02/arcanjo-renegado-atores-1024x576.jpe"},{"id":60168,"t":"Trigger - Gatilho Mental","to":null,"tipo":"serie","ano":"2020","g":["Drama"],"emo":[],"nota":7.9,"sin":"Um psicólogo que mistura métodos nada ortodoxos com uma dose generosa de arrogância vira uma espécie de Dr. House com sotaque russo. A série tem reviravoltas de sobra e ritmo bem amarrado, prendendo d…","el":["Максим Матвеев","Игорь Костолевский","Светлана Иванова","Виктория Маслова"],"dir":["Дмитрий Тюрин"],"class":"12","fatos":null,"link":"https://deveserisso.com.br/trigger-gatilho-mental/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/04/trigger-gatilho-mental-1024x576.jpg"},{"id":65463,"t":"De Volta Para o Futuro 2","to":"Back to the Future Part II","tipo":"filme","ano":"1989","g":["Ficção Científica","Aventura","Comédia"],"emo":["adrenalina","rir"],"nota":7.8,"sin":"Marty McFly viaja ao futuro para proteger o próprio filho, mas acaba entregando nas mãos erradas um livro capaz de mudar toda a história. Uma das sequências mais bem resolvidas do cinema, mesmo tentan…","el":["Michael J. Fox","Christopher Lloyd","Lea Thompson","Thomas F. Wilson"],"dir":["Robert Zemeckis"],"class":"L","fatos":false,"link":"https://deveserisso.com.br/de-volta-para-o-futuro-2-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/09/de-volta-para-o-futuro-2-1-1024x576.jpg"},{"id":62206,"t":"Entre Facas e Segredos","to":"Knives Out","tipo":"filme","ano":"2019","g":["Mistério","Comédia","Suspense"],"emo":["adrenalina","rir"],"nota":7.8,"sin":"Um escritor rico aparece morto um dia depois de reunir toda a família pra comemorar seu aniversário, e todo mundo na sala tem um motivo real pra ter feito isso. O detetive Benoit Blanc conduz a invest…","el":["Daniel Craig","Chris Evans","Ana de Armas","Jamie Lee Curtis"],"dir":["Rian Johnson"],"class":"14","fatos":false,"link":"https://deveserisso.com.br/entre-facas-e-segredos-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/06/entre-facas-e-segredos-1024x576.jpg"},{"id":61013,"t":"O Rei da Comédia","to":null,"tipo":"filme","ano":"1982","g":["Comédia Dramática","Sátira"],"emo":["rir"],"nota":7.8,"sin":"Um apresentador de TV consagrado é sequestrado por um aspirante a comediante disposto a qualquer coisa por um minuto de fama, numa das parcerias mais afiadas entre Scorsese e De Niro. Se você assistiu…","el":["Robert De Niro","Jerry Lewis","Sandra Bernhard","Diahnne Abbott"],"dir":["Martin Scorsese"],"class":"12","fatos":null,"link":"https://deveserisso.com.br/o-rei-da-comedia-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/05/o-rei-da-comedia-1024x673.jpg"},{"id":60832,"t":"Upload","to":null,"tipo":"serie","ano":"2020","g":["Comédia","Ficção Científica"],"emo":["paixao","rir"],"nota":7.8,"sin":"Em 2033, quem está perto da morte pode fazer o upload da consciência para um hotel de realidade virtual, e é assim que um playboy envolvido num acidente de carro vira hóspede permanente do universo di…","el":["Robbie Amell","Andy Allo","Allegra Edwards","Kevin Bigley"],"dir":["Greg Daniels"],"class":"16","fatos":null,"link":"https://deveserisso.com.br/upload-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/05/upload-1024x695.png"},{"id":57280,"t":"A Teoria de Tudo","to":"The Theory of Everything","tipo":"filme","ano":"2014","g":["Drama","Romance","Biografia"],"emo":["chorar"],"nota":7.8,"sin":"A biografia acompanha o físico Stephen Hawking desde as primeiras descobertas brilhantes até o diagnóstico de uma doença degenerativa que mudaria sua vida para sempre, sem esconder as dificuldades rea…","el":["Eddie Redmayne","Felicity Jones","Charlie Cox","Emily Watson"],"dir":["James Marsh"],"class":"10","fatos":true,"link":"https://deveserisso.com.br/a-teoria-de-tudo-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/"},{"id":63092,"t":"A Vida Invisível","to":"A Vida Invisível de Eurídice Gusmão","tipo":"filme","ano":"2019","g":["Drama","Romance"],"emo":["chorar"],"nota":7.8,"sin":"Duas irmãs criadas num regime patriarcal rígido tomam caminhos bem diferentes, uma foge de casa com o namorado, a outra tenta se encaixar nas regras da família. Os primeiros minutos são um pouco arras…","el":["Carol Duarte","Julia Stockler","Gregório Duvivier","Fernanda Montenegro"],"dir":["Karim Aïnouz"],"class":"16","fatos":false,"link":"https://deveserisso.com.br/a-vida-invisivel-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/07/a-vida-invisivel-1024x614.jpg"},{"id":60505,"t":"Grande Hotel","to":"Four Rooms","tipo":"filme","ano":"1995","g":["Comédia"],"emo":[],"nota":7.8,"sin":"É o primeiro dia de trabalho de um mensageiro num hotel tradicional de Hollywood, e cada andar guarda uma história mais maluca que a outra, cada uma contada por um diretor diferente. Com Tim Roth carr…","el":["Tim Roth","Jennifer Beals","David Proval","Ione Skye"],"dir":["Allison Anders","Alexandre Rockwell"],"class":"16","fatos":null,"link":"https://deveserisso.com.br/grande-hotel-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/04/grande-hotel-1024x576.jpg"},{"id":59803,"t":"Donnie Darko","to":null,"tipo":"filme","ano":"2001","g":["Fantasia","Drama","Mistério"],"emo":[],"nota":7.8,"sin":"Um adolescente perturbado começa a ter visões de um coelho gigante que garante que o mundo vai acabar em 28 dias, e a partir daí nada mais faz sentido total. É um filme para assistir com atenção redob…","el":["Jake Gyllenhaal","Jena Malone","James Duval","Drew Barrymore"],"dir":["Richard Kelly"],"class":"14","fatos":null,"link":"https://deveserisso.com.br/donnie-darko-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/04/donnie-darko-1024x533.jpg"},{"id":73017,"t":"Annie","to":null,"tipo":"filme","ano":"2014","g":["Musical","Família","Comédia"],"emo":["chorar","rir"],"nota":7.7,"sin":"A pequena órfã Annie vive sob o comando rígido da Senhora Hannigan até ser escolhida para passar uns dias na casa de um político rico e poderoso, criando laços que ninguém esperava. Quvenzhané Wallis …","el":["Quvenzhané Wallis","Jamie Foxx","Cameron Diaz","Rose Byrne"],"dir":["Will Gluck"],"class":null,"fatos":false,"link":"https://deveserisso.com.br/annie-uma-reinvencao-moderna-do-classico-musical/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2024/02/filme-annie-768x432.jpg"},{"id":64004,"t":"Siren: A Lenda das Sereias","to":null,"tipo":"serie","ano":"2018","g":["Fantasia","Suspense"],"emo":["medo"],"nota":7.7,"sin":"Depois de três temporadas, as sereias de Bristol Cove não vão receber o final que os fãs esperavam, já que a baixa audiência nos Estados Unidos condenou a série ao cancelamento. A primeira temporada, …","el":["Eline Powell","Alex Roe","Fola Evans-Akingbola","Ian Verdun"],"dir":["Eric Wald","Dean White"],"class":"14","fatos":null,"link":"https://deveserisso.com.br/siren-a-lenda-das-sereias-serie-da-globoplay-e-cancelada/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/08/siren-a-lenda-das-sereias-1024x576.jpg"},{"id":67772,"t":"Operação Big Hero","to":"Big Hero 6","tipo":"filme","ano":"2014","g":["Animação","Ação","Aventura"],"emo":["adrenalina","chorar"],"nota":7.7,"sin":"Hiro é um garoto prodígio que só usa seu talento pra ganhar dinheiro em lutas de robôs clandestinas, até o irmão Tadashi apresentar a ele um laboratório cheio de invenções incríveis. Quando tudo dá er…","el":["Scott Adsit","Ryan Potter","Daniel Henney","Jamie Chung"],"dir":["Don Hall","Chris Williams"],"class":"L","fatos":false,"link":"https://deveserisso.com.br/operacao-big-hero-e-bom-e-vale-a-pena-assistir-filmes-parecidos-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2021/04/operacao-big-hero-768x478.jpg"},{"id":77895,"t":"John Wick 4: Baba Yaga","to":"John Wick: Chapter 4","tipo":"filme","ano":"2023","g":["Ação","Suspense"],"emo":["adrenalina"],"nota":7.7,"sin":"Depois da morte de Charon, o fiel concierge do Continental, John Wick percebe que só existe uma saída pra escapar da perseguição implacável da Alta Cúpula: invocar um duelo formal e antigo, onde vence…","el":["Keanu Reeves","Donnie Yen","Bill Skarsgård","Laurence Fishburne"],"dir":["Chad Stahelski"],"class":"16","fatos":false,"link":"https://deveserisso.com.br/john-wick-4-baba-yaga/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2026/05/john-wick-4-baba-yaga-keanu-reeves-768x432.avif"},{"id":63824,"t":"Thor: Ragnarok","to":null,"tipo":"filme","ano":"2017","g":["Ação","Aventura","Comédia"],"emo":["adrenalina","rir"],"nota":7.6,"sin":"Taika Waititi pega Thor, injeta cor, piada e uma dose generosa de irreverência, e prova que até deus do trovão precisa de terapia de vez em quando. Chris Hemsworth e Cate Blanchett brilham nessa reinv…","el":["Chris Hemsworth","Tom Hiddleston","Cate Blanchett","Mark Ruffalo"],"dir":["Taika Waititi"],"class":"12","fatos":false,"link":"https://deveserisso.com.br/thor-ragnarok-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/08/thor-ragnarok-1024x576.jpg"},{"id":60385,"t":"Enrolados","to":null,"tipo":"filme","ano":"2010","g":["Animação","Aventura","Comédia"],"emo":["rir"],"nota":7.6,"sin":"Flynn Rider é o ladrão mais charmoso e procurado do reino, e sua fuga dá errado bem na torre onde Rapunzel está trancada há 18 anos com um cabelo dourado gigantesco. A Disney reinventa o conto de fada…","el":["Mandy Moore","Zachary Levi","Donna Murphy","Ron Perlman"],"dir":["Nathan Greno","Byron Howard"],"class":"L","fatos":null,"link":"https://deveserisso.com.br/enrolados-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/04/enrolados-1024x576.jpg"},{"id":72975,"t":"A Mulher do Diabo","to":"La Mujer del Diablo","tipo":"serie","ano":"2022","g":["Drama","Suspense"],"emo":["medo","paixao"],"nota":7.6,"sin":"Ambientada no pitoresco povoado de Villa Clara, a trama acompanha Natalia Vallejo, uma professora querida pela comunidade que se vê arrastada por uma paixão obsessiva capaz de virar sua vida de cabeça…","el":["Carolina Miranda","José Ron","Adriana Louvier","José Pablo Minor"],"dir":["Carlos Andrés Cock Marín"],"class":"14","fatos":false,"link":"https://deveserisso.com.br/a-mulher-do-diabo-serie/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2024/02/serie-a-mulher-do-diabo-768x511.webp"},{"id":54364,"t":"Bacurau","to":null,"tipo":"filme","ano":"2019","g":["Suspense","Faroeste","Drama"],"emo":["adrenalina","medo"],"nota":7.6,"sin":"Um povoado sumido do mapa no sertão brasileiro percebe que drones estranhos e visitantes armados começaram a rondar a região, e a resposta da comunidade é tudo menos pacífica. Sônia Braga e Udo Kier a…","el":["Sônia Braga","Udo Kier","Bárbara Colen","Thomás Aquino"],"dir":["Kleber Mendonça Filho","Juliano Dornelles"],"class":"16","fatos":false,"link":"https://deveserisso.com.br/bacurau-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2019/08/bacurau.jpg"},{"id":59631,"t":"Manifest","to":null,"tipo":"serie","ano":"2018","g":["Drama","Mistério"],"emo":["adrenalina","medo"],"nota":7.6,"sin":"Quem termina a primeira temporada de Manifest sobra com mais perguntas do que respostas, entre elas quem é o pai do bebê de Grace e o que realmente controla os misteriosos chamados. São perguntas gran…","el":["Melissa Roxburgh","Josh Dallas","J.R. Ramirez","Athena Karkanis"],"dir":["Jeff Rake"],"class":"12","fatos":null,"link":"https://deveserisso.com.br/manifest-3-perguntas-que-a-2a-temporada-precisa-responder/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/03/manifest-2-temporada-1-1024x585.jpg"},{"id":72464,"t":"King Richard","to":null,"tipo":"filme","ano":"2021","g":["Drama","Esporte"],"emo":["chorar"],"nota":7.6,"sin":"Richard Williams é um pai obstinado, disposto a tudo, inclusive métodos bem fora do convencional, pra transformar as filhas Venus e Serena em lendas absolutas do tênis. Will Smith venceu o Oscar de Me…","el":["Will Smith","Aunjanue Ellis","Saniyya Sidney","Demi Singleton"],"dir":["Reinaldo Marcus Green"],"class":"10","fatos":true,"link":"https://deveserisso.com.br/king-richard-e-bom-onde-assistir-trailer-sinopse-filmes-parecidos-e-muito-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2022/06/king-richard-will-smith-768x432.jpg"},{"id":71375,"t":"Vikings: Valhalla","to":null,"tipo":"serie","ano":"2022","g":["Ação","Aventura","Drama"],"emo":["adrenalina"],"nota":7.6,"sin":"Cem anos depois dos eventos de Vikings, uma nova geração de guerreiros lendários entra em cena, liderada pelo explorador Leif Erikson e sua irmã tão destemida quanto ele, Freydis. A Netflix aposta pes…","el":["Sam Corlett","Frida Gustavsson","Leo Suter","Bradley Freegard"],"dir":["Jeb Stuart"],"class":"18","fatos":true,"link":"https://deveserisso.com.br/vikings-valhalla/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2022/03/Vikings-Valhalla-768x512.jpg"},{"id":64905,"t":"O Imbatível 3: Redenção","to":"Undisputed III: Redemption","tipo":"filme","ano":"2010","g":["Ação","Thriller","Crime","Drama"],"emo":["chorar"],"nota":7.6,"sin":"Dentro de uma prisão, oito lutadores disputam a própria liberdade num torneio clandestino de artes marciais sem regras. Scott Adkins volta como o furioso Boyka e entrega coreografias de luta impressio…","el":["Scott Adkins","Mykel Shannon Jenkins","מארק איווניר","Христо Шопов"],"dir":["Isaac Florentine"],"class":null,"fatos":true,"link":"https://deveserisso.com.br/o-imbativel-3-redencao-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/08/o-imbativel-3-redencao-1024x576.jpg"},{"id":62630,"t":"O Gângster","to":"American Gangster","tipo":"filme","ano":"2007","g":["Drama","Policial","Crime"],"emo":["adrenalina"],"nota":7.6,"sin":"Frank Lucas aproveita a morte do mentor pra assumir o tráfico de drogas em Nova York vendendo um produto mais puro e mais barato que a concorrência, virando uma celebridade do crime. Denzel Washington…","el":["Denzel Washington","Russell Crowe","Chiwetel Ejiofor","Josh Brolin"],"dir":["Ridley Scott"],"class":"18","fatos":true,"link":"https://deveserisso.com.br/o-gangster/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/06/o-gangster-1024x576.jpg"},{"id":62463,"t":"Infiltrado na Klan","to":"BlacKkKlansman","tipo":"filme","ano":"2018","g":["Drama","Comédia","Crime"],"emo":["adrenalina","rir"],"nota":7.5,"sin":"Baseado em fatos reais, o filme acompanha um policial negro que consegue se infiltrar na Ku Klux Klan usando só o telefone, mandando um colega branco pra qualquer aparição presencial. Spike Lee equili…","el":["John David Washington","Adam Driver","Laura Harrier","Topher Grace"],"dir":["Spike Lee"],"class":"14","fatos":true,"link":"https://deveserisso.com.br/infiltrado-na-klan-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/06/infiltrado-na-klan-1024x572.jpg"},{"id":61007,"t":"Toy Story 4","to":null,"tipo":"filme","ano":"2019","g":["Animação","Aventura","Comédia"],"emo":["chorar","rir"],"nota":7.5,"sin":"Woody sempre teve certeza do seu lugar no mundo, até Bonnie criar um brinquedo relutante chamado Forky e forçar todo mundo numa aventura de estrada cheia de rostos novos e velhos amigos. Mesmo repetin…","el":["Tom Hanks","Tim Allen","Annie Potts","Tony Hale"],"dir":["Josh Cooley"],"class":"L","fatos":null,"link":"https://deveserisso.com.br/toy-story-4-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2019/06/toy-story-4-1024x576.jpg"},{"id":62209,"t":"Little Fires Everywhere","to":null,"tipo":"serie","ano":"2020","g":["Drama","Mistério"],"emo":["adrenalina","chorar"],"nota":7.5,"sin":"A família perfeita dos Richardson aluga a casa de hóspedes pra uma artista solteira e cheia de segredos, e a convivência muda a vida dos dois lados. Reese Witherspoon e Kerry Washington sustentam um d…","el":["Reese Witherspoon","Kerry Washington","Joshua Jackson","Rosemarie DeWitt"],"dir":["Liz Tigelaar"],"class":"16","fatos":false,"link":"https://deveserisso.com.br/little-fires-everywhere-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/05/little-fires-everywhere-1024x580.jpg"},{"id":62877,"t":"Lendas da Paixão","to":"Legends of the Fall","tipo":"filme","ano":"1994","g":["Drama","Romance","Faroeste épico"],"emo":["chorar","paixao"],"nota":7.4,"sin":"Lendas da Paixão é um épico que divide opiniões há 30 anos. Confira por que o filme de Brad Pitt ainda vale a pena e o que separa quem ama de quem odeia.","el":["Brad Pitt","Anthony Hopkins","Aidan Quinn","Julia Ormond"],"dir":["Edward Zwick"],"class":"14","fatos":false,"link":"https://deveserisso.com.br/lendas-da-paixao/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/07/lendas-da-paixao-1-768x416.jpg"},{"id":72677,"t":"Christopher Robin - Um Reencontro Inesquecível","to":null,"tipo":"filme","ano":"2018","g":["Aventura","Comédia","Drama"],"emo":["chorar"],"nota":7.3,"sin":"Christopher Robin cresceu, perdeu o rumo e vive preso a um trabalho que consome todo o tempo que deveria ter com a esposa e a filha, longe das aventuras do Bosque dos Cem Acres. Seus velhos amigos de …","el":["Ewan McGregor","Hayley Atwell","Bronte Carmichael","Mark Gatiss"],"dir":["Marc Forster"],"class":"L","fatos":false,"link":"https://deveserisso.com.br/christopher-robin-um-reencontro-inesquecivel-e-bom-onde-assistir-trailer-sinopse-filmes-parecidos-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2022/07/christopher-robin-um-reencontro-inesquecivel-768x403.jpg"},{"id":63649,"t":"Planeta dos Macacos: O Confronto","to":"Dawn of the Planet of the Apes","tipo":"filme","ano":"2014","g":["Ficção científica","Ação","Drama"],"emo":["adrenalina"],"nota":7.3,"sin":"Reiniciar uma franquia consagrada é sempre arriscado, mas Planeta dos Macacos prova que dava pra fazer isso com cuidado, contextualizando cada personagem antes de partir pra guerra. Andy Serkis rouba …","el":["Andy Serkis","Jason Clarke","Gary Oldman","Keri Russell"],"dir":["Matt Reeves"],"class":"12","fatos":false,"link":"https://deveserisso.com.br/planeta-dos-macacos-o-confronto-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/07/planeta-dos-macacos-o-confronto-1024x682.jpg"},{"id":61642,"t":"X-Men: Primeira Classe","to":"X-Men: First Class","tipo":"filme","ano":"2011","g":["Ação","Ficção científica","Aventura"],"emo":["adrenalina"],"nota":7.3,"sin":"Antes de virarem Professor X e Magneto, Charles e Erik eram só dois jovens mutantes descobrindo os próprios poderes e, coisa rara, ainda amigos de verdade. O elenco convence e a origem consegue equili…","el":["James McAvoy","Michael Fassbender","Jennifer Lawrence","Kevin Bacon"],"dir":["Matthew Vaughn"],"class":"12","fatos":false,"link":"https://deveserisso.com.br/x-men-primeira-classe-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2020/05/x-men-first-primeira-classe-1024x576.jpg"},{"id":66249,"t":"Loucura de Amor","to":null,"tipo":"filme","ano":"2021","g":["Comédia","Romance"],"emo":["paixao","rir"],"nota":7.2,"sin":"Depois de uma noite completamente fora de controle, Adri percebe que só vai reencontrar Carla se topar se internar no mesmo centro psiquiátrico onde ela vive. É uma comédia romântica espanhola dispost…","el":["Álvaro Cervantes","Susana Abaitua"],"dir":["Dani de la Orden"],"class":null,"fatos":null,"link":"https://deveserisso.com.br/loucura-de-amor-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2021/02/loucura-de-amor-768x432.jpg"},{"id":66497,"t":"Meu Amor é um Príncipe","to":"A Royal Winter","tipo":"filme","ano":"2017","g":["Romance"],"emo":["paixao"],"nota":7.1,"sin":"Está querendo saber tudo sobre o filme Meu Amor é um Príncipe disponível no Prime Video e Netflix? Então você chegou ao local certo. Aqui você vai encontrar tudo sobre esse adorável romance de realeza…","el":["Merritt Patterson","Jack Donnelly","Samantha Bond"],"dir":["Ernie Barbarash"],"class":null,"fatos":false,"link":"https://deveserisso.com.br/meu-amor-e-um-principe/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2021/03/meu-amor-e-um-principe-2-768x513.jpg"},{"id":61004,"t":"Aladdin","to":null,"tipo":"filme","ano":"2019","g":["Aventura","Fantasia","Musical"],"emo":["paixao","rir"],"nota":7.1,"sin":"Um jovem descobre uma lâmpada mágica com um gênio capaz de realizar qualquer desejo, só na hora errada para se apaixonar por uma princesa prestes a se casar com outro. A versão live-action surpreende …","el":["Will Smith","Mena Massoud","Naomi Scott","Marwan Kenzari"],"dir":["Guy Ritchie"],"class":"10","fatos":null,"link":"https://deveserisso.com.br/aladdin-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/","poster":"https://deveserisso.com.br/blog/wp-content/uploads/2019/02/aladdin-e1549899017213.jpg"}];
+      var RECENT = [{"t":"Melhores Séries de Crime Baseadas em Fatos Reais","u":"https://deveserisso.com.br/melhores-series-de-crime-baseadas-em-fatos-reais/","d":"Mindhunter, Narcos e Olhos que Condenam são o ponto de partida mais seguro, porque unem produção forte a um caso real que o público reconhece.","dt":"2026-11-29"},{"t":"The Last Kingdom: Veja crítica e onde assistir!","u":"https://deveserisso.com.br/the-last-kingdom/","d":"Criado por vikings e nascido saxão, Uhtred de Bebbanburg luta para reconquistar suas terras num reino que Alfredo, o Grande, tenta manter de pé contra as invasões nórdicas. A série cresce a cada tempo","dt":"2026-10-11"},{"t":"Filme e Séries com Z para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-z/","d":"47 filmes e 19 séries que começam com a letra Z, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com Y para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-y/","d":"12 filmes e 18 séries que começam com a letra Y, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com X para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-x/","d":"23 filmes e 5 séries que começam com a letra X, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com W para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-w/","d":"43 filmes e 29 séries que começam com a letra W, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com V para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-v/","d":"273 filmes e 77 séries que começam com a letra V, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com U para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-u/","d":"498 filmes e 84 séries que começam com a letra U, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com T para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-t/","d":"514 filmes e 246 séries que começam com a letra T, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com S para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-s/","d":"705 filmes e 296 séries que começam com a letra S, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com P para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-p/","d":"606 filmes e 176 séries que começam com a letra P, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com O para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-o/","d":"2.012 filmes e 540 séries que começam com a letra O, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com L para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-l/","d":"296 filmes e 110 séries que começam com a letra L, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com K para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-k/","d":"96 filmes e 48 séries que começam com a letra K, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com J para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-j/","d":"239 filmes e 79 séries que começam com a letra J, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com I para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-i/","d":"216 filmes e 85 séries que começam com a letra I, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com H para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-h/","d":"231 filmes e 128 séries que começam com a letra H, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com G para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-g/","d":"231 filmes e 114 séries que começam com a letra G, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com D para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-d/","d":"550 filmes e 224 séries que começam com a letra D, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com C para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-c/","d":"822 filmes e 276 séries que começam com a letra C, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"}];
+      var CATS = [{"t":"Animação","u":"https://deveserisso.com.br/animacao-e-ilustracao/","d":"2 artigos"},{"t":"Animes e Mangá","u":"https://deveserisso.com.br/animes-e-manga/","d":"20 artigos"},{"t":"Curiosidades","u":"https://deveserisso.com.br/tag/curiosidades/","d":"8 artigos"},{"t":"Dicas","u":"https://deveserisso.com.br/dicas-e-tutoriais/","d":"2 artigos"},{"t":"Filmes","u":"https://deveserisso.com.br/filmes/","d":"745 artigos"},{"t":"Jogos","u":"https://deveserisso.com.br/jogos/","d":"3 artigos"},{"t":"Livros","u":"https://deveserisso.com.br/livros/","d":"19 artigos"},{"t":"Programação da TV","u":"https://deveserisso.com.br/programacao-tv/","d":"25 artigos"},{"t":"Quadrinhos","u":"https://deveserisso.com.br/quadrinhos/","d":"4 artigos"},{"t":"Rapidinhas","u":"https://deveserisso.com.br/rapidinhas/","d":"4 artigos"},{"t":"Séries","u":"https://deveserisso.com.br/series/","d":"183 artigos"},{"t":"Trailers Legendados","u":"https://deveserisso.com.br/trailers-legendados/","d":"14 artigos"}];
+      var bakedById = {};
+      BAKED.forEach(function (b) { bakedById[b.id] = b; });
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function fmtNota(n) { return n == null ? "" : String(n).replace(".", ","); }
+      function classLabel(c) {
+        if (!c) return "";
+        return c === "L" ? "Livre" : "Classificação " + esc(c) + " anos";
+      }
+      function posterFor(item) {
+        if (item.poster) return item.poster;
+        return bakedById[item.id] && bakedById[item.id].poster || "";
+      }
+      function normItem(x) {
+        return {
+          id: x.id, t: x.titulo || x.t, to: x.titulo_original || x.to || null,
+          tipo: x.tipo, ano: x.ano, g: x.genero || x.g || [], nota: x.nota,
+          sin: x.sinopse || x.sin || "", el: x.elenco || x.el || [], dir: x.direcao || x.dir || [],
+          "class": x.classificacao_br || x["class"] || null,
+          fatos: x.baseado_fatos_reais != null ? x.baseado_fatos_reais : x.fatos,
+          link: x.link, poster: x.poster
+        };
+      }
+      function metaLine(it) {
+        var parts = [];
+        if (it.ano) parts.push(it.ano);
+        if (it.tipo) parts.push(it.tipo === "serie" ? "Série" : "Filme");
+        var cl = classLabel(it["class"]); if (cl) parts.push(cl);
+        if (it.fatos === true) parts.push("Baseado em fatos reais");
+        return parts.join(" · ");
+      }
+      function genresHtml(it) {
+        if (!it.g || !it.g.length) return "";
+        return '<div class="genres">' + it.g.slice(0, 4).map(function (g) { return "<i>" + esc(g) + "</i>"; }).join("") + "</div>";
+      }
+      function peopleHtml(it) {
+        var out = "";
+        if (it.dir && it.dir.length) out += '<p class="people"><b>Direção:</b> ' + esc(it.dir.join(", ")) + "</p>";
+        if (it.el && it.el.length) out += '<p class="people"><b>Elenco:</b> ' + esc(it.el.slice(0, 4).join(", ")) + "</p>";
+        return out;
+      }
+      function cardHtml(raw) {
+        var it = normItem(raw);
+        var p = posterFor(it);
+        return '<article class="card">' +
+          (p ? '<div class="ph"><img src="' + esc(p) + '" alt="Imagem de ' + esc(it.t) + '" loading="lazy" onerror="this.parentNode.style.display=\'none\'">' +
+            (it.nota != null ? '<span class="nota">★ ' + fmtNota(it.nota) + "</span>" : "") + "</div>" : "") +
+          '<div class="card-body"><h3>' + esc(it.t) + (it.to && it.to !== it.t ? ' <span style="font-size:.85rem;color:var(--muted)">(' + esc(it.to) + ")</span>" : "") + "</h3>" +
+          '<div class="meta">' + esc(metaLine(it)) + "</div>" +
+          (it.sin ? '<p class="sinopse">' + esc(it.sin) + "</p>" : "") +
+          '<div class="foot"><a class="card-link" href="' + esc(it.link) + '" target="_blank" rel="noopener">Ler a crítica no DeveSerIsso →</a></div>' +
+          "</div></article>";
+      }
+      function featHtml(raw, whyLabel) {
+        var it = normItem(raw);
+        var p = posterFor(it);
+        return '<article class="feat">' +
+          (p ? '<div class="ph"><img src="' + esc(p) + '" alt="Imagem de ' + esc(it.t) + '" onerror="this.parentNode.style.display=\'none\'">' +
+            (it.nota != null ? '<span class="nota">★ ' + fmtNota(it.nota) + "</span>" : "") + "</div>" : "<div></div>") +
+          '<div class="feat-body"><span class="why">' + esc(whyLabel) + "</span>" +
+          "<h3>" + esc(it.t) + "</h3>" +
+          '<div class="meta">' + esc(metaLine(it)) + "</div>" +
+          genresHtml(it) +
+          (it.sin ? '<p class="sinopse">' + esc(it.sin) + "</p>" : "") +
+          peopleHtml(it) +
+          '<p style="margin:14px 0 0"><a class="btn small" href="' + esc(it.link) + '" target="_blank" rel="noopener">Ler a crítica completa</a></p>' +
+          "</div></article>";
+      }
+
+      /* ---------- Escolha do dia ---------- */
+      (function dailyPick() {
+        var now = new Date();
+        var start = new Date(now.getFullYear(), 0, 0);
+        var day = Math.floor((now - start) / 86400000);
+        var pool = BAKED.filter(function (b) { return (b.nota || 0) >= 7.5; });
+        var pick = pool[(day * 7 + 3) % pool.length];
+        var el = document.getElementById("dailyPick");
+        var p = posterFor(pick);
+        var dateStr = now.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+        el.innerHTML =
+          (p ? '<div class="ph"><img src="' + esc(p) + '" alt="Imagem de ' + esc(pick.t) + '">' +
+            '<span class="pick-tag">Escolha do dia · ' + esc(dateStr) + "</span>" +
+            (pick.nota != null ? '<span class="nota">★ ' + fmtNota(pick.nota) + "</span>" : "") + "</div>" : "") +
+          '<div class="pick-body"><h2>' + esc(pick.t) + "</h2>" +
+          '<div class="meta">' + esc(metaLine(pick)) + "</div>" +
+          (pick.sin ? '<p class="sinopse">' + esc(pick.sin) + "</p>" : "") +
+          genresHtml(pick) +
+          '<a class="btn small" href="' + esc(pick.link) + '" target="_blank" rel="noopener">Por que vale a pena? Leia a crítica</a></div>';
+      })();
+
+      /* ---------- Filtros (pills) ---------- */
+      var state = { emocao: "", plataforma: "", tipo: "", fatos: "" };
+      document.querySelectorAll(".fgroup[data-group]").forEach(function (group) {
+        var key = group.getAttribute("data-group");
+        group.querySelectorAll(".pill").forEach(function (pill) {
+          pill.addEventListener("click", function () {
+            group.querySelectorAll(".pill").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+            pill.setAttribute("aria-pressed", "true");
+            state[key] = pill.getAttribute("data-value");
+          });
+        });
+      });
+      function setGroup(key, value) {
+        state[key] = value;
+        document.querySelectorAll('.fgroup[data-group="' + key + '"] .pill').forEach(function (x) {
+          x.setAttribute("aria-pressed", x.getAttribute("data-value") === value ? "true" : "false");
+        });
+      }
+      document.querySelectorAll(".mood-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          setGroup("emocao", chip.getAttribute("data-mood"));
+          document.getElementById("encontrar").scrollIntoView({ behavior: "smooth" });
+          recommend(false);
+        });
+      });
+
+      /* ---------- Recomendação ---------- */
+      var resultsEl = document.getElementById("results");
+      var statusEl = document.getElementById("statusLine");
+      var lastParams = null;
+
+      function localFilter(params) {
+        var out = BAKED.filter(function (b) {
+          if (params.emocao && b.emo.indexOf(params.emocao) === -1) return false;
+          if (params.tipo && b.tipo !== params.tipo) return false;
+          if (params.genero && b.g.join(" ").toLowerCase().indexOf(params.genero.toLowerCase()) === -1) return false;
+          if (params.baseado_fatos_reais === "sim" && b.fatos !== true) return false;
+          if (params.baseado_fatos_reais === "nao" && b.fatos === true) return false;
+          if (params.q) {
+            var hay = (b.t + " " + (b.to || "") + " " + b.el.join(" ") + " " + b.dir.join(" ")).toLowerCase();
+            if (hay.indexOf(params.q.toLowerCase()) === -1) return false;
+          }
+          return true;
+        });
+        return out;
+      }
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a;
+      }
+      function renderResults(items, note) {
+        if (!items.length) {
+          resultsEl.innerHTML = '<div class="empty">Nenhuma indicação bateu com essa combinação. Tente afrouxar um filtro — tirar o gênero ou a plataforma costuma resolver. 🙂</div>';
+          return;
+        }
+        var top = items[0], rest = items.slice(1, 7);
+        var html = featHtml(top, "Nossa indicação para você");
+        if (rest.length) html += '<div class="grid">' + rest.map(cardHtml).join("") + "</div>";
+        html += '<p style="margin-top:18px"><button class="btn ghost" type="button" id="againBtn">🔀 Não convenceu — mostrar outras</button></p>';
+        resultsEl.innerHTML = html;
+        if (note) statusEl.textContent = note;
+        var again = document.getElementById("againBtn");
+        if (again) again.addEventListener("click", function () { recommend(true); });
+        resultsEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      function fetchJson(url, timeoutMs) {
+        var ctrl = new AbortController();
+        var t = setTimeout(function () { ctrl.abort(); }, timeoutMs || 9000);
+        return fetch(url, { signal: ctrl.signal }).then(function (r) {
+          clearTimeout(t);
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        });
+      }
+      function recommend(reshuffle) {
+        var params = {};
+        if (state.emocao) params.emocao = state.emocao;
+        if (state.plataforma) params.plataforma = state.plataforma;
+        if (state.tipo) params.tipo = state.tipo;
+        if (state.fatos) params.baseado_fatos_reais = state.fatos;
+        var g = document.getElementById("generoSel").value; if (g) params.genero = g;
+        var q = document.getElementById("qInput").value.trim(); if (q) params.q = q;
+        params.limite = 7;
+        lastParams = params;
+        statusEl.className = "status";
+        statusEl.textContent = "Buscando no catálogo do DeveSerIsso…";
+        resultsEl.innerHTML = '<div class="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>';
+        var qs = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+        fetchJson(API_REC + "?" + qs).then(function (data) {
+          var items = (data.itemListElement || []).map(normItem);
+          if (!items.length) throw new Error("vazio");
+          if (reshuffle) items = shuffle(items);
+          var aviso = data.aviso_filtros || data.a2ui_feedback;
+          renderResults(items, aviso ? String(aviso) : "Indicações fresquinhas do catálogo do DeveSerIsso. Toque em uma crítica para saber onde assistir.");
+        }).catch(function () {
+          var items = shuffle(localFilter(params));
+          if (items.length) {
+            renderResults(items, "Mostrando a seleção do DeveSerIsso salva neste app — a busca ao vivo não respondeu agora.");
+          } else {
+            statusEl.className = "status err";
+            statusEl.textContent = "A busca não respondeu e nada na seleção salva bateu com esses filtros. Tente uma combinação mais simples.";
+            resultsEl.innerHTML = "";
+          }
+        });
+      }
+      document.getElementById("finderForm").addEventListener("submit", function (e) { e.preventDefault(); recommend(false); });
+      document.getElementById("surpriseBtn").addEventListener("click", function () {
+        var pick = shuffle(BAKED.filter(function (b) { return (b.nota || 0) >= 7.8; })).slice(0, 7);
+        statusEl.className = "status";
+        renderResults(pick, "Modo sorte: indicações bem avaliadas do DeveSerIsso, sem filtro nenhum.");
+      });
+
+      /* ---------- Busca no site ---------- */
+      function articleCard(a) {
+        var d = a.dt ? new Date(a.dt + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" }) : "";
+        return '<a class="article" href="' + esc(a.u) + '" target="_blank" rel="noopener">' +
+          (d ? "<time>" + esc(d) + "</time>" : "") +
+          "<h3>" + esc(a.t) + "</h3>" + (a.d ? "<p>" + esc(a.d) + "</p>" : "") + "</a>";
+      }
+      document.getElementById("searchForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var term = document.getElementById("searchInput").value.trim();
+        var box = document.getElementById("searchResults");
+        if (!term) { box.innerHTML = ""; return; }
+        box.innerHTML = '<div class="grid"><div class="skeleton"></div><div class="skeleton"></div></div>';
+        fetchJson(API_BASE + "search?q=" + encodeURIComponent(term)).then(function (data) {
+          var els = (data.mainEntity && data.mainEntity.itemListElement) || [];
+          var items = els.map(function (e2) { return { t: e2.item.name, u: e2.item.url, d: e2.item.description, dt: e2.item.datePublished }; });
+          if (!items.length) throw new Error("vazio");
+          box.innerHTML = '<div class="article-list">' + items.slice(0, 9).map(articleCard).join("") + "</div>";
+        }).catch(function () {
+          var low = term.toLowerCase();
+          var fromRecent = RECENT.filter(function (r) { return (r.t + " " + r.d).toLowerCase().indexOf(low) !== -1; });
+          var fromPool = BAKED.filter(function (b) { return (b.t + " " + (b.to || "")).toLowerCase().indexOf(low) !== -1; })
+            .map(function (b) { return { t: b.t + " — crítica", u: b.link, d: b.sin, dt: null }; });
+          var items = fromRecent.concat(fromPool).slice(0, 9);
+          box.innerHTML = items.length
+            ? '<div class="article-list">' + items.map(articleCard).join("") + "</div>"
+            : '<div class="empty">Nada encontrado para “' + esc(term) + '” agora. Tente um termo mais simples, como “terror” ou “Netflix”.</div>';
+        });
+      });
+
+      /* ---------- Recentes + categorias ---------- */
+      function renderRecent(items) {
+        document.getElementById("recentList").innerHTML = items.slice(0, 6).map(articleCard).join("");
+      }
+      renderRecent(RECENT);
+      document.getElementById("catList").innerHTML = CATS.map(function (c) {
+        return '<a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.t) + (c.d ? " <small>· " + esc(c.d) + "</small>" : "") + "</a>";
+      }).join("");
+      fetchJson(API_BASE + "recent_posts?count=6", 7000).then(function (data) {
+        var els = data.itemListElement || [];
+        if (els.length) renderRecent(els.map(function (e2) { return { t: e2.item.name, u: e2.item.url, d: e2.item.description, dt: e2.item.datePublished }; }));
+      }).catch(function () { /* mantém a seleção salva */ });
+
+      /* ---------- Copiar (MCP / API / llms) ---------- */
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy");
+          function done() { var old = btn.textContent; btn.textContent = "Copiado! ✓"; setTimeout(function () { btn.textContent = old; }, 1800); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+          } else fallback();
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+
+      /* ---------- WebMCP: o agente de IA usa o mesmo app que a pessoa ---------- */
+      (function () {
+        if (!document.modelContext || typeof document.modelContext.registerTool !== "function") return;
+        var EMO = ["rir", "medo", "chorar", "adrenalina", "paixao"];
+        var PLAT = ["netflix", "amazon-prime", "disney", "globoplay", "telecine"];
+        document.modelContext.registerTool({
+          name: "o_que_assistir_hoje",
+          title: "O que assistir hoje?",
+          description: "Indica filmes e séries com críticas do DeveSerIsso a partir de emoção, plataforma, tipo e gênero. Preenche os filtros e mostra o resultado na página, como se a pessoa tivesse clicado. Todos os campos são opcionais.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              emocao: { type: "string", enum: EMO, description: "Como a pessoa quer se sentir: rir, medo, chorar, adrenalina ou paixao." },
+              plataforma: { type: "string", enum: PLAT, description: "Onde vai assistir." },
+              tipo: { type: "string", enum: ["filme", "serie"], description: "Filme ou série." },
+              genero: { type: "string", description: "Gênero em português, ex.: Comédia, Terror, Ficção Científica." },
+              q: { type: "string", description: "Ator, diretor ou filme parecido." }
+            }
+          },
+          annotations: { readOnlyHint: true, consequentialHint: false },
+          execute: async function (p) {
+            p = p || {};
+            setGroup("emocao", EMO.indexOf(p.emocao) > -1 ? p.emocao : "");
+            setGroup("plataforma", PLAT.indexOf(p.plataforma) > -1 ? p.plataforma : "");
+            setGroup("tipo", p.tipo === "filme" || p.tipo === "serie" ? p.tipo : "");
+            document.getElementById("generoSel").value = p.genero || "";
+            document.getElementById("qInput").value = p.q ? String(p.q) : "";
+            recommend(false);
+            var params = { limite: 7 };
+            ["emocao", "plataforma", "tipo"].forEach(function (k) { if (state[k]) params[k] = state[k]; });
+            if (p.genero) params.genero = p.genero;
+            if (p.q) params.q = p.q;
+            var qs = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+            return await fetchJson(API_REC + "?" + qs);
+          }
+        });
+        document.modelContext.registerTool({
+          name: "buscar_no_site",
+          title: "Buscar no DeveSerIsso",
+          description: "Busca críticas, listas e artigos do DeveSerIsso por título, ator ou tema e mostra os resultados na seção Buscar da página.",
+          inputSchema: { type: "object", properties: { q: { type: "string", description: "Termo de busca." } }, required: ["q"] },
+          annotations: { readOnlyHint: true, consequentialHint: false },
+          execute: async function (p) {
+            var term = String((p && p.q) || "").trim();
+            document.getElementById("searchInput").value = term;
+            document.getElementById("searchForm").dispatchEvent(new Event("submit", { cancelable: true }));
+            return await fetchJson(API_BASE + "search?q=" + encodeURIComponent(term));
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
