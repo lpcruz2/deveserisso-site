@@ -395,6 +395,15 @@
         if (item.poster) return item.poster;
         return bakedById[item.id] && bakedById[item.id].poster || "";
       }
+      /* Animação e anime só aparecem quando a pessoa pede (gênero Animação ou citando anime/animação na busca). */
+      function ehAnim(it) {
+        return (it.g || []).some(function (g) { return /anima|anime/i.test(String(g).normalize("NFD").replace(/[̀-ͯ]/g, "")); });
+      }
+      function pediuAnim(params) {
+        var txt = String((params && params.genero) || "") + " " + String((params && params.q) || "");
+        return /anima|anime|desenho/i.test(txt.normalize("NFD").replace(/[̀-ͯ]/g, ""));
+      }
+      function semAnim(arr, params) { return pediuAnim(params) ? arr : arr.filter(function (it) { return !ehAnim(it); }); }
       function normItem(x) {
         return {
           id: x.id, fonte: x.fonte || "", t: x.titulo || x.t, to: x.titulo_original || x.to || null,
@@ -505,7 +514,7 @@
         var now = new Date();
         var start = new Date(now.getFullYear(), 0, 0);
         var day = Math.floor((now - start) / 86400000);
-        var pool = BAKED.filter(function (b) { return (b.nota || 0) >= 7.5; });
+        var pool = BAKED.filter(function (b) { return (b.nota || 0) >= 7.5 && !ehAnim(b); });
         var el = document.getElementById("dailyPick");
         function render(pick) {
         var p = posterFor(pick);
@@ -525,7 +534,7 @@
         var EMOS = ["rir", "medo", "chorar", "adrenalina", "paixao"];
         var qs = "limite=10&emocao=" + EMOS[day % EMOS.length] + "&tipo=" + (day % 2 ? "serie" : "filme");
         fetchJson(API_REC + "?" + qs, 7000).then(function (data) {
-          var itens = (data.itemListElement || []).map(normItem).filter(function (x) { return (x.nota || 0) >= 7.5 && posterFor(x) && x.link; });
+          var itens = (data.itemListElement || []).map(normItem).filter(function (x) { return (x.nota || 0) >= 7.5 && posterFor(x) && x.link && !ehAnim(x); });
           if (!itens.length) return;
           render(seededShuffle(itens, "pick-" + hojeChave())[0]);
         }).catch(function () { /* mantém a escolha salva */ });
@@ -563,7 +572,7 @@
       var lastParams = null;
 
       function localFilter(params) {
-        var out = BAKED.filter(function (b) {
+        var out = semAnim(BAKED, params).filter(function (b) {
           if (params.emocao && b.emo.indexOf(params.emocao) === -1) return false;
           if (params.tipo && b.tipo !== params.tipo) return false;
           if (params.genero && b.g.join(" ").toLowerCase().indexOf(params.genero.toLowerCase()) === -1) return false;
@@ -635,6 +644,7 @@
           var data = res[0];
           var cats = (data.itemListElement || []).map(normItem);
           var exts = ((res[1] && res[1].sem_resenha) || []).map(function (x) { x.fonte = "externo"; return normItem(x); });
+          cats = semAnim(cats, params); exts = semAnim(exts, params);
           if (!cats.length && !exts.length) throw new Error("vazio");
           if (reshuffle && cats.length + exts.length < 3 && params.excluir_filmes) { shownIds = []; return recommend(true); }
           var ord = reshuffle ? shuffle : function (a) { return seededShuffle(a, hojeChave() + sig); };
@@ -672,7 +682,7 @@
       }
       document.getElementById("finderForm").addEventListener("submit", function (e) { e.preventDefault(); recommend(false); });
       document.getElementById("surpriseBtn").addEventListener("click", function () {
-        var pick = shuffle(BAKED.filter(function (b) { return (b.nota || 0) >= 7.8; })).slice(0, 10);
+        var pick = shuffle(BAKED.filter(function (b) { return (b.nota || 0) >= 7.8 && !ehAnim(b); })).slice(0, 10);
         statusEl.className = "status";
         renderResults(pick, "Modo sorte: indicações bem avaliadas do DeveSerIsso, sem filtro nenhum.");
       });
