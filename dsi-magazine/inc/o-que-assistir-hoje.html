@@ -86,6 +86,7 @@
       .btn:hover{background:var(--accent-deep)}
       .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
       .btn.ghost:hover{background:var(--ink);color:var(--bg)}
+      .dsi-bh-bolha{display:none !important}
       .btn.small{padding:9px 16px;min-height:2.6rem;font-size:.88rem}
 
       /* ---------- sections ---------- */
@@ -278,6 +279,7 @@
             <div class="finder-actions">
               <button class="btn" type="submit" id="goBtn">🎬 Encontrar minha recomendação</button>
               <button class="btn ghost" type="button" id="surpriseBtn">🎲 Surpreenda-me</button>
+              <button class="btn ghost" type="button" data-curador="filtros">💬 Prefere conversar?</button>
             </div>
             <p class="status" id="statusLine" role="status" aria-live="polite"></p>
           </form>
@@ -503,13 +505,13 @@
       }
       function renderResults(items, note) {
         if (!items.length) {
-          resultsEl.innerHTML = '<div class="empty">Nenhuma indicação bateu com essa combinação. Tente afrouxar um filtro — tirar o gênero ou a plataforma costuma resolver. 🙂</div>';
+          resultsEl.innerHTML = '<div class="empty">Nenhuma indicação bateu com essa combinação. Tente afrouxar um filtro — tirar o gênero ou a plataforma costuma resolver. 🙂<p style="margin-top:12px"><button class="btn ghost" type="button" data-curador="sem_resultado">💬 Prefere conversar? Fale com o Curador</button></p></div>';
           return;
         }
         var top = items[0], rest = items.slice(1, 7);
         var html = featHtml(top, "Nossa indicação para você");
         if (rest.length) html += '<div class="grid">' + rest.map(cardHtml).join("") + "</div>";
-        html += '<p style="margin-top:18px"><button class="btn ghost" type="button" id="againBtn">🔀 Não convenceu — mostrar outras</button></p>';
+        html += '<p style="margin-top:18px"><button class="btn ghost" type="button" id="againBtn">🔀 Não convenceu — mostrar outras</button> <button class="btn ghost" type="button" data-curador="nao_convenceu">💬 Prefere conversar?</button></p>';
         resultsEl.innerHTML = html;
         if (note) statusEl.textContent = note;
         var again = document.getElementById("againBtn");
@@ -624,6 +626,22 @@
         });
       });
 
+      /* ---------- Curador (chat do site): abre o widget que já existe ---------- */
+      function abrirCurador(origem) {
+        var bolha = document.querySelector(".dsi-bh-bolha");
+        var painel = document.querySelector(".dsi-bh-painel");
+        if (bolha && painel) {
+          if (!painel.classList.contains("aberto")) bolha.click();
+        } else {
+          window.open("https://deveserisso.com.br/filme-serie-bom-assistir-hoje/", "_blank", "noopener");
+        }
+        if (typeof window.gtag === "function") window.gtag("event", "curador_aberto_app_hoje", { origem: origem });
+      }
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("[data-curador]");
+        if (b) abrirCurador(b.getAttribute("data-curador"));
+      });
+
       /* ---------- WebMCP: o agente de IA usa o mesmo app que a pessoa ---------- */
       (function () {
         if (!document.modelContext || typeof document.modelContext.registerTool !== "function") return;
@@ -675,5 +693,6 @@
         });
       })();
     </script>
+    <script src="https://deveserisso.com.br/blog/wp-content/themes/dsi-magazine/assets/js/bilheteiro-widget.js?ver=1.12.8" defer></script>
   </body>
 </html>
