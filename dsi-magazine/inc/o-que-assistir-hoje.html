@@ -71,6 +71,12 @@
       .mood-chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;min-height:2.75rem}
       .mood-chip:hover{background:var(--ink);color:var(--bg)}
 
+      .modo-agente{display:flex;flex-direction:column}
+      .modo-agente>#encontrar{order:-2}
+      .modo-agente>.hero{order:-1}
+      .sem-critica{font-size:.82rem;color:var(--muted);font-style:italic}
+      .results{scroll-margin-top:90px}
+      .voltar-normal{margin:0 0 14px}
       .pick-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
       .pick-card .ph{position:relative;aspect-ratio:16/9;background:var(--bg2)}
       .pick-card .ph img{width:100%;height:100%;object-fit:cover}
@@ -377,12 +383,13 @@
       }
       function normItem(x) {
         return {
-          id: x.id, t: x.titulo || x.t, to: x.titulo_original || x.to || null,
-          tipo: x.tipo, ano: x.ano, g: x.genero || x.g || [], nota: x.nota,
-          sin: x.sinopse || x.sin || "", el: x.elenco || x.el || [], dir: x.direcao || x.dir || [],
+          id: x.id, fonte: x.fonte || "", t: x.titulo || x.t, to: x.titulo_original || x.to || null,
+          tipo: x.tipo, ano: x.ano || x.ano_lancamento, g: x.genero || x.generos || x.g || [], nota: x.nota,
+          sin: x.sinopse || x.sin || "", el: x.elenco || x.atores || x.el || [], dir: x.direcao || x.dir || [],
           "class": x.classificacao_br || x["class"] || null,
-          fatos: x.baseado_fatos_reais != null ? x.baseado_fatos_reais : x.fatos,
-          link: x.link, poster: x.poster
+          fatos: x.baseado_fatos_reais != null ? x.baseado_fatos_reais : (x.fatos_reais != null ? x.fatos_reais : x.fatos),
+          plat: x.plataformas || [], emo: x.emocoes || [],
+          link: x.link, poster: x.poster || x.poster_url
         };
       }
       function metaLine(it) {
@@ -412,7 +419,7 @@
           '<div class="card-body"><h3>' + esc(it.t) + (it.to && it.to !== it.t ? ' <span style="font-size:.85rem;color:var(--muted)">(' + esc(it.to) + ")</span>" : "") + "</h3>" +
           '<div class="meta">' + esc(metaLine(it)) + "</div>" +
           (it.sin ? '<p class="sinopse">' + esc(it.sin) + "</p>" : "") +
-          '<div class="foot"><a class="card-link" href="' + esc(it.link) + '" target="_blank" rel="noopener">Ler a crítica no DeveSerIsso →</a></div>' +
+          '<div class="foot">' + (it.link ? '<a class="card-link" href="' + esc(it.link) + '" target="_blank" rel="noopener">Ler a crítica no DeveSerIsso →</a>' : '<span class="sem-critica">Ainda sem crítica no DeveSerIsso</span>') + "</div>" +
           "</div></article>";
       }
       function featHtml(raw, whyLabel) {
@@ -427,8 +434,25 @@
           genresHtml(it) +
           (it.sin ? '<p class="sinopse">' + esc(it.sin) + "</p>" : "") +
           peopleHtml(it) +
-          '<p style="margin:14px 0 0"><a class="btn small" href="' + esc(it.link) + '" target="_blank" rel="noopener">Ler a crítica completa</a></p>' +
+          '<p style="margin:14px 0 0">' + (it.link ? '<a class="btn small" href="' + esc(it.link) + '" target="_blank" rel="noopener">Ler a crítica completa</a>' : '<span class="sem-critica">Ainda sem crítica no DeveSerIsso</span>') + "</p>" +
           "</div></article>";
+      }
+
+      /* ---------- Ordem do dia: muda sozinha a cada dia, estável dentro do dia ---------- */
+      function hojeChave() {
+        var d = new Date();
+        return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+      }
+      function seededShuffle(arr, seedStr) {
+        var h = 1779033703 ^ seedStr.length;
+        for (var i = 0; i < seedStr.length; i++) { h = Math.imul(h ^ seedStr.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+        function rnd() {
+          h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16;
+          return (h >>> 0) / 4294967296;
+        }
+        var a = arr.slice();
+        for (var j = a.length - 1; j > 0; j--) { var k = Math.floor(rnd() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+        return a;
       }
 
       /* ---------- Escolha do dia ---------- */
@@ -437,8 +461,8 @@
         var start = new Date(now.getFullYear(), 0, 0);
         var day = Math.floor((now - start) / 86400000);
         var pool = BAKED.filter(function (b) { return (b.nota || 0) >= 7.5; });
-        var pick = pool[(day * 7 + 3) % pool.length];
         var el = document.getElementById("dailyPick");
+        function render(pick) {
         var p = posterFor(pick);
         var dateStr = now.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
         el.innerHTML =
@@ -450,6 +474,16 @@
           (pick.sin ? '<p class="sinopse">' + esc(pick.sin) + "</p>" : "") +
           genresHtml(pick) +
           '<a class="btn small" href="' + esc(pick.link) + '" target="_blank" rel="noopener">Por que vale a pena? Leia a crítica</a></div>';
+        }
+        render(pool[(day * 7 + 3) % pool.length]);
+        /* Ao vivo: cada dia sorteia (com semente do dia) entre títulos bem avaliados de uma emoção e de um tipo que giram diariamente. */
+        var EMOS = ["rir", "medo", "chorar", "adrenalina", "paixao"];
+        var qs = "limite=10&emocao=" + EMOS[day % EMOS.length] + "&tipo=" + (day % 2 ? "serie" : "filme");
+        fetchJson(API_REC + "?" + qs, 7000).then(function (data) {
+          var itens = (data.itemListElement || []).map(normItem).filter(function (x) { return (x.nota || 0) >= 7.5 && posterFor(x) && x.link; });
+          if (!itens.length) return;
+          render(seededShuffle(itens, "pick-" + hojeChave())[0]);
+        }).catch(function () { /* mantém a escolha salva */ });
       })();
 
       /* ---------- Filtros (pills) ---------- */
@@ -508,7 +542,7 @@
           resultsEl.innerHTML = '<div class="empty">Nenhuma indicação bateu com essa combinação. Tente afrouxar um filtro — tirar o gênero ou a plataforma costuma resolver. 🙂<p style="margin-top:12px"><button class="btn ghost" type="button" data-curador="sem_resultado">💬 Prefere conversar? Fale com o Curador</button></p></div>';
           return;
         }
-        var top = items[0], rest = items.slice(1, 7);
+        lastItems = items; var top = items[0], rest = items.slice(1, qtdItens);
         var html = featHtml(top, "Nossa indicação para você");
         if (rest.length) html += '<div class="grid">' + rest.map(cardHtml).join("") + "</div>";
         html += '<p style="margin-top:18px"><button class="btn ghost" type="button" id="againBtn">🔀 Não convenceu — mostrar outras</button> <button class="btn ghost" type="button" data-curador="nao_convenceu">💬 Prefere conversar?</button></p>';
@@ -527,6 +561,8 @@
           return r.json();
         });
       }
+      var shownIds = [], shownSig = "", lastItems = [], qtdItens = 10;
+      var EMO_GEN = { rir: "Comédia", medo: "Terror", chorar: "Drama", adrenalina: "Ação", paixao: "Romance" };
       function recommend(reshuffle) {
         var params = {};
         if (state.emocao) params.emocao = state.emocao;
@@ -535,16 +571,47 @@
         if (state.fatos) params.baseado_fatos_reais = state.fatos;
         var g = document.getElementById("generoSel").value; if (g) params.genero = g;
         var q = document.getElementById("qInput").value.trim(); if (q) params.q = q;
-        params.limite = 7;
+        params.limite = 10;
+        var sig = JSON.stringify(params);
+        if (reshuffle && sig === shownSig && shownIds.length) {
+          params.excluir_filmes = JSON.stringify(shownIds);
+        } else { shownIds = []; }
+        shownSig = sig;
         lastParams = params;
         statusEl.className = "status";
         statusEl.textContent = "Buscando no catálogo do DeveSerIsso…";
         resultsEl.innerHTML = '<div class="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>';
         var qs = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
-        fetchJson(API_REC + "?" + qs).then(function (data) {
-          var items = (data.itemListElement || []).map(normItem);
-          if (!items.length) throw new Error("vazio");
-          if (reshuffle) items = shuffle(items);
+        function toQs(o) { return Object.keys(o).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(o[k]); }).join("&"); }
+        var extParams = {};
+        Object.keys(params).forEach(function (k) { extParams[k] = params[k]; });
+        var extReq = (extParams.genero || extParams.q || extParams.plataforma || extParams.baseado_fatos_reais || extParams.emocao) ? fetchJson(API_REC + "?" + toQs(extParams)).catch(function () { return {}; }) : Promise.resolve({});
+        return Promise.all([fetchJson(API_REC + "?" + qs), extReq]).then(function (res) {
+          var data = res[0];
+          var cats = (data.itemListElement || []).map(normItem);
+          var exts = ((res[1] && res[1].sem_resenha) || []).map(function (x) { x.fonte = "externo"; return normItem(x); });
+          if (!cats.length && !exts.length) throw new Error("vazio");
+          if (reshuffle && cats.length + exts.length < 3 && params.excluir_filmes) { shownIds = []; return recommend(true); }
+          var ord = reshuffle ? shuffle : function (a) { return seededShuffle(a, hojeChave() + sig); };
+          if (params.q) {
+            var plano = function (t) { return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+            var tokens = plano(params.q).split(/\s+/).filter(Boolean);
+            var bate = function (it) {
+              var hay = plano([it.t, it.to].concat(it.el || [], it.dir || []).join(" "));
+              return tokens.every(function (tk) { return hay.indexOf(tk) !== -1; });
+            };
+            var c2 = cats.filter(bate), e2 = exts.filter(bate);
+            if (c2.length + e2.length) { cats = c2; exts = e2; }
+          }
+          if (params.emocao) { var e5 = exts.filter(function (it) { return it.emo.indexOf(params.emocao) !== -1; }); if (e5.length) exts = e5; }
+          if (params.plataforma) exts = exts.filter(function (it) { return it.plat.indexOf(params.plataforma) !== -1; });
+          if (/^sim/i.test(params.baseado_fatos_reais || "")) { var e4 = exts.filter(function (it) { return it.fatos === true; }); if (e4.length) exts = e4; }
+          if (!cats.length && !exts.length) throw new Error("vazio");
+          cats = ord(cats); exts = ord(exts);
+          var items = cats.slice(0, 6).concat(exts.slice(0, 4));
+          var sobra = cats.slice(6).concat(exts.slice(4));
+          items = items.concat(sobra).slice(0, qtdItens);
+          items.forEach(function (it) { if (it.id != null) shownIds.push({ fonte: it.fonte === "externo" ? "externo" : "catalogo", id: it.id }); });
           var aviso = data.aviso_filtros || data.a2ui_feedback;
           renderResults(items, aviso ? String(aviso) : "Indicações fresquinhas do catálogo do DeveSerIsso. Toque em uma crítica para saber onde assistir.");
         }).catch(function () {
@@ -560,7 +627,7 @@
       }
       document.getElementById("finderForm").addEventListener("submit", function (e) { e.preventDefault(); recommend(false); });
       document.getElementById("surpriseBtn").addEventListener("click", function () {
-        var pick = shuffle(BAKED.filter(function (b) { return (b.nota || 0) >= 7.8; })).slice(0, 7);
+        var pick = shuffle(BAKED.filter(function (b) { return (b.nota || 0) >= 7.8; })).slice(0, 10);
         statusEl.className = "status";
         renderResults(pick, "Modo sorte: indicações bem avaliadas do DeveSerIsso, sem filtro nenhum.");
       });
@@ -669,13 +736,58 @@
             setGroup("tipo", p.tipo === "filme" || p.tipo === "serie" ? p.tipo : "");
             document.getElementById("generoSel").value = p.genero || "";
             document.getElementById("qInput").value = p.q ? String(p.q) : "";
-            recommend(false);
-            var params = { limite: 7 };
-            ["emocao", "plataforma", "tipo"].forEach(function (k) { if (state[k]) params[k] = state[k]; });
-            if (p.genero) params.genero = p.genero;
-            if (p.q) params.q = p.q;
-            var qs = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
-            return await fetchJson(API_REC + "?" + qs);
+            await recommend(false);
+            return {
+              total: Math.min(lastItems.length, qtdItens),
+              titulos: lastItems.slice(0, qtdItens).map(function (it) {
+                return { titulo: it.t, tipo: it.tipo, ano: it.ano, nota: it.nota, elenco: (it.el || []).slice(0, 3), link: it.link || null, no_site: !!it.link };
+              })
+            };
+          }
+        });
+        document.modelContext.registerTool({
+          name: "montar_noite",
+          title: "Montar a noite de cinema",
+          description: "Monta a página para o pedido da pessoa: aplica os filtros, destaca a melhor indicação no topo, mostra a lista logo abaixo e desce os blocos menos úteis (busca, recentes). Devolve os títulos para o agente responder. A pessoa pode voltar ao normal pelo botão na página. Todos os campos são opcionais.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              emocao: { type: "string", enum: EMO, description: "Como a pessoa quer se sentir: rir, medo, chorar, adrenalina ou paixao." },
+              plataforma: { type: "string", enum: PLAT, description: "Onde vai assistir." },
+              tipo: { type: "string", enum: ["filme", "serie"], description: "Filme ou série." },
+              genero: { type: "string", description: "Gênero em português, ex.: Comédia, Terror." },
+              quantidade: { type: "integer", minimum: 1, maximum: 10, description: "Quantos títulos mostrar, de 1 a 10. Padrão 10." }
+            }
+          },
+          annotations: { readOnlyHint: true, consequentialHint: false },
+          execute: async function (p) {
+            p = p || {};
+            var n = parseInt(p.quantidade, 10);
+            qtdItens = Math.max(1, Math.min(10, isNaN(n) ? 10 : n));
+            setGroup("emocao", EMO.indexOf(p.emocao) > -1 ? p.emocao : "");
+            setGroup("plataforma", PLAT.indexOf(p.plataforma) > -1 ? p.plataforma : "");
+            setGroup("tipo", p.tipo === "filme" || p.tipo === "serie" ? p.tipo : "");
+            document.getElementById("generoSel").value = p.genero || "";
+            document.getElementById("qInput").value = "";
+            document.querySelector("main").classList.add("modo-agente");
+            if (!document.getElementById("voltarNormal")) {
+              var bar = document.createElement("p");
+              bar.className = "voltar-normal"; bar.id = "voltarNormal";
+              bar.innerHTML = '<button class="btn ghost" type="button">↩ Voltar ao normal</button>';
+              bar.firstChild.addEventListener("click", function () {
+                document.querySelector("main").classList.remove("modo-agente");
+                qtdItens = 10; bar.remove();
+              });
+              resultsEl.parentNode.insertBefore(bar, resultsEl);
+            }
+            await recommend(false);
+            resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            return {
+              total: Math.min(lastItems.length, qtdItens),
+              titulos: lastItems.slice(0, qtdItens).map(function (it) {
+                return { titulo: it.t, tipo: it.tipo, ano: it.ano, nota: it.nota, elenco: (it.el || []).slice(0, 3), link: it.link || null, no_site: !!it.link };
+              })
+            };
           }
         });
         document.modelContext.registerTool({

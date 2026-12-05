@@ -284,24 +284,51 @@ function dsi_highlight_search( string $text ): string {
 // =============================================================================
 // 12. PAGINAÇÃO — helper para usar em todos os archives
 // =============================================================================
+// Páginas a mostrar: primeira, segunda, últimas duas, vizinhas da atual e de dez em dez.
+// Assim qualquer página fica a poucos cliques da primeira (antes só havia atual ±3 e a última).
+function dsi_page_numbers( int $current, int $total ): array {
+	$set = [ 1, 2, $total - 1, $total ];
+	for ( $i = $current - 3; $i <= $current + 3; $i++ ) {
+		$set[] = $i;
+	}
+	for ( $i = 10; $i < $total; $i += 10 ) {
+		$set[] = $i;
+	}
+	$set = array_unique( array_filter( $set, fn( $n ) => $n >= 1 && $n <= $total ) );
+	sort( $set );
+	return $set;
+}
+
 function dsi_pagination( array $args = [] ): void {
-	$defaults = [
-		'prev_text' => '← Página anterior',
-		'next_text' => 'Próxima página →',
-		'mid_size'  => 3,
-		'type'      => 'array',
-	];
-	$links = paginate_links( array_merge( $defaults, $args, [ 'type' => 'array' ] ) );
-	if ( ! $links ) return;
-	$current  = max( 1, get_query_var( 'paged' ) );
-	$total    = isset( $args['total'] ) ? $args['total'] : $GLOBALS['wp_query']->max_num_pages;
+	$current = max( 1, get_query_var( 'paged' ) );
+	$total   = isset( $args['total'] ) ? (int) $args['total'] : (int) $GLOBALS['wp_query']->max_num_pages;
+	if ( $total < 2 ) return;
+	$links = [];
+	if ( $current > 1 ) {
+		$links[] = '<a class="prev page-numbers" href="' . esc_url( get_pagenum_link( $current - 1 ) ) . '">← Página anterior</a>';
+	}
+	$prev = 0;
+	foreach ( dsi_page_numbers( $current, $total ) as $n ) {
+		if ( $prev && $n - $prev === 2 ) {
+			$links[] = '<a class="page-numbers" href="' . esc_url( get_pagenum_link( $prev + 1 ) ) . '">' . ( $prev + 1 ) . '</a>';
+		} elseif ( $prev && $n - $prev > 2 ) {
+			$links[] = '<span class="page-numbers dots">…</span>';
+		}
+		$links[] = $n === $current
+			? '<span aria-current="page" class="page-numbers current">' . $n . '</span>'
+			: '<a class="page-numbers" href="' . esc_url( get_pagenum_link( $n ) ) . '">' . $n . '</a>';
+		$prev = $n;
+	}
+	$show_next = $args['show_next'] ?? true;
 	?>
 	<nav class="dsi-pagination" aria-label="Paginação">
 		<span class="dsi-pagination__info"><?php printf( 'Página %d de %d', $current, $total ); ?></span>
-		<div class="dsi-pagination__pages">
+		<div class="dsi-pagination__pages" style="flex-wrap:wrap;justify-content:center">
 			<?php echo implode( '', $links ); ?>
 		</div>
-		<a href="<?php echo next_posts( $total, false ); ?>" class="dsi-pagination__next">Próxima página →</a>
+		<?php if ( $show_next && $current < $total ) : ?>
+			<a href="<?php echo esc_url( next_posts( $total, false ) ); ?>" class="dsi-pagination__next">Próxima página →</a>
+		<?php endif; ?>
 	</nav>
 	<?php
 }
@@ -560,6 +587,75 @@ add_filter( 'wp_nav_menu_objects', function ( array $itens, $args ): array {
 		return $pai === 0 || isset( $pais_az[ $pai ] );
 	} ) );
 }, 10, 2 );
+
+// Submenu "Rapidinhas" com as 4 Web Stories mais recentes (2026-11-20, pedido do
+// gestor). Os filhos sao gerados a cada render a partir dos posts publicados do
+// tipo web-story, entao o menu se atualiza sozinho quando sai uma story nova.
+// O item pai passa a apontar direto para /rapidinhas/ (evita o 301 de /category/).
+add_filter( 'wp_nav_menu_objects', function ( array $itens, $args ): array {
+	$classe = isset( $args->menu_class ) ? (string) $args->menu_class : '';
+	if ( strpos( $classe, 'dsi-masthead__nav-list' ) === false && strpos( $classe, 'dsi-mobile-nav__list' ) === false ) {
+		return $itens;
+	}
+	$pai = null;
+	foreach ( $itens as $item ) {
+		if ( (int) $item->menu_item_parent === 0 && untrailingslashit( (string) wp_parse_url( (string) $item->url, PHP_URL_PATH ) ) !== ''
+			&& in_array( untrailingslashit( (string) wp_parse_url( (string) $item->url, PHP_URL_PATH ) ), [ '/rapidinhas', '/category/rapidinhas', '/web-stories' ], true ) ) {
+			$pai = $item;
+			break;
+		}
+	}
+	if ( ! $pai ) {
+		return $itens;
+	}
+	$stories = get_posts( [
+		'post_type'              => 'web-story',
+		'post_status'            => 'publish',
+		'posts_per_page'         => 4,
+		'orderby'                => 'date',
+		'order'                  => 'DESC',
+		'no_found_rows'          => true,
+		'update_post_term_cache' => false,
+		'update_post_meta_cache' => false,
+	] );
+	if ( ! $stories ) {
+		return $itens;
+	}
+	$pai->url       = home_url( '/rapidinhas/' );
+	$pai->classes[] = 'menu-item-has-children';
+	$pai->classes[] = 'dsi-menu-rapidinhas';
+	$ordem          = 0;
+	foreach ( $stories as $s ) {
+		$ordem++;
+		$filho                          = new stdClass();
+		$filho->ID                      = -1000 - $ordem;
+		$filho->db_id                   = $filho->ID;
+		$filho->menu_item_parent        = (string) $pai->ID;
+		$filho->menu_order              = 1000 + $ordem;
+		$filho->title                   = get_the_title( $s );
+		$filho->url                     = get_permalink( $s );
+		$filho->target                  = '';
+		$filho->attr_title              = '';
+		$filho->description             = '';
+		$filho->xfn                     = '';
+		$filho->classes                 = [ 'menu-item', 'dsi-menu-rapidinhas-story' ];
+		$filho->type                    = 'custom';
+		$filho->object                  = 'custom';
+		$filho->object_id               = $filho->ID;
+		$filho->type_label              = '';
+		$filho->current                 = false;
+		$filho->current_item_ancestor   = false;
+		$filho->current_item_parent     = false;
+		$itens[]                        = $filho;
+	}
+	return $itens;
+}, 15, 2 );
+
+// Web Stories validas no Google (2026-11-20). Com o SSR do plugin ligado, o HTML sai
+// "transformed" com <link rel=preload onload> e <noscript><link>, que o Search Console
+// rejeita ("noscript tem tag filha nao permitida", "atributos on*"). Desligando o SSR a
+// pagina volta a ser AMP padrao (a historia crua passa no validador).
+add_filter( 'web_stories_enable_ssr', '__return_false' );
 
 // Link de documentação da API na home (2026-10-17). O scan de agent readiness
 // (orank, check public-api-docs) acha a documentação em /api, que faz 301 para
@@ -1972,18 +2068,24 @@ function dsi_recomendar_filme( WP_REST_Request $req ): WP_REST_Response {
 				$tem_genero = true;
 			}
 		}
-		if ( $filtro_emocao !== null && ! empty( $d['emocao'] ) ) {
-			foreach ( $d['emocao'] as $e ) {
+		$emocoes_ia   = dsi_score_csv_para_array( (string) get_post_meta( $post->ID, '_dsi_emocao_ia', true ) );
+		$emocoes_post = ! empty( $d['emocao'] ) ? $d['emocao'] : ( $emocoes_ia ?: dsi_emocoes_por_genero( (array) ( $d['genero'] ?? [] ) ) );
+		$tem_emocao = false;
+		$tem_plat   = false;
+		if ( $filtro_emocao !== null && $emocoes_post ) {
+			foreach ( $emocoes_post as $e ) {
 				if ( strpos( dsi_dt_normalize_key( $e ), $filtro_emocao ) !== false ) {
 					$score += DSI_SCORE_PESO_EMOCAO * $fator_emocao;
+					$tem_emocao = true;
 					break;
 				}
 			}
 		}
 		// Plataformas viraram tags na reestruturação de taxonomia (2026-09-23);
 		// has_category sozinho parou de pontuar qualquer plataforma.
-		if ( $filtro_plataforma && ( has_tag( $filtro_plataforma, $post ) || has_category( $filtro_plataforma, $post ) ) ) {
+		if ( $filtro_plataforma && ( has_tag( $filtro_plataforma, $post ) || has_category( $filtro_plataforma, $post ) || array_intersect( $filtro_plataforma, dsi_score_csv_para_array( (string) get_post_meta( $post->ID, '_dsi_plataformas_tmdb', true ) ) ) ) ) {
 			$score += DSI_SCORE_PESO_PLATAFORMA * $fator_plataforma;
+			$tem_plat = true;
 		}
 		if ( $temas_pessoa ) {
 			$score += DSI_SCORE_PESO_TEMAS * dsi_score_jaccard( $temas_pessoa, $d['temas'] ?? [] );
@@ -1997,9 +2099,10 @@ function dsi_recomendar_filme( WP_REST_Request $req ): WP_REST_Response {
 				$score += DSI_SCORE_PESO_ATOR_PEDIDO;
 			}
 		}
-		if ( $filtro_fatos !== null && isset( $d['baseado_fatos_reais'] ) ) {
+		$fatos_post = $d['baseado_fatos_reais'] ?? ( get_post_meta( $post->ID, '_dsi_fatos_tmdb', true ) === '1' ? true : null );
+		if ( $filtro_fatos !== null && $fatos_post !== null ) {
 			$quer_sim = strpos( $filtro_fatos, 'sim' ) === 0;
-			if ( $d['baseado_fatos_reais'] === $quer_sim ) {
+			if ( $fatos_post === $quer_sim ) {
 				$score += DSI_SCORE_PESO_EMOCAO; // mesmo peso de um sinal "grosso" -- decisão explícita do visitante
 			}
 		}
@@ -2035,7 +2138,7 @@ function dsi_recomendar_filme( WP_REST_Request $req ): WP_REST_Response {
 			}
 		}
 
-		$candidatos[] = [ 'score' => $score, 'post' => $post, 'dados' => $d, 'tem_ator' => $tem_ator, 'tem_genero' => $tem_genero, 'viola_exclusao' => $viola_exclusao, 'tem_ambientacao' => $tem_ambientacao ];
+		$candidatos[] = [ 'score' => $score, 'post' => $post, 'dados' => $d, 'tem_ator' => $tem_ator, 'tem_genero' => $tem_genero, 'viola_exclusao' => $viola_exclusao, 'tem_ambientacao' => $tem_ambientacao, 'tem_emocao' => $tem_emocao, 'tem_plat' => $tem_plat ];
 	}
 
 	global $wpdb;
@@ -2117,6 +2220,17 @@ function dsi_recomendar_filme( WP_REST_Request $req ): WP_REST_Response {
 				$score          += DSI_SCORE_PESO_GENERO + 5 * min( $acertos_epoca, 4 );
 			}
 		}
+		$emocoes_linha = dsi_score_csv_para_array( (string) ( $linha['emocoes'] ?? '' ) );
+		if ( $filtro_emocao !== null && in_array( $filtro_emocao, $emocoes_linha, true ) ) {
+			$score += DSI_SCORE_PESO_EMOCAO;
+		}
+		$plat_linha = dsi_score_csv_para_array( (string) ( $linha['plataformas'] ?? '' ) );
+		if ( $filtro_plataforma && array_intersect( $filtro_plataforma, $plat_linha ) ) {
+			$score += DSI_SCORE_PESO_PLATAFORMA;
+		}
+		if ( $filtro_fatos !== null && strpos( $filtro_fatos, 'sim' ) === 0 && (string) ( $linha['fatos_reais'] ?? '' ) === '1' ) {
+			$score += DSI_SCORE_PESO_EMOCAO;
+		}
 		if ( $score <= 0 ) {
 			continue; // mesma honestidade da lista com resenha -- sem sinal, sem entrar
 		}
@@ -2140,6 +2254,9 @@ function dsi_recomendar_filme( WP_REST_Request $req ): WP_REST_Response {
 				'temas'           => $temas_linha,
 				'sinopse'         => $linha['sinopse'],
 				'poster_url'      => $linha['poster_url'],
+				'plataformas'     => $plat_linha,
+				'emocoes'         => $emocoes_linha,
+				'fatos_reais'     => ( (string) ( $linha['fatos_reais'] ?? '' ) === '1' ) ? true : null,
 			],
 		];
 	}
@@ -2222,6 +2339,18 @@ function dsi_recomendar_filme( WP_REST_Request $req ): WP_REST_Response {
 	// <= 0, devolver vazio é mais honesto que forçar um palpite. Fatores de
 	// insistência nunca zeram sozinhos, então isso continua raro de acontecer
 	// à toa.
+	// Ordenacao das criticas (2026-12-05): emocao e plataforma pedidas agora
+	// excluem quem nao casa, desde que sobrem ao menos 3 que casam (senao
+	// mantem o preenchimento antigo, pra nao esvaziar a lista).
+	foreach ( [ 'tem_emocao' => $filtro_emocao !== null, 'tem_plat' => ! empty( $filtro_plataforma ) ] as $chave_flag => $pediu_flag ) {
+		if ( $pediu_flag ) {
+			$casam = array_values( array_filter( $candidatos, fn( array $c ): bool => ! empty( $c[ $chave_flag ] ) ) );
+			if ( count( $casam ) >= 3 ) {
+				$candidatos = $casam;
+			}
+		}
+	}
+
 	$pediu_algum_soft = ( ! empty( $filtro_plataforma ) || $filtro_emocao !== null || $filtro_genero !== null || $filtro_fatos !== null );
 	if ( $pediu_algum_soft && ! empty( $candidatos ) && $candidatos[0]['score'] <= 0 ) {
 		$candidatos = [];
@@ -3211,7 +3340,22 @@ function dsi_bilheteiro_chat( WP_REST_Request $req ): WP_REST_Response {
 	// resposta indefinidamente.
 	// O limite curto do chat so vale depois que a pessoa disse o genero (eval K08, 2026-10-12: duas mensagens fora do
 	// tema ja contavam como perguntas respondidas e o Curador buscava lista sem genero, em laco de "nao achei nada").
+	$fechou_por_sinal_forte = false;
+	$campos_nao_perguntados = [];
 	$limite_atingido = $perguntas_feitas >= ( ( ! empty( $contexto_minigames['sem_minigames'] ) && $estado['genero'] !== null ) ? DSI_BILHETEIRO_LIMITE_PERGUNTAS_CHAT : DSI_BILHETEIRO_LIMITE_PERGUNTAS );
+	// Sinal forte no chat (relatorio semanal 2026-11-02: "Harry Potter" e "Filme
+	// de acao" receberam mais uma pergunta e a pessoa saiu): genero real mais
+	// titulo de referencia ou formato ja bastam pra lista; ator e plataforma
+	// ficam pra refinar depois dela.
+	if ( ! empty( $contexto_minigames['sem_minigames'] ) && ! $limite_atingido ) {
+		$tem_real = static function ( $v ): bool {
+			return is_string( $v ) && $v !== '' && $v !== DSI_BILHETEIRO_SEM_PREFERENCIA;
+		};
+		if ( $tem_real( $estado['genero'] ) && ( $tem_real( $estado['q'] ?? null ) || $tem_real( $estado['tipo'] ?? null ) ) ) {
+			$limite_atingido = true;
+			$fechou_por_sinal_forte = true;
+		}
+	}
 	if ( $limite_atingido || $pedido_pular ) {
 		foreach ( dsi_bilheteiro_campos_obrigatorios( $contexto_minigames ) as $campo ) {
 			if ( in_array( $campo, DSI_BILHETEIRO_CAMPOS_ARRAY, true ) ) {
@@ -3219,6 +3363,11 @@ function dsi_bilheteiro_chat( WP_REST_Request $req ): WP_REST_Response {
 			}
 			if ( $estado[ $campo ] === null ) {
 				$estado[ $campo ] = DSI_BILHETEIRO_SEM_PREFERENCIA;
+				// Revisao semanal 2026-12-05: o sentinela gravado aqui nao e resposta da
+				// pessoa. Na lista por sinal forte o campo nunca foi perguntado; so o log distingue.
+				if ( $fechou_por_sinal_forte ) {
+					$campos_nao_perguntados[] = $campo;
+				}
 			}
 		}
 	}
@@ -3265,7 +3414,8 @@ function dsi_bilheteiro_chat( WP_REST_Request $req ): WP_REST_Response {
 		'sessao_id'        => $sessao_id,
 		'mensagem'         => $mensagem,
 		'estado_antes'     => $estado_antes,
-		'estado_depois'    => $estado,
+		// So no log: campos fechados como "sem preferencia" sem a pessoa ter sido perguntada.
+		'estado_depois'    => $campos_nao_perguntados ? $estado + [ 'nao_perguntados' => $campos_nao_perguntados ] : $estado,
 		'pedido_pular'     => $pedido_pular,
 		'perguntas_feitas' => $perguntas_feitas,
 		'pronto'           => $deve_parar && ! $sem_lista,
@@ -4915,6 +5065,21 @@ function dsi_bilheteiro_registrar_feedback( string $sessao_id, int $rodada, stri
 }
 
 // -------------------- Cache de filme externo (PRD seção 6) --------------------
+/**
+ * Emocao pedida (rir|medo|chorar|adrenalina|paixao) deduzida do genero quando a ficha nao traz emocao.
+ */
+function dsi_emocoes_por_genero( array $generos ): array {
+	$mapa = [ 'comedia' => 'rir', 'terror' => 'medo', 'drama' => 'chorar', 'acao' => 'adrenalina', 'romance' => 'paixao' ];
+	$out  = [];
+	foreach ( $generos as $g ) {
+		$k = dsi_dt_normalize_key( (string) $g );
+		if ( isset( $mapa[ $k ] ) ) {
+			$out[] = $mapa[ $k ];
+		}
+	}
+	return array_values( array_unique( $out ) );
+}
+
 function dsi_filme_externo_table_name(): string {
 	global $wpdb;
 	return $wpdb->prefix . 'dsi_filme_externo_cache';
@@ -4929,7 +5094,10 @@ add_action( 'init', function (): void {
 	// recomendacoes conta "apareceu de verdade na lista sem_resenha de uma
 	// resposta real" (nunca incrementado durante import em massa).
 	// 1.3 (2026-09-28): epoca do titulo (ver dsi_classificar_epoca).
-	$versao_atual = '1.3';
+	// 1.5 (2026-12-05): emocoes (csv de rir|medo|chorar|adrenalina|paixao) classificadas por IA a partir de sinopse/generos/temas.
+	// 1.4 (2026-12-05): plataformas (streaming BR, csv de slugs) e fatos_reais (1 = palavra-chave
+	// de historia real no TMDB; NULL = desconhecido), carregados do TMDB em lote.
+	$versao_atual = '1.5';
 	if ( get_option( 'dsi_filme_externo_cache_versao' ) === $versao_atual ) {
 		return;
 	}
@@ -4959,6 +5127,9 @@ add_action( 'init', function (): void {
 		liberado_em DATETIME NULL,
 		post_id_gerado BIGINT UNSIGNED NULL,
 		epoca VARCHAR(32) NULL,
+		plataformas VARCHAR(255) NULL,
+		fatos_reais TINYINT NULL,
+		emocoes VARCHAR(80) NULL,
 		PRIMARY KEY  (id),
 		KEY titulo_normalizado (titulo_normalizado),
 		KEY liberado_em (liberado_em),
