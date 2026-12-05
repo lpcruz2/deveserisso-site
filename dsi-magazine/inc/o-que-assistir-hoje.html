@@ -143,8 +143,15 @@
       .card-body .tags i{font-style:normal;font-size:.72rem;font-weight:700;background:var(--chip);color:var(--chip-ink);padding:4px 9px;border-radius:999px;white-space:nowrap}
       .card-body .tags i.cls{background:var(--ink);color:var(--bg)}
       .card-body .sinopse{font-size:.88rem;margin:0;height:5.6em;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
-      .card-body .acoes{margin-top:auto;padding-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-      .card-body .acoes .btn{padding:8px 10px;min-height:2.6rem;font-size:.82rem;text-align:center;line-height:1.15}
+      .card-body .acoes{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:8px}
+      .card-body .acoes .btn{padding:8px 10px;min-height:2.6rem;font-size:.85rem;text-align:center;line-height:1.15;width:100%}
+      .onde{display:flex;align-items:center;gap:8px;height:2.75rem;overflow:hidden}
+      .onde .lbl{font-size:.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;flex:none}
+      .onde .logos{display:flex;gap:6px;flex-wrap:nowrap}
+      .onde a.plat{display:block;width:2.5rem;height:2.5rem;border-radius:9px;overflow:hidden;border:1px solid var(--line);flex:none;background:#fff}
+      .onde a.plat:hover,.onde a.plat:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+      .onde a.plat img{width:100%;height:100%;object-fit:cover;display:block}
+      .onde .alt{font-size:.8rem;font-weight:700;color:var(--accent);text-decoration:none}
       .card-body .acoes .btn.off{background:var(--bg2);color:var(--muted);cursor:default;pointer-events:none}
       .card-link{font-weight:800;font-size:.9rem;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:6px 0;min-height:2.25rem}
       .card-link:hover{text-decoration:underline}
@@ -394,7 +401,7 @@
           sin: x.sinopse || x.sin || "", el: x.elenco || x.atores || x.el || [], dir: x.direcao || x.dir || [],
           "class": x.classificacao_br || x["class"] || null,
           fatos: x.baseado_fatos_reais != null ? x.baseado_fatos_reais : (x.fatos_reais != null ? x.fatos_reais : x.fatos),
-          plat: x.plataformas || [], emo: x.emocoes || [],
+          plat: x.plataformas || x.plat || [], emo: x.emocoes || x.emo || [],
           link: x.link, poster: x.poster || x.poster_url
         };
       }
@@ -416,6 +423,24 @@
         if (it.el && it.el.length) out += '<p class="people"><b>Elenco:</b> ' + esc(it.el.slice(0, 4).join(", ")) + "</p>";
         return out;
       }
+      var TMDB_IMG = "https://image.tmdb.org/t/p/w92";
+      var PLAT_INFO = {
+        "netflix": { n: "Netflix", logo: "/rK1KljqmbvO9HQa1PBFLILWah72.png", url: "https://www.netflix.com/search?q=" },
+        "amazon-prime": { n: "Prime Video", logo: "/gMZdpavHmxFNnLpMHwVxfqeux2g.png", url: "https://www.primevideo.com/search?phrase=" },
+        "disney": { n: "Disney+", logo: "/5eZ872CghnHFLB1j8grszbrx0dx.png", url: "https://www.disneyplus.com/pt-br/search?q=" },
+        "globoplay": { n: "Globoplay", logo: "/9A6Oxd3F7iXm7mds7CxYOBicojs.png", url: "https://globoplay.globo.com/busca/?q=" },
+        "telecine": { n: "Telecine", logo: "/jRpdu5KkWx8ZvPCmBY5c4YHhWuK.png", url: "https://www.telecine.com.br/busca?q=" }
+      };
+      function ondeHtml(it) {
+        var logos = (it.plat || []).filter(function (k) { return PLAT_INFO[k]; }).slice(0, 5).map(function (k) {
+          var pi = PLAT_INFO[k];
+          return '<a class="plat" href="' + esc(pi.url + encodeURIComponent(it.t)) + '" target="_blank" rel="noopener" title="Assistir na ' + esc(pi.n) + '" aria-label="Assistir ' + esc(it.t) + " na " + esc(pi.n) + '"><img src="' + TMDB_IMG + pi.logo + '" alt="" loading="lazy"></a>';
+        }).join("");
+        if (!logos) {
+          return '<div class="onde"><span class="lbl">Onde assistir</span><a class="alt" href="https://www.justwatch.com/br/busca?q=' + encodeURIComponent(it.t) + '" target="_blank" rel="noopener">Ver no JustWatch</a></div>';
+        }
+        return '<div class="onde"><span class="lbl">Onde assistir</span><div class="logos">' + logos + "</div></div>";
+      }
       function tagsCard(it) {
         var t = [];
         var cl = classLabel(it["class"]);
@@ -429,7 +454,7 @@
       function cardHtml(raw) {
         var it = normItem(raw);
         var p = posterFor(it);
-        var onde = "https://www.justwatch.com/br/busca?q=" + encodeURIComponent(it.t);
+        var onde = ondeHtml(it);
         return '<article class="card">' +
           '<div class="ph">' + (p ? '<img src="' + esc(p) + '" alt="Imagem de ' + esc(it.t) + '" loading="lazy" onerror="this.style.display=\'none\'">' : "") +
             (it.nota != null ? '<span class="nota">★ ' + fmtNota(it.nota) + "</span>" : "") + "</div>" +
@@ -437,8 +462,8 @@
           tagsCard(it) +
           '<p class="sinopse">' + esc(it.sin || "Sinopse indisponível.") + "</p>" +
           '<div class="acoes">' +
+            onde +
             (it.link ? '<a class="btn small" href="' + esc(it.link) + '" target="_blank" rel="noopener">Ler a crítica</a>' : '<span class="btn small off">Sem crítica ainda</span>') +
-            '<a class="btn small ghost" href="' + esc(onde) + '" target="_blank" rel="noopener">Onde assistir</a>' +
           "</div></div></article>";
       }
       function featHtml(raw, whyLabel) {

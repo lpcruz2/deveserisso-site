@@ -2409,6 +2409,10 @@ function dsi_recomendar_filme( WP_REST_Request $req ): WP_REST_Response {
 			'temas'               => $d['temas'] ?? [],
 			'emocao'              => $d['emocao'] ?? [],
 			'baseado_fatos_reais' => $d['baseado_fatos_reais'] ?? null,
+			// Plataformas (tag/categoria do post + meta do TMDB), para os botoes com logo do app.
+			'plataformas'         => array_values( array_filter( [ 'netflix', 'amazon-prime', 'disney', 'globoplay', 'telecine' ], function ( string $slug ) use ( $post ): bool {
+				return has_tag( $slug, $post ) || has_category( $slug, $post ) || in_array( $slug, dsi_score_csv_para_array( (string) get_post_meta( $post->ID, '_dsi_plataformas_tmdb', true ) ), true );
+			} ) ),
 			// Nota TMDB via cruzamento de post_id_gerado -- cobertura parcial
 			// no inicio (so quem ja foi resolvido/importado e casou com este
 			// post), cresce sozinha conforme o catalogo cresce. null aqui e
@@ -2843,6 +2847,14 @@ function dsi_bilheteiro_limite_excedido( string $ip ): string {
 	// liberado sob pedido explicito 2026-09-22, mesmo padrao das chaves de
 	// API que ja ficam so no wp-config.php, nunca no tema).
 	if ( defined( 'DSI_BILHETEIRO_IPS_LIBERADOS' ) && in_array( $ip, DSI_BILHETEIRO_IPS_LIBERADOS, true ) ) {
+		return '';
+	}
+	// Chave de teste do dono (2026-12-05): quem manda o cabecalho X-Curador-Teste
+	// com o valor de DSI_BILHETEIRO_TOKEN_TESTE (wp-config.php) nunca e limitado,
+	// qualquer que seja o IP (o IP de casa muda). Nao identifica visitante.
+	if ( defined( 'DSI_BILHETEIRO_TOKEN_TESTE' ) && DSI_BILHETEIRO_TOKEN_TESTE !== ''
+		&& isset( $_SERVER['HTTP_X_CURADOR_TESTE'] )
+		&& hash_equals( DSI_BILHETEIRO_TOKEN_TESTE, (string) $_SERVER['HTTP_X_CURADOR_TESTE'] ) ) {
 		return '';
 	}
 	$chave_min = 'dsi_bh_rl_min_' . md5( $ip );
