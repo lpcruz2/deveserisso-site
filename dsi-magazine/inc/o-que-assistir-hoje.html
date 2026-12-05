@@ -152,6 +152,8 @@
       .onde a.plat:hover,.onde a.plat:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       .onde a.plat img{width:100%;height:100%;object-fit:cover;display:block}
       .onde .alt{font-size:.8rem;font-weight:600;color:var(--muted);line-height:1.2}
+      .onde.sem{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+      .onde.sem .alt{white-space:nowrap}
       .card-body .acoes .btn.off{background:var(--bg2);color:var(--muted);cursor:default;pointer-events:none}
       .card-link{font-weight:800;font-size:.9rem;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:6px 0;min-height:2.25rem}
       .card-link:hover{text-decoration:underline}
@@ -437,7 +439,7 @@
           return '<a class="plat" href="' + esc(pi.url + encodeURIComponent(it.t)) + '" target="_blank" rel="noopener" title="Assistir na ' + esc(pi.n) + '" aria-label="Assistir ' + esc(it.t) + " na " + esc(pi.n) + '"><img src="' + TMDB_IMG + pi.logo + '" alt="" loading="lazy"></a>';
         }).join("");
         if (!logos) {
-          return '<div class="onde"><span class="lbl">Onde assistir</span><span class="alt">Sem plataforma de streaming no momento</span></div>';
+          return '<div class="onde sem"><span class="lbl">Onde assistir</span><span class="alt">Sem plataforma no momento</span></div>';
         }
         return '<div class="onde"><span class="lbl">Onde assistir</span><div class="logos">' + logos + "</div></div>";
       }
