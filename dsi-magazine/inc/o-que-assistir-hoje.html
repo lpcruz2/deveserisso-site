@@ -260,11 +260,12 @@
             </div>
 
             <div class="fgroup" data-group="tipo">
-              <span>Filme ou série?</span>
+              <span>Filme, série ou animação?</span>
               <div class="pills">
                 <button type="button" class="pill" data-value="" aria-pressed="true">Tanto faz</button>
                 <button type="button" class="pill" data-value="filme" aria-pressed="false">Filme</button>
                 <button type="button" class="pill" data-value="serie" aria-pressed="false">Série</button>
+                <button type="button" class="pill" data-value="animacao" aria-pressed="false">Animação / anime</button>
               </div>
             </div>
 
@@ -621,9 +622,10 @@
         var params = {};
         if (state.emocao) params.emocao = state.emocao;
         if (state.plataforma) params.plataforma = state.plataforma;
-        if (state.tipo) params.tipo = state.tipo;
+        var soAnim = state.tipo === "animacao";
+        if (state.tipo && !soAnim) params.tipo = state.tipo;
         if (state.fatos) params.baseado_fatos_reais = state.fatos;
-        var g = document.getElementById("generoSel").value; if (g) params.genero = g;
+        var g = document.getElementById("generoSel").value; if (soAnim) g = "Animação"; if (g) params.genero = g;
         var q = document.getElementById("qInput").value.trim(); if (q) params.q = q;
         params.limite = 10;
         var sig = JSON.stringify(params);
@@ -645,6 +647,7 @@
           var cats = (data.itemListElement || []).map(normItem);
           var exts = ((res[1] && res[1].sem_resenha) || []).map(function (x) { x.fonte = "externo"; return normItem(x); });
           cats = semAnim(cats, params); exts = semAnim(exts, params);
+          if (soAnim) { cats = cats.filter(ehAnim); exts = exts.filter(ehAnim); }
           if (!cats.length && !exts.length) throw new Error("vazio");
           if (reshuffle && cats.length + exts.length < 3 && params.excluir_filmes) { shownIds = []; return recommend(true); }
           var ord = reshuffle ? shuffle : function (a) { return seededShuffle(a, hojeChave() + sig); };
