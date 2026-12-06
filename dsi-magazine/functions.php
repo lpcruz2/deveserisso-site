@@ -2611,6 +2611,11 @@ require_once __DIR__ . '/inc/filtros-catalogo.php';
 // WebMCP-deveserisso: docs/prd-perfil-de-gosto.md e docs/erd-perfil-de-gosto.md.
 require_once __DIR__ . '/inc/perfil/wp.php';
 
+// Engajamento (2026-12-06): base propria de cliques (saida pra plataformas,
+// modulos internos). Mesmo molde do perfil: regras/esquema/repositorio em
+// inc/engajamento/ sao PHP puro; so inc/engajamento/wp.php fala com o WordPress.
+require_once __DIR__ . '/inc/engajamento/wp.php';
+
 // Campos extraidos por turno via LLM (escalares). temas/subtemas NAO entram
 // aqui de proposito -- via de regra so chegam do Corredor de Posteres
 // (estado inicial vindo do cliente), nunca por extracao de texto livre

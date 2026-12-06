@@ -29,6 +29,9 @@ require_once __DIR__ . '/../dsi-magazine/inc/filtros-catalogo.php';
 require_once __DIR__ . '/../dsi-magazine/inc/perfil/repositorio.php';
 require_once __DIR__ . '/../dsi-magazine/inc/perfil/auth.php';
 
+// Engajamento (2026-12-06): base propria de cliques, PHP puro como o perfil.
+require_once __DIR__ . '/../dsi-magazine/inc/engajamento/repositorio.php';
+
 // 410 para slugs antigos (2026-11-20): a lógica pura vive no próprio mu-plugin; a constante
 // libera o arquivo fora do WordPress.
 define( 'DSI_GONE410_TESTE', true );

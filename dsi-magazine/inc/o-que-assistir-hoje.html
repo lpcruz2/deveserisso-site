@@ -443,9 +443,9 @@
         "telecine": { n: "Telecine", logo: "/jRpdu5KkWx8ZvPCmBY5c4YHhWuK.png", url: "https://www.telecine.com.br/busca?q=" }
       };
       function ondeHtml(it) {
-        var logos = (it.plat || []).filter(function (k) { return PLAT_INFO[k]; }).slice(0, 5).map(function (k) {
+        var logos = (it.plat || []).filter(function (k) { return PLAT_INFO[k]; }).slice(0, 5).map(function (k, i) {
           var pi = PLAT_INFO[k];
-          return '<a class="plat" href="' + esc(pi.url + encodeURIComponent(it.t)) + '" target="_blank" rel="noopener" title="Assistir na ' + esc(pi.n) + '" aria-label="Assistir ' + esc(it.t) + " na " + esc(pi.n) + '"><img src="' + TMDB_IMG + pi.logo + '" alt="" loading="lazy"></a>';
+          return '<a class="plat" data-filme="' + esc(it.t) + '" data-eng-modulo="curador_logos" data-eng-pos="' + (i + 1) + '" href="' + esc(pi.url + encodeURIComponent(it.t)) + '" target="_blank" rel="noopener" title="Assistir na ' + esc(pi.n) + '" aria-label="Assistir ' + esc(it.t) + " na " + esc(pi.n) + '"><img src="' + TMDB_IMG + pi.logo + '" alt="" loading="lazy"></a>';
         }).join("");
         if (!logos) {
           return '<div class="onde sem"><span class="lbl">Onde assistir</span><span class="alt">Sem plataforma no momento</span></div>';
@@ -766,6 +766,33 @@
         var b = e.target.closest && e.target.closest("[data-curador]");
         if (b) abrirCurador(b.getAttribute("data-curador"));
       });
+
+      /* ---------- Engajamento: clique no logo da plataforma vai pra base propria ----------
+         Esta pagina nao carrega o script do tema (o template imprime so este HTML),
+         entao manda direto. Sem IP, sem URL de destino: so o dominio, o filme e a posicao. */
+      function engEnviar(ev) {
+        var corpo = JSON.stringify({ eventos: [ev] });
+        try {
+          if (navigator.sendBeacon && navigator.sendBeacon("https://deveserisso.com.br/wp-json/dsi/v1/engajamento", new Blob([corpo], { type: "text/plain" }))) return;
+        } catch (x) {}
+        try { fetch("https://deveserisso.com.br/wp-json/dsi/v1/engajamento", { method: "POST", body: corpo, keepalive: true, headers: { "Content-Type": "text/plain" } }); } catch (x) {}
+      }
+      function engClique(e) {
+        var a = e.target.closest && e.target.closest("a.plat[data-filme]");
+        if (!a) return;
+        var host = "";
+        try { host = new URL(a.href).hostname; } catch (x) { return; }
+        engEnviar({
+          tipo: "clique_saida",
+          modulo: a.getAttribute("data-eng-modulo") || "curador_logos",
+          posicao: parseInt(a.getAttribute("data-eng-pos"), 10) || null,
+          filme: a.getAttribute("data-filme"),
+          host: host,
+          pagina: location.pathname
+        });
+      }
+      document.addEventListener("click", engClique, true);
+      document.addEventListener("auxclick", function (e) { if (e.button === 1) engClique(e); }, true);
 
       /* ---------- WebMCP: o agente de IA usa o mesmo app que a pessoa ---------- */
       (function () {
