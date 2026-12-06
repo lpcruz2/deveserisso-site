@@ -334,6 +334,13 @@ RewriteRule ^quase-uma-rockstar-promete-mostrar-um-lado-otimista-da-sociedade/?$
 </IfModule>
 # END 301 - Noticia datada consolidada
 
+# BEGIN 301 - Novidades da Netflix da semana -> Lancamentos da Netflix (2026-12-06)
+# Rollback: remover este bloco (post 57815 segue publicado no WP).
+<IfModule mod_rewrite.c>
+RewriteRule ^melhores-filmes-recentes-para-assistir-na-netflix-nessa-semana/?$ https://deveserisso.com.br/lancamentos-da-netflix/ [R=301,L]
+</IfModule>
+# END 301 - Novidades da Netflix da semana
+
 # BEGIN 301 - Listas pequenas agrupadas em guias (2026-10-10)
 # 13 listas absorvidas pelos guias de destino, em rascunho no WP. Lista e criterio: experimentos/triagem-2026-10/consolidacao/.
 # Rollback: git revert + voltar os posts a publicado.
