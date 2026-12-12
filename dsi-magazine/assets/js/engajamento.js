@@ -9,6 +9,8 @@
  * nem identificador no navegador nesta fase. O envio e por sendBeacon, que nao
  * atrasa a navegacao.
  *
+ * Em posts, mede tambem ate onde a materia foi lida (tipo 'exibicao').
+ *
  * Marcacao opcional no HTML:
  *   data-filme="Titulo"        no link ou num ancestral: o filme do clique
  *   data-eng-modulo="nome"     no link ou num ancestral: de qual modulo veio
@@ -183,6 +185,76 @@
 		enviar( evento );
 	}
 
+	// Leitura da materia (2026-12-12): ate onde a pessoa chegou no texto e quais
+	// intertitulos ficaram na tela. Cada marca vale depois de ~2 s parada na tela,
+	// pra quem so desliza ate o fim nao contar como leitura. So em posts.
+	function medirLeitura() {
+		var corpo = cfg.post && document.querySelector( 'main .dsi-prose' );
+		if ( ! corpo ) { return; }
+		var marcas = [ 0, 25, 50, 75, 100 ];
+		var titulos = Array.prototype.slice.call( corpo.querySelectorAll( 'h2' ) );
+		var segundos = 0;
+		var antes = { pct: -1, na_tela: [] };
+		var fila = [];
+
+		function registrar( modulo, alvo, posicao ) {
+			fila.push( {
+				tipo: 'exibicao', modulo: modulo, alvo: alvo, posicao: posicao,
+				filme: texto( cfg.filme, 160 ), post_id: cfg.post, pagina: location.pathname, host: ''
+			} );
+		}
+
+		function despachar() {
+			if ( ! fila.length ) { return; }
+			var lote = JSON.stringify( { eventos: fila.splice( 0, 20 ) } );
+			try {
+				if ( navigator.sendBeacon && navigator.sendBeacon( cfg.url, new Blob( [ lote ], { type: 'text/plain' } ) ) ) { return; }
+			} catch ( e ) { /* cai no fetch */ }
+			try {
+				fetch( cfg.url, { method: 'POST', body: lote, keepalive: true, headers: { 'Content-Type': 'text/plain' } } );
+			} catch ( e ) { /* sem rede: perde, sem erro na pagina */ }
+		}
+
+		var relogio = setInterval( function () {
+			if ( document.visibilityState !== 'visible' ) { return; }
+			segundos++;
+			var altura = window.innerHeight;
+			var r = corpo.getBoundingClientRect();
+			var pct = r.height ? ( altura - r.top ) / r.height * 100 : -1;
+			var firme = Math.min( pct, antes.pct ); // visto em duas batidas seguidas
+			antes.pct = pct;
+			// A marca 0 e "abriu e ficou 2 s", mesmo com o texto abaixo da primeira tela.
+			while ( marcas.length && ( marcas[ 0 ] === 0 ? segundos >= 2 : firme >= marcas[ 0 ] ) ) {
+				var m = marcas.shift();
+				registrar( 'leitura', String( m ), Math.min( segundos, 999 ) );
+				// No Google Analytics vao so as quatro marcas, sem os intertitulos.
+				if ( m ) {
+					window.dataLayer = window.dataLayer || [];
+					window.dataLayer.push( { event: 'leitura_' + m, destino: String( m ), filme: texto( cfg.filme, 160 ) } );
+				}
+			}
+			var na_tela = titulos.filter( function ( h ) {
+				var t = h.getBoundingClientRect();
+				return t.height && t.top >= 0 && t.bottom <= altura;
+			} );
+			na_tela.forEach( function ( h ) {
+				if ( h.dsiVisto || antes.na_tela.indexOf( h ) < 0 ) { return; }
+				h.dsiVisto = true;
+				registrar( 'secao', texto( h.textContent, 80 ), titulos.indexOf( h ) + 1 );
+			} );
+			antes.na_tela = na_tela;
+			// Junta por alguns segundos pra mandar menos pedidos ao servidor.
+			if ( segundos % 5 === 0 ) { despachar(); }
+			if ( segundos >= 900 ) { despachar(); clearInterval( relogio ); }
+		}, 1000 );
+
+		document.addEventListener( 'visibilitychange', function () {
+			if ( document.visibilityState === 'hidden' ) { despachar(); }
+		} );
+		window.addEventListener( 'pagehide', despachar );
+	}
+
+	medirLeitura();
 	document.addEventListener( 'click', tratar, true );
 	document.addEventListener( 'auxclick', function ( e ) { if ( e.button === 1 ) { tratar( e ); } }, true );
 } )();

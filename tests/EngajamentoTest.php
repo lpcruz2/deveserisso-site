@@ -65,6 +65,14 @@ final class EngajamentoTest extends TestCase {
 		$this->assertSame( 'netflix.com', $s['destino'], 'saida ignora o alvo' );
 	}
 
+	public function test_leitura_guarda_a_marca_e_o_intertitulo(): void {
+		$m = dsi_eng_validar_evento( [ 'tipo' => 'exibicao', 'modulo' => 'leitura', 'alvo' => '0', 'posicao' => 2 ] );
+		$this->assertSame( '0', $m['destino'], 'a marca zero nao pode sumir' );
+		$s = dsi_eng_validar_evento( [ 'tipo' => 'exibicao', 'modulo' => 'secao', 'alvo' => 'Onde assistir?', 'posicao' => 3 ] );
+		$this->assertSame( 'Onde assistir?', $s['destino'] );
+		$this->assertSame( 3, $s['posicao'] );
+	}
+
 	public function test_saida_sem_host_e_descartada(): void {
 		$this->assertNull( dsi_eng_validar_evento( [ 'tipo' => 'clique_saida', 'filme' => 'X' ] ) );
 	}
