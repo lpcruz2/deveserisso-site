@@ -32,19 +32,21 @@
 
 	// Copia para o Google Analytics (o Cloudflare Zaraz le o dataLayer). O bloco
 	// vai no nome do evento para aparecer no relatorio sem configurar dimensao:
-	// clique_box_netflix_assistir, botao_trailer.
-	function paraAnalytics( evento ) {
+	// clique_box_netflix_assistir, botao_trailer. O texto clicado vai em
+	// event_label, dimensao que a propriedade do GA4 ja tem cadastrada.
+	function paraAnalytics( evento, rotulo ) {
 		var nome = ( evento.tipo === 'acao' ? 'botao_' : 'clique_' ) + ( evento.modulo || 'saida' );
 		window.dataLayer = window.dataLayer || [];
 		window.dataLayer.push( {
 			event: nome.replace( /[^a-z0-9_]/gi, '_' ).slice( 0, 40 ),
 			destino: evento.alvo || evento.host || '',
+			event_label: texto( rotulo, 100 ),
 			filme: evento.filme || ''
 		} );
 	}
 
-	function enviar( evento ) {
-		paraAnalytics( evento );
+	function enviar( evento, rotulo ) {
+		paraAnalytics( evento, rotulo );
 		var corpo = JSON.stringify( { eventos: [ evento ] } );
 		try {
 			// text/plain: pedido simples, sem preflight; o servidor le o corpo cru.
@@ -148,7 +150,7 @@
 			post_id: cfg.post || null,
 			pagina: location.pathname,
 			host: ''
-		} );
+		}, rotulo );
 	}
 
 	function tratar( e ) {
@@ -169,6 +171,13 @@
 		if ( ! externo && ! modulo ) { return; }
 		if ( repetido( url.href ) ) { return; }
 
+		var img = a.querySelector( 'img[alt]' );
+		var ancora = texto( a.textContent, 100 ) || texto( a.getAttribute( 'aria-label' ) || ( img && img.alt ), 100 );
+		// Foto de cartao nao tem texto: vale o titulo do cartao.
+		var cartao = ! ancora && a.closest( '.dsi-card, .dsi-parecidos__card' );
+		var titulo = cartao && cartao.querySelector( 'h2, h3, h4' );
+		if ( titulo ) { ancora = texto( titulo.textContent, 100 ); }
+
 		var evento = {
 			tipo: externo ? 'clique_saida' : 'clique_interno',
 			modulo: modulo,
@@ -180,9 +189,11 @@
 		if ( externo ) { evento.host = url.hostname; }
 		else {
 			evento.host = '';
-			evento.alvo = url.pathname + url.hash; // para onde o link leva
+			// Para onde o link leva. No indice o destino e a propria pagina, entao
+			// guarda o topico clicado.
+			evento.alvo = modulo === 'sumario' ? texto( ancora, 80 ) : url.pathname + url.hash;
 		}
-		enviar( evento );
+		enviar( evento, ancora );
 	}
 
 	// Leitura da materia (2026-12-12): ate onde a pessoa chegou no texto e quais

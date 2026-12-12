@@ -101,10 +101,6 @@ function update(){prev.disabled=grid.scrollLeft<8;next.disabled=grid.scrollLeft+
 grid.addEventListener('scroll',update,{passive:true});
 prev.disabled=true;
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){update();io.disconnect();}});io.observe(grid);}
-grid.addEventListener('click',function(e){
-var c=e.target.closest&&e.target.closest('[data-dsi-parecido]');
-if(c)ev('parecido_clicado',{filme_id:c.getAttribute('data-dsi-parecido')});
-});
 document.getElementById('dsi-parecidos-nenhum').addEventListener('click',function(){
 ev('parecidos_nenhum_clicado');
 if(window.dsiBhOutrasSugestoes){window.dsiBhOutrasSugestoes(lista);return;}

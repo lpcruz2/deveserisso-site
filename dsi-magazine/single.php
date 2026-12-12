@@ -138,7 +138,10 @@ $related = new WP_Query( [
                 for ( $dsi_n = 0; $dsi_n < 4 && $dsi_pos_h2 !== false; $dsi_n++ ) {
                     $dsi_pos_h2 = strpos( $dsi_conteudo, '<h2', $dsi_n ? $dsi_pos_h2 + 3 : 0 );
                 }
-                if ( $dsi_pos_h2 !== false ) {
+                // O <h2> do widget de avaliação fica dentro de um <div>: entrar ali faria o FAQ e os
+                // Dados Técnicos serem inseridos no meio do carrossel (dsi_insert_before_aval_widget).
+                $dsi_e_aval = $dsi_pos_h2 !== false && substr_compare( $dsi_conteudo, '<h2 class="dsi-aval-titulo"', $dsi_pos_h2, 27 ) === 0;
+                if ( $dsi_pos_h2 !== false && ! $dsi_e_aval ) {
                     $dsi_conteudo = substr( $dsi_conteudo, 0, $dsi_pos_h2 ) . $dsi_parecidos . substr( $dsi_conteudo, $dsi_pos_h2 );
                 } else {
                     $dsi_faq_e_dados_tecnicos = $dsi_parecidos . $dsi_faq_e_dados_tecnicos;
@@ -269,17 +272,6 @@ $related = new WP_Query( [
         io.observe(grid);
     }
 
-    // Tracking de clique em post relacionado (delegação — cobre imagem e título)
-    grid.addEventListener('click', function ( e ) {
-        var link = e.target.closest( 'a[href]' );
-        if ( ! link || ! grid.contains( link ) ) return;
-        if ( window.dataLayer ) {
-            window.dataLayer.push( {
-                event:              'related_post_click',
-                related_post_url:   link.href
-            } );
-        }
-    } );
 })();
 </script>
 <?php endif; ?>
