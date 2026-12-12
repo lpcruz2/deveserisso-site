@@ -28,7 +28,21 @@
 		return String( s || '' ).replace( /\s+/g, ' ' ).trim().slice( 0, max );
 	}
 
+	// Copia para o Google Analytics (o Cloudflare Zaraz le o dataLayer). O bloco
+	// vai no nome do evento para aparecer no relatorio sem configurar dimensao:
+	// clique_box_netflix_assistir, botao_trailer.
+	function paraAnalytics( evento ) {
+		var nome = ( evento.tipo === 'acao' ? 'botao_' : 'clique_' ) + ( evento.modulo || 'saida' );
+		window.dataLayer = window.dataLayer || [];
+		window.dataLayer.push( {
+			event: nome.replace( /[^a-z0-9_]/gi, '_' ).slice( 0, 40 ),
+			destino: evento.alvo || evento.host || '',
+			filme: evento.filme || ''
+		} );
+	}
+
 	function enviar( evento ) {
+		paraAnalytics( evento );
 		var corpo = JSON.stringify( { eventos: [ evento ] } );
 		try {
 			// text/plain: pedido simples, sem preflight; o servidor le o corpo cru.
