@@ -1946,6 +1946,8 @@ function dsi_recomendar_filme( WP_REST_Request $req ): WP_REST_Response {
 
 		if ( $catalogo ) {
 			$wpdb->update( $tabela_catalogo, [ 'contagem_mencoes' => $catalogo['contagem_mencoes'] + 1 ], [ 'id' => $catalogo['id'] ], [ '%d' ], [ '%d' ] );
+		} elseif ( $da_base = dsi_base_filmes_buscar( $chave_q, $q_tmdb ) ) {
+			$catalogo = $da_base;
 		} else {
 			$resolvido = $q_tmdb ? dsi_catalogo_tmdb_por_id( $q_tmdb['id'], $q_tmdb['tipo'] ) : dsi_catalogo_tmdb_buscar_titulo( $q );
 			if ( ! is_wp_error( $resolvido ) ) {
@@ -2604,6 +2606,7 @@ add_action( 'rest_api_init', function (): void {
 require_once __DIR__ . '/inc/bilheteiro-logica.php';
 require_once __DIR__ . '/inc/onde-assistir.php';
 require_once __DIR__ . '/inc/filtros-catalogo.php';
+require_once __DIR__ . '/inc/base-filmes.php';
 
 // Perfil de gosto (2026-09-28): conta, marcacoes, resenhas de leitor. Regras,
 // esquema e repositorio em inc/perfil/ sao PHP puro (o site pode sair do WP);
