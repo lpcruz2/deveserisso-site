@@ -1,7 +1,9 @@
 /**
  * Engajamento (2026-12-06): registra na base propria do site o clique em links
- * que saem do site (plataforma de streaming, trailer, afiliado, rede social) e
- * o clique em modulos internos marcados com data-eng-modulo.
+ * que saem do site (plataforma de streaming, trailer, afiliado, rede social),
+ * em links internos e em botoes da materia (tudo dentro de <main>) e em modulos
+ * marcados com data-eng-modulo. O bloco e reconhecido pela classe do HTML, sem
+ * precisar editar os posts (2026-12-12).
  *
  * Nao guarda IP, nao guarda a URL de destino (so o dominio) e nao usa cookie
  * nem identificador no navegador nesta fase. O envio e por sendBeacon, que nao
@@ -64,34 +66,106 @@
 		return texto( cfg.filme, 160 );
 	}
 
+	// De qual bloco veio o clique. A marca data-eng-modulo vale mais; sem ela, a
+	// classe do bloco. '' = fora da materia (menu, rodape).
+	var BLOCOS = [
+		[ '.dsi-bh-painel, .dsi-bh-bolha', 'curador' ],
+		[ '.dsi-parecidos', 'parecidos' ],
+		[ '.dsi-related', 'relacionados' ],
+		[ '.dsi-single__author-card, .dsi-single__byline', 'autor' ],
+		[ '.dsi-single__tags', 'tags' ],
+		[ '.dsi-aval-wrap', 'avaliacao' ],
+		[ '.dsi-newsletter', 'newsletter' ],
+		[ '.dsi-toc__link', 'sumario' ],
+		[ '.lyte-wrapper', 'trailer' ],
+		[ '.boxfilmes', 'boxfilmes' ],
+		[ '.dsi-prose', 'texto' ],
+		[ 'main', 'pagina' ]
+	];
+
+	function moduloDo( el ) {
+		var marcado = el.closest( '[data-eng-modulo]' );
+		if ( marcado ) { return marcado.getAttribute( 'data-eng-modulo' ); }
+		// "Ver o Top 10 completo" fica fora da grade dos boxes.
+		if ( el.matches( '.dsi-prose a.go' ) ) { return 'box_netflix_lista'; }
+		// Box das listas da Netflix: separa por tipo de link.
+		if ( el.closest( '.dsi-nf-card, .dsi-nf-grid' ) && ! el.closest( BLOCOS[ 3 ][ 0 ] + ', ' + BLOCOS[ 4 ][ 0 ] ) ) {
+			if ( /netflix\.com$/i.test( el.hostname || '' ) ) { return 'box_netflix_assistir'; }
+			if ( el.classList.contains( 'b' ) ) { return 'box_netflix_critica'; }
+			return 'box_netflix_texto';
+		}
+		for ( var i = 0; i < BLOCOS.length; i++ ) {
+			if ( el.closest( BLOCOS[ i ][ 0 ] ) ) { return BLOCOS[ i ][ 1 ]; }
+		}
+		return '';
+	}
+
+	function repetido( chave ) {
+		// O mesmo clique pode chegar por click e auxclick: ignora repeticao em 1 s.
+		var agora = Date.now();
+		if ( ultimo.href === chave && agora - ultimo.t < 1000 ) { return true; }
+		ultimo = { href: chave, t: agora };
+		return false;
+	}
+
+	function posicaoDo( el ) {
+		var no = el.closest( '[data-eng-pos]' );
+		return no ? parseInt( no.getAttribute( 'data-eng-pos' ), 10 ) : null;
+	}
+
+	// Botao (voto, setas, trailer): so dentro da materia. Os do Curador ja vao
+	// para o Google Analytics com nome proprio.
+	function tratarBotao( b ) {
+		if ( ! b.closest( 'main' ) ) { return; }
+		var modulo = moduloDo( b );
+		// Sem contador nem emoji no rotulo ("21 Gostei" vira "Gostei"). O player
+		// do trailer guarda HTML no texto, entao vai so o nome do bloco.
+		var bruto = modulo === 'trailer' ? modulo : b.getAttribute( 'aria-label' ) || b.textContent || modulo;
+		var rotulo = texto( String( bruto ).replace( /[\ud800-\udbff][\udc00-\udfff]|[0-9]+/g, '' ).trim() || modulo, 80 );
+		if ( repetido( modulo + '|' + rotulo ) ) { return; }
+		enviar( {
+			tipo: 'acao',
+			modulo: modulo,
+			posicao: posicaoDo( b ),
+			alvo: rotulo,
+			filme: texto( cfg.filme, 160 ),
+			post_id: cfg.post || null,
+			pagina: location.pathname,
+			host: ''
+		} );
+	}
+
 	function tratar( e ) {
-		var a = e.target && e.target.closest ? e.target.closest( 'a[href]' ) : null;
-		if ( ! a ) { return; }
+		if ( ! e.target || ! e.target.closest ) { return; }
+		var a = e.target.closest( 'a[href]' );
+		if ( ! a ) {
+			var b = e.type === 'click' && e.target.closest( 'button, .lyte-wrapper' );
+			if ( b ) { tratarBotao( b ); }
+			return;
+		}
 		var url;
 		try { url = new URL( a.href, location.href ); } catch ( x ) { return; }
 		if ( url.protocol !== 'http:' && url.protocol !== 'https:' ) { return; }
 
-		var modulo = a.closest( '[data-eng-modulo]' );
 		var externo = url.hostname.replace( /^www\./, '' ) !== siteHost;
-		// Interno so conta dentro de modulo marcado; sem marca, e navegacao comum.
+		var modulo = moduloDo( a );
+		// Interno fora da materia e navegacao comum (menu, rodape): nao conta.
 		if ( ! externo && ! modulo ) { return; }
+		if ( repetido( url.href ) ) { return; }
 
-		// O mesmo clique pode chegar por click e auxclick: ignora repeticao em 1 s.
-		var agora = Date.now();
-		if ( ultimo.href === url.href && agora - ultimo.t < 1000 ) { return; }
-		ultimo = { href: url.href, t: agora };
-
-		var posNo = a.closest( '[data-eng-pos]' );
 		var evento = {
 			tipo: externo ? 'clique_saida' : 'clique_interno',
-			modulo: modulo ? modulo.getAttribute( 'data-eng-modulo' ) : '',
-			posicao: posNo ? parseInt( posNo.getAttribute( 'data-eng-pos' ), 10 ) : null,
+			modulo: modulo,
+			posicao: posicaoDo( a ),
 			filme: filmeDo( a, url ),
 			post_id: cfg.post || null,
 			pagina: location.pathname
 		};
 		if ( externo ) { evento.host = url.hostname; }
-		else { evento.host = ''; }
+		else {
+			evento.host = '';
+			evento.alvo = url.pathname + url.hash; // para onde o link leva
+		}
 		enviar( evento );
 	}
 

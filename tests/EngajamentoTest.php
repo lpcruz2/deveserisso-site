@@ -56,6 +56,15 @@ final class EngajamentoTest extends TestCase {
 		$this->assertSame( '/duro-de-matar/', $e['pagina'], 'query sai do caminho' );
 	}
 
+	public function test_interno_guarda_o_caminho_do_link_e_botao_o_rotulo(): void {
+		$e = dsi_eng_validar_evento( [ 'tipo' => 'clique_interno', 'modulo' => 'box_netflix_critica', 'alvo' => '/vikings/?utm=x' ] );
+		$this->assertSame( '/vikings/', $e['destino'] );
+		$b = dsi_eng_validar_evento( [ 'tipo' => 'acao', 'modulo' => 'avaliacao', 'alvo' => 'Gostei?' ] );
+		$this->assertSame( 'Gostei?', $b['destino'] );
+		$s = dsi_eng_validar_evento( [ 'tipo' => 'clique_saida', 'host' => 'netflix.com', 'alvo' => '/x/' ] );
+		$this->assertSame( 'netflix.com', $s['destino'], 'saida ignora o alvo' );
+	}
+
 	public function test_saida_sem_host_e_descartada(): void {
 		$this->assertNull( dsi_eng_validar_evento( [ 'tipo' => 'clique_saida', 'filme' => 'X' ] ) );
 	}

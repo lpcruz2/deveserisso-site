@@ -149,8 +149,13 @@
 	// guarda quais filmes foram recomendados e o like/dislike agregado da
 	// rodada, nunca qual link especifico a pessoa abriu.
 	function track( eventName, params ) {
-		if ( typeof window.gtag !== 'function' ) return;
-		window.gtag( 'event', eventName, params || {} );
+		// 2026-12-12: o gtag.js saiu em 15/10 (GA4 vai pelo Cloudflare Zaraz), e
+		// os eventos deixaram de chegar. O Zaraz le o dataLayer.
+		var dados = {};
+		for ( var k in ( params || {} ) ) { dados[ k ] = params[ k ]; }
+		dados.event = eventName;
+		window.dataLayer = window.dataLayer || [];
+		window.dataLayer.push( dados );
 	}
 
 	function injetarEstilos() {

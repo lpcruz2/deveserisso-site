@@ -123,7 +123,7 @@ add_action( 'wp_enqueue_scripts', function (): void {
 		'dsi-engajamento',
 		get_stylesheet_directory_uri() . '/assets/js/engajamento.js',
 		[],
-		'1.0.0',
+		'1.1.0',
 		[ 'strategy' => 'defer', 'in_footer' => true ]
 	);
 	$cfg = [

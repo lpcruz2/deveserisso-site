@@ -115,6 +115,18 @@ function dsi_eng_validar_evento( $in ): ?array {
 	}
 	// Caminho sem query: nao guardar parametro de busca nem de campanha.
 	$pagina = (string) strtok( $pagina, '?#' );
+	// Na coluna destino: dominio nos cliques de saida; nos internos, o caminho do
+	// link; nos botoes, o rotulo.
+	$destino = $host;
+	if ( $tipo !== 'clique_saida' ) {
+		$alvo = dsi_eng_texto( $in['alvo'] ?? '', 80 );
+		if ( $alvo !== '' && $alvo[0] === '/' ) {
+			$alvo = (string) strtok( $alvo, '?' );
+		}
+		if ( $alvo !== '' ) {
+			$destino = $alvo;
+		}
+	}
 
 	return [
 		'tipo'      => $tipo,
@@ -123,7 +135,7 @@ function dsi_eng_validar_evento( $in ): ?array {
 		'tmdb_id'   => $id( $in['tmdb_id'] ?? null ),
 		'filme'     => dsi_eng_texto( $in['filme'] ?? '', 160 ),
 		'plataforma' => $host !== '' ? dsi_eng_plataforma_do_host( $host ) : '',
-		'destino'   => $host,
+		'destino'   => $destino,
 		'posicao'   => $pos,
 		'variante'  => dsi_eng_slug( $in['variante'] ?? '', 24 ),
 		'pagina'    => $pagina,

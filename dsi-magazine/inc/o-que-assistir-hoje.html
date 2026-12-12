@@ -760,7 +760,7 @@
         } else {
           window.open("https://deveserisso.com.br/filme-serie-bom-assistir-hoje/", "_blank", "noopener");
         }
-        if (typeof window.gtag === "function") window.gtag("event", "curador_aberto_app_hoje", { origem: origem });
+        (window.dataLayer = window.dataLayer || []).push({ event: "curador_aberto_app_hoje", origem: origem });
       }
       document.addEventListener("click", function (e) {
         var b = e.target.closest && e.target.closest("[data-curador]");
