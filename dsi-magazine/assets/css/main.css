@@ -343,154 +343,6 @@ html body .dsi-prose .wp-block-details summary{background:#f4eee2!important;back
 .dsi-mobile-nav__search-btn{background:#1d1a14;color:#f4eee2;border:none;padding:13px 16px;cursor:pointer;display:flex;align-items:center;flex-shrink:0}
 .dsi-mobile-nav__search-btn svg{width:18px;height:18px;stroke:#f4eee2}
 
-/* ============================================================
-   WEB STORIES — layout estilo Instagram / TikTok
-   ============================================================ */
-
-/* --- Cabeçalho da seção --- */
-.dsi-stories-header{max-width:1200px;margin:0 auto;padding:48px 24px 28px}
-.dsi-stories-header__inner{display:flex;align-items:center;gap:14px;margin-bottom:20px}
-.dsi-stories-header__icon{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#e8a83c 0%,#9c3f14 100%);color:#f4eee2;flex-shrink:0}
-.dsi-stories-header__title{font-family:"Manrope",Georgia,serif;font-size:clamp(28px,4vw,40px);line-height:1;color:#1d1a14;margin:0}
-.dsi-stories-header__sub{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6a5f4d;margin:5px 0 0}
-
-/* --- Grade principal --- */
-.dsi-stories-grid{max-width:1200px;margin:0 auto;padding:0 24px 72px}
-.dsi-stories-grid__wrap{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
-  gap:14px
-}
-
-/* --- Card --- */
-.dsi-story-card{
-  position:relative;
-  border-radius:14px;
-  overflow:hidden;
-  aspect-ratio:9/16;
-  background:#2a2118;
-  box-shadow:0 2px 8px rgba(0,0,0,.12);
-  transition:transform .22s ease,box-shadow .22s ease
-}
-.dsi-story-card:hover{
-  transform:scale(1.04);
-  box-shadow:0 0 0 2.5px #e8a83c,0 8px 24px rgba(0,0,0,.22)
-}
-.dsi-story-card__link{
-  display:block;
-  width:100%;
-  height:100%;
-  text-decoration:none;
-  color:inherit;
-  position:relative
-}
-
-/* --- Imagem / fallback --- */
-.dsi-story-card__media{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%
-}
-.dsi-story-card__img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  transition:transform .4s ease
-}
-.dsi-story-card:hover .dsi-story-card__img{transform:scale(1.06)}
-.dsi-story-card__fallback{
-  width:100%;
-  height:100%;
-  background:linear-gradient(160deg,#3d2e1e 0%,#9c3f14 55%,#e8a83c 100%)
-}
-
-/* --- Gradiente overlay --- */
-.dsi-story-card__overlay{
-  position:absolute;
-  inset:0;
-  background:linear-gradient(
-    to top,
-    rgba(10,7,4,.88) 0%,
-    rgba(10,7,4,.45) 38%,
-    transparent 65%
-  );
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  padding:14px 12px 12px
-}
-
-/* --- Badge "▶ Story" --- */
-.dsi-story-card__badge{
-  position:absolute;
-  top:11px;
-  left:11px;
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  background:rgba(232,168,60,.92);
-  color:#1d1a14;
-  font-family:"JetBrains Mono",ui-monospace,monospace;
-  font-size:9px;
-  font-weight:600;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  padding:3px 7px 3px 6px;
-  border-radius:20px;
-  line-height:1
-}
-.dsi-story-card__badge svg{flex-shrink:0}
-
-/* --- Título --- */
-.dsi-story-card__title{
-  font-family:"Manrope",Georgia,serif;
-  font-size:clamp(13px,1.5vw,16px);
-  line-height:1.25;
-  color:#f4eee2;
-  margin:0 0 5px;
-  display:-webkit-box;
-  -webkit-line-clamp:4;
-  -webkit-box-orient:vertical;
-  overflow:hidden
-}
-
-/* --- Data --- */
-.dsi-story-card__date{
-  font-family:"JetBrains Mono",ui-monospace,monospace;
-  font-size:9px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:rgba(244,238,226,.55)
-}
-
-/* --- Estado vazio --- */
-.dsi-stories-empty{
-  grid-column:1/-1;
-  text-align:center;
-  font-family:"Manrope",system-ui,sans-serif;
-  font-size:15px;
-  color:#6a5f4d;
-  padding:60px 0
-}
-
-/* --- Responsivo --- */
-@media(max-width:900px){
-  .dsi-stories-grid__wrap{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-}
-@media(max-width:480px){
-  .dsi-stories-header{padding:32px 16px 20px}
-  .dsi-stories-grid{padding:0 16px 48px}
-  .dsi-stories-grid__wrap{grid-template-columns:repeat(3,1fr);gap:8px}
-  .dsi-story-card{border-radius:10px}
-  .dsi-story-card__title{font-size:12px}
-  .dsi-story-card__overlay{padding:10px 8px 9px}
-  .dsi-story-card__badge{font-size:8px;padding:2px 6px 2px 5px;top:8px;left:8px}
-}
-@media(max-width:320px){
-  .dsi-stories-grid__wrap{grid-template-columns:repeat(2,1fr)}
-}
 .dsi-contact-form{max-width:560px;margin:32px 0;display:flex;flex-direction:column;gap:20px}
 .dsi-contact-form__row{display:flex;flex-direction:column;gap:6px}
 .dsi-contact-form__label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6a5f4d}
@@ -656,3 +508,11 @@ html:not(.dsi-cv-off) .dsi-portal-grid-sec,html:not(.dsi-cv-off) .dsi-portal-ban
 /* FAQ: lista ordenada nas respostas (o reset global ul,ol{list-style:none} apagaria os numeros) */
 .dsi-faq details ol{list-style:decimal;padding-left:1.6em;margin:0 0 1em}
 .dsi-faq details ol li{margin-bottom:.3em;padding-left:.2em}
+
+/* Cards de filmes da Netflix, faixa Top 4 e botoes de subgenero das listas por genero (2026-12-06) */
+.dsi-nf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin:1.2em 0 2em}.dsi-nf-card{display:flex;flex-direction:column;background:#fbf7ee;border:1px solid #bdb29c;border-radius:14px;overflow:hidden;padding:0 0 14px}.dsi-nf-card .ph{position:relative;aspect-ratio:2/3;overflow:hidden;background:#ebe3d2;flex:none}.dsi-prose .dsi-nf-card .ph img,.dsi-nf-card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;display:block}.dsi-nf-card .n{position:absolute;right:8px;bottom:8px;background:#e8a33a;color:#1d1a14;font-weight:700;font-size:13px;padding:3px 8px;border-radius:7px}.dsi-prose .dsi-nf-card h3,.dsi-nf-card h3{margin:12px 14px 6px;font-size:1.1rem;line-height:1.25;height:2.5em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.dsi-nf-card .tg{margin:0 14px 8px;height:3.9rem;overflow:hidden;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}.dsi-nf-card .tg i{font-style:normal;font-size:12px;font-weight:600;background:#ebe3d2;border-radius:99px;padding:3px 9px;height:fit-content}.dsi-nf-card .tg i.c{background:#1d1a14;color:#fff}.dsi-prose .dsi-nf-card .sn,.dsi-nf-card .sn{margin:0 14px 10px;font-size:14px;line-height:1.45;height:5.8em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;color:#4a4235}.dsi-nf-card .ac{margin:auto 14px 0;display:flex;flex-direction:column;gap:8px}.dsi-nf-card .on{display:flex;flex-direction:column;gap:5px;height:4.3rem}.dsi-nf-card .l{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6a5f4d}.dsi-nf-card .pl{display:block;width:40px;height:40px;border-radius:9px;overflow:hidden;border:1px solid #bdb29c;background:#fff}.dsi-prose .dsi-nf-card .pl img,.dsi-nf-card .pl img{width:100%;height:100%;display:block;margin:0}.dsi-nf-card .b{display:block;text-align:center;background:#c2511d;color:#fff!important;font-weight:700;font-size:14px;padding:10px;border-radius:99px;text-decoration:none}.dsi-nf-card .b.off{background:#ebe3d2;color:#6a5f4d!important;font-weight:600}.dsi-nf-mais{margin:-.6em 0 2em;font-weight:700}.dsi-nf-mais a{color:#c2511d}.dsi-nf-links{columns:2;gap:24px}@media(max-width:560px){.dsi-nf-links{columns:1}}
+.dsi-top4{margin:1.6em 0 2em}.dsi-top4 .sub{margin:0 0 6px;color:#6a5f4d}.dsi-top4 .go{display:inline-block;margin-top:4px;padding:10px 18px;background:#c2511d;color:#fff;border-radius:10px;font-weight:700;text-decoration:none}.dsi-top4 .go:hover{background:#1d1a14;color:#f4eee2}.dsi-top4 .dsi-nf-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.dsi-subs{display:flex;flex-wrap:wrap;gap:10px;margin:1em 0 2em}.dsi-subs .go{display:inline-block;padding:10px 18px;background:#c2511d;color:#fff;border-radius:10px;font-weight:700;text-decoration:none}.dsi-subs .go:hover{background:#1d1a14;color:#f4eee2}
+
+/* Ficha de filme das listas por genero (movida dos posts em 2026-12-06) */
+.dsi-ficha{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:start;border:1px solid #bdb29c;background:#fbf7ee;padding:16px;margin:1.2em 0 1.8em}.dsi-ficha__capa{aspect-ratio:2/3;overflow:hidden;background:#ebe3d2;border:1px solid #bdb29c}.dsi-ficha__capa a{display:block;height:100%}.dsi-ficha__capa p{margin:0;height:100%}.dsi-prose .dsi-ficha__capa img,.dsi-ficha__capa img{display:block;width:100%;height:100%;object-fit:cover;margin:0}.dsi-prose .dsi-ficha h3,.dsi-ficha h3{margin:0 0 4px;line-height:1.2}.dsi-ficha__nota{font-size:14px;color:#6a5f4d;margin:0 0 10px}.dsi-ficha__nota b{color:#9c3f14;font-size:16px}.dsi-prose .dsi-ficha p,.dsi-ficha p{margin:0;font-size:16px;line-height:1.6}@media(max-width:560px){.dsi-ficha{grid-template-columns:minmax(0,1fr);gap:14px}.dsi-ficha__capa{width:200px;max-width:100%;margin:0 auto}}.dsi-prose .dsi-ficha h2,.dsi-ficha h2,.dsi-prose .dsi-ficha h4,.dsi-ficha h4{margin:0 0 4px;line-height:1.2}.dsi-prose .dsi-ficha h4,.dsi-ficha h4{font-size:1.35rem;font-weight:700;font-family:inherit;text-transform:none;letter-spacing:normal}.dsi-ficha__corpo p+p{margin-top:8px}.dsi-ficha .dsi-ficha__corpo p.dsi-ficha__links{margin-top:12px}.dsi-ficha__links a{display:inline-block;margin:0 10px 4px 0}

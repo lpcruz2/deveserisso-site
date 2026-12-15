@@ -588,75 +588,6 @@ add_filter( 'wp_nav_menu_objects', function ( array $itens, $args ): array {
 	} ) );
 }, 10, 2 );
 
-// Submenu "Rapidinhas" com as 4 Web Stories mais recentes (2026-11-20, pedido do
-// gestor). Os filhos sao gerados a cada render a partir dos posts publicados do
-// tipo web-story, entao o menu se atualiza sozinho quando sai uma story nova.
-// O item pai passa a apontar direto para /rapidinhas/ (evita o 301 de /category/).
-add_filter( 'wp_nav_menu_objects', function ( array $itens, $args ): array {
-	$classe = isset( $args->menu_class ) ? (string) $args->menu_class : '';
-	if ( strpos( $classe, 'dsi-masthead__nav-list' ) === false && strpos( $classe, 'dsi-mobile-nav__list' ) === false ) {
-		return $itens;
-	}
-	$pai = null;
-	foreach ( $itens as $item ) {
-		if ( (int) $item->menu_item_parent === 0 && untrailingslashit( (string) wp_parse_url( (string) $item->url, PHP_URL_PATH ) ) !== ''
-			&& in_array( untrailingslashit( (string) wp_parse_url( (string) $item->url, PHP_URL_PATH ) ), [ '/rapidinhas', '/category/rapidinhas', '/web-stories' ], true ) ) {
-			$pai = $item;
-			break;
-		}
-	}
-	if ( ! $pai ) {
-		return $itens;
-	}
-	$stories = get_posts( [
-		'post_type'              => 'web-story',
-		'post_status'            => 'publish',
-		'posts_per_page'         => 4,
-		'orderby'                => 'date',
-		'order'                  => 'DESC',
-		'no_found_rows'          => true,
-		'update_post_term_cache' => false,
-		'update_post_meta_cache' => false,
-	] );
-	if ( ! $stories ) {
-		return $itens;
-	}
-	$pai->url       = home_url( '/rapidinhas/' );
-	$pai->classes[] = 'menu-item-has-children';
-	$pai->classes[] = 'dsi-menu-rapidinhas';
-	$ordem          = 0;
-	foreach ( $stories as $s ) {
-		$ordem++;
-		$filho                          = new stdClass();
-		$filho->ID                      = -1000 - $ordem;
-		$filho->db_id                   = $filho->ID;
-		$filho->menu_item_parent        = (string) $pai->ID;
-		$filho->menu_order              = 1000 + $ordem;
-		$filho->title                   = get_the_title( $s );
-		$filho->url                     = get_permalink( $s );
-		$filho->target                  = '';
-		$filho->attr_title              = '';
-		$filho->description             = '';
-		$filho->xfn                     = '';
-		$filho->classes                 = [ 'menu-item', 'dsi-menu-rapidinhas-story' ];
-		$filho->type                    = 'custom';
-		$filho->object                  = 'custom';
-		$filho->object_id               = $filho->ID;
-		$filho->type_label              = '';
-		$filho->current                 = false;
-		$filho->current_item_ancestor   = false;
-		$filho->current_item_parent     = false;
-		$itens[]                        = $filho;
-	}
-	return $itens;
-}, 15, 2 );
-
-// Web Stories validas no Google (2026-11-20). Com o SSR do plugin ligado, o HTML sai
-// "transformed" com <link rel=preload onload> e <noscript><link>, que o Search Console
-// rejeita ("noscript tem tag filha nao permitida", "atributos on*"). Desligando o SSR a
-// pagina volta a ser AMP padrao (a historia crua passa no validador).
-add_filter( 'web_stories_enable_ssr', '__return_false' );
-
 // Link de documentação da API na home (2026-10-17). O scan de agent readiness
 // (orank, check public-api-docs) acha a documentação em /api, que faz 301 para
 // /desenvolvedores/, e só conta como "linkada da home" um link para /api.
@@ -776,22 +707,6 @@ add_action( 'admin_post_dsi_save_conteudo', function (): void {
 	wp_redirect( admin_url( 'admin.php?page=dsi-conteudo&saved=1' ) );
 	exit;
 } );
-
-// =============================================================================
-// 19. WEB STORIES — registrar 'category' no post type para feed /rapidinhas/
-// =============================================================================
-add_action( 'init', function () {
-	register_taxonomy_for_object_type( 'category', 'web-story' );
-}, 11 ); // priority 11: após o plugin registrar o post type
-
-// =============================================================================
-// WEB STORIES — override via template_include
-// =============================================================================
-add_filter( 'template_include', function ( string $tpl ): string {
-	if ( ! is_post_type_archive( 'web-story' ) ) return $tpl;
-	$custom = get_stylesheet_directory() . '/archive-web-story.php';
-	return file_exists( $custom ) ? $custom : $tpl;
-}, 20 );
 
 // =============================================================================
 // 20. NEWSLETTER — Integração MailerLite

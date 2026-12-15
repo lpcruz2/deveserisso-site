@@ -19,7 +19,6 @@ $nav_items = [
     'Programação TV'  => home_url( '/category/programacao-tv/' ),
     'Oscar'           => home_url( '/category/oscar/' ),
     'Entrevistas'     => home_url( '/category/entrevistas/' ),
-    'Rapidinhas'      => home_url( '/category/rapidinhas/' ),
 ];
 
 $current_cat_slug = is_category() ? get_queried_object()->slug : '';
