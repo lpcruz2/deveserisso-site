@@ -1,3 +1,11 @@
+# BEGIN DSI Markdown sem cache (2026-12-12)
+# A home negocia por Accept; o LiteSpeed nao diferencia as variantes.
+<IfModule LiteSpeed>
+RewriteEngine On
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule .* - [E=Cache-Control:no-cache]
+</IfModule>
+# END DSI Markdown sem cache
 # BEGIN Really Simple Security Redirect
 <IfModule mod_rewrite.c>
 RewriteEngine on
@@ -22,6 +30,13 @@ RewriteEngine On
 RewriteRule ^blog/aprovados-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/?$ https://deveserisso.com.br/aprovados/ [R=301,L]
 </IfModule>
 # END Redirect - aprovados legado
+# BEGIN Redirect - web story top 10 filmes Netflix (2026-12-06)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^web-stories/top-10-filmes-netflix-brasil/?$ https://deveserisso.com.br/top-10-filmes-series-netflix/ [R=301,L]
+RewriteRule ^web-stories/top-10-series-netflix-brasil/?$ https://deveserisso.com.br/top-10-filmes-series-netflix/ [R=301,L]
+</IfModule>
+# END Redirect - web story top 10 filmes Netflix
 # BEGIN Blog to Root Redirects
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -479,6 +494,12 @@ AddType image/avif .avif
 <If "%{REQUEST_URI} =~ m#^/blog/(wp-admin|wp-login\.php)#">
 Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org https://secure.gravatar.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com.br https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://stats.g.doubleclick.net; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; upgrade-insecure-requests"
 </If>
+<ElseIf "%{REQUEST_URI} =~ m#^/web-stories/[^/]+#">
+# Web Stories (AMP): o runtime, o CSS do amp-story e as fontes vem de cdn.ampproject.org e fonts.gstatic.com.
+# Sem isto a historia abre em branco. Vale so para /web-stories/<historia>/ (a listagem /web-stories/ tambem casa
+# com o padrao ao paginar, mas so ganha as origens do AMP). O resto do site mantem a CSP restrita.
+Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.ampproject.org https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.ampproject.org https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org https://secure.gravatar.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com.br; connect-src 'self' https://cdn.ampproject.org https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://stats.g.doubleclick.net; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; upgrade-insecure-requests"
+</ElseIf>
 <Else>
 Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://image.tmdb.org https://www.themoviedb.org https://secure.gravatar.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com.br https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://stats.g.doubleclick.net; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; upgrade-insecure-requests"
 </Else>
