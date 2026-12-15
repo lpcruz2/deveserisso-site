@@ -122,6 +122,7 @@ $related = new WP_Query( [
 
         <!-- Conteúdo do post -->
         <article class="dsi-prose" id="dsi-post-content">
+            <?php echo dsi_verbete_html( dsi_verbete_do_post( $post_id ) ); ?>
             <?php echo dsi_render_resumo_box( $post_id ); ?>
             <?php
             ob_start();

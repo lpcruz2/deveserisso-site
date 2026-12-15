@@ -38,10 +38,13 @@ if ( ! is_array( $itens ) ) {
 	}
 	set_transient( $chave, $itens, $itens ? DAY_IN_SECONDS : HOUR_IN_SECONDS );
 }
+// O bloco do verbete, no topo, ja indica estes: nao repetir no carrossel.
+$dsi_no_verbete = dsi_verbete_do_post( $pid )['parecidos'] ?? [];
+$itens          = array_values( array_filter( $itens, fn( array $i ): bool => ! in_array( $i['id'], array_column( $dsi_no_verbete, 'id' ), true ) ) );
 if ( count( $itens ) < 3 ) {
 	return;
 }
-$excluir = array_map( fn( array $i ): array => [ 'id' => $i['id'], 'fonte' => 'catalogo', 'titulo' => $i['titulo'] ], $itens );
+$excluir = array_map( fn( array $i ): array => [ 'id' => $i['id'], 'fonte' => 'catalogo', 'titulo' => $i['titulo'] ], array_merge( $itens, $dsi_no_verbete ) );
 ?>
 <style>
 .dsi-parecidos{margin:56px 0;padding:0}

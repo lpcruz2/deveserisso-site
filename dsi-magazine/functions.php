@@ -2607,6 +2607,7 @@ require_once __DIR__ . '/inc/bilheteiro-logica.php';
 require_once __DIR__ . '/inc/onde-assistir.php';
 require_once __DIR__ . '/inc/filtros-catalogo.php';
 require_once __DIR__ . '/inc/base-filmes.php';
+require_once __DIR__ . '/inc/verbete.php';
 
 // Perfil de gosto (2026-09-28): conta, marcacoes, resenhas de leitor. Regras,
 // esquema e repositorio em inc/perfil/ sao PHP puro (o site pode sair do WP);

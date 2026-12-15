@@ -42,7 +42,105 @@ function dsi_agentmd_maybe_serve(): void {
 		return;
 	}
 
+	// Negociacao por Accept SO na home (pedido do audit, 2026-10-15). Posts e
+	// paginas seguem so com o sufixo .md. Resposta sem cache e com Vary: Accept.
+	if ( is_front_page() && dsi_agentmd_prefers_markdown() ) {
+		dsi_agentmd_send_homepage_markdown( true );
+		return;
+	}
+
+	if ( is_404() && dsi_agentmd_accepts_markdown() ) {
+		dsi_agentmd_send_404_markdown();
+		return;
+	}
+
 	dsi_agentmd_maybe_log_html();
+}
+
+/** text/markdown aceito com q >= ao de text/html (navegador comum nao manda text/markdown). */
+function dsi_agentmd_prefers_markdown(): bool {
+	$accept = (string) ( $_SERVER['HTTP_ACCEPT'] ?? '' );
+	$q      = [ 'text/markdown' => null, 'text/html' => null ];
+	foreach ( explode( ',', $accept ) as $parte ) {
+		$campos = array_map( 'trim', explode( ';', strtolower( $parte ) ) );
+		$tipo   = array_shift( $campos );
+		if ( ! array_key_exists( $tipo, $q ) ) {
+			continue;
+		}
+		$peso = 1.0;
+		foreach ( $campos as $c ) {
+			if ( strpos( $c, 'q=' ) === 0 ) {
+				$peso = (float) substr( $c, 2 );
+			}
+		}
+		$q[ $tipo ] = $peso;
+	}
+	if ( $q['text/markdown'] === null || $q['text/markdown'] <= 0 ) {
+		return false;
+	}
+	return $q['text/html'] === null || $q['text/markdown'] >= $q['text/html'];
+}
+
+function dsi_agentmd_accepts_markdown(): bool {
+	return stripos( (string) ( $_SERVER['HTTP_ACCEPT'] ?? '' ), 'text/markdown' ) !== false;
+}
+
+/**
+ * Corpo Markdown do 404 pra quem pede Accept: text/markdown. O status segue
+ * 404. E a unica negociacao por Accept do site (a de posts/paginas foi
+ * removida em 2026-09-04 por causa do hcdn, ver dsi_agentmd_send_markdown).
+ * Aqui o risco de cache e pequeno -- a URL nao existe -- mas a resposta sai
+ * sem cache e com Vary: Accept pra nao ser entregue a um navegador.
+ */
+function dsi_agentmd_send_404_markdown(): void {
+	$body  = "# Página não encontrada (404)\n\n";
+	$body .= "O endereço pedido não existe no Deveserisso, portal brasileiro de críticas de filmes e séries. ";
+	$body .= "Ele pode ter sido removido, trocado de endereço ou digitado errado.\n\n";
+	$body .= "Para encontrar o conteúdo:\n\n";
+	$body .= '- [Guia para agentes e desenvolvedores](' . home_url( '/desenvolvedores/' ) . ")\n";
+	$body .= '- [llms.txt, resumo do site para modelos de linguagem](' . home_url( '/llms.txt' ) . ")\n";
+	$body .= '- [Mapa do site (sitemap)](' . home_url( '/sitemap_index.xml' ) . ")\n";
+	$body .= '- [Página inicial](' . home_url( '/' ) . ")\n";
+
+	nocache_headers();
+	header( 'X-LiteSpeed-Cache-Control: no-cache' );
+	header( 'Vary: Accept', false );
+	status_header( 404 );
+	header( 'Content-Type: text/markdown; charset=utf-8' );
+	header( 'X-Robots-Tag: noindex' );
+	echo $body;
+	exit;
+}
+
+// Desde 2026-12-12 uma regra na Cloudflare troca /slug/ por /slug.md quando o
+// agente pede Markdown. Sem post com esse nome (endereco antigo ou inexistente),
+// o pedido volta a ser /slug/ antes do roteamento, para o plugin Redirection
+// fazer o 301 e o 404 sair em Markdown. Nao redirecionar com query string: o
+// Redirection nao casa o endereco antigo com parametro e responde 410.
+add_action( 'plugins_loaded', 'dsi_agentmd_devolve_rota', 0 );
+
+function dsi_agentmd_devolve_rota(): void {
+	if ( ! isset( $_GET['dsi_markdown'] ) || ! dsi_agentmd_accepts_markdown() ) {
+		return;
+	}
+
+	$path = (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+	$path = trim( preg_replace( '#\.md$#', '', $path ), '/' );
+	if ( $path === '' || $path === 'index' ) {
+		return;
+	}
+
+	$post = get_page_by_path( $path, OBJECT, [ 'post', 'page' ] );
+	if ( $post instanceof WP_Post && $post->post_status === 'publish' ) {
+		return;
+	}
+
+	$_SERVER['REQUEST_URI']  = '/' . $path . '/';
+	$_SERVER['QUERY_STRING'] = '';
+	unset( $_GET['dsi_markdown'], $_REQUEST['dsi_markdown'] );
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true );
+	}
 }
 
 /**
@@ -100,7 +198,7 @@ function dsi_agentmd_serve_via_md_suffix(): void {
  * unica de verdade (mesmo arquivo, sem duplicar conteudo em dois lugares
  * que podem sair de sincronia) em vez de montar um resumo proprio da home.
  */
-function dsi_agentmd_send_homepage_markdown(): void {
+function dsi_agentmd_send_homepage_markdown( bool $negociado = false ): void {
 	$llms_path = realpath( ABSPATH . '../llms.txt' );
 	if ( ! $llms_path || ! is_readable( $llms_path ) ) {
 		return; // arquivo nao encontrado -- deixa a home servir HTML normal
@@ -130,6 +228,18 @@ function dsi_agentmd_send_homepage_markdown(): void {
 	// isso o log gravava 404 numa resposta que sai 200.
 	$user_agent = sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ?? '' );
 	dsi_agentmd_log_request( 0, $user_agent, 'md', null, 200 );
+
+	if ( $negociado ) {
+		// O plugin LiteSpeed sobrescreve o header abaixo; sem estas linhas ele
+		// guarda o Markdown e o entrega a navegadores (visto em 2026-12-12).
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+		do_action( 'litespeed_control_set_nocache', 'dsi markdown negociado na home' );
+		nocache_headers();
+		header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		header( 'Vary: Accept', false );
+	}
 
 	status_header( 200 );
 	header( 'Content-Type: text/markdown; charset=utf-8' );
@@ -186,7 +296,16 @@ function dsi_agentmd_send_agent_mode_view(): void {
  */
 function dsi_agentmd_send_markdown( WP_Post $post, string $user_agent ): void {
 	$html = apply_filters( 'the_content', $post->post_content );
+	// O tema imprime os Dados Tecnicos fora do the_content() (single.php), entao
+	// sem isto a versao .md saia sem direcao, elenco, genero, ano e duracao.
+	if ( function_exists( 'dsi_render_dados_tecnicos_box' ) ) {
+		$html = dsi_insert_before_aval_widget( $html, dsi_render_dados_tecnicos_box( $post->ID ) );
+	}
 	$body = dsi_agentmd_html_to_markdown( $html );
+	// Bloco do verbete (veredito, tom, onde assistir): tambem sai fora do the_content().
+	if ( function_exists( 'dsi_verbete_do_post' ) ) {
+		$body = dsi_verbete_markdown( dsi_verbete_do_post( $post->ID ) ) . $body;
+	}
 
 	$description = get_post_meta( $post->ID, '_yoast_wpseo_metadesc', true );
 	if ( ! $description ) {
