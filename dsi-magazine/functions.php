@@ -1342,6 +1342,18 @@ function dsi_parse_dados_tecnicos( string $raw ): array {
 	return $data;
 }
 
+// Teste 8 (verbete): estes 40 posts ficam como estao ate 14/01/2027. Depois a trava
+// deixa de valer sozinha e este bloco pode ser apagado.
+const DSI_TESTE8_POSTS = [
+	42490, 46638, 46861, 47240, 47510, 47574, 47817, 47865, 55506, 55692,
+	58598, 58746, 59834, 60663, 61061, 61542, 62530, 62565, 62895, 64059,
+	64319, 65109, 65178, 65297, 66433, 67227, 71411, 71456, 72042, 72266,
+	72298, 72798, 72913, 72989, 73053, 73306, 76860, 76866, 76905, 77887,
+];
+function dsi_teste8_congelado( int $post_id ): bool {
+	return time() < strtotime( '2027-01-15 00:00:00 America/Sao_Paulo' ) && in_array( $post_id, DSI_TESTE8_POSTS, true );
+}
+
 function dsi_render_dados_tecnicos_box( int $post_id ): string {
 	$raw = get_post_meta( $post_id, '_dsi_dados_tecnicos_raw', true );
 	if ( ! is_string( $raw ) || trim( $raw ) === '' ) {
@@ -1353,6 +1365,10 @@ function dsi_render_dados_tecnicos_box( int $post_id ): string {
 	}
 	$rows = '';
 	foreach ( $parsed['fields'] as $f ) {
+		// Genero em portugues, igual ao do JSON-LD (o TMDB manda "Action & Adventure").
+		if ( strpos( $f['key'], 'genero' ) === 0 && ! dsi_teste8_congelado( $post_id ) ) {
+			$f['value'] = implode( ', ', dsi_generos_para_pt( array_map( 'trim', explode( ',', $f['value'] ) ) ) );
+		}
 		$rows .= '<li><strong>' . esc_html( $f['label'] ) . ':</strong> ' . dsi_dt_render_value_html( $f['value'] ) . '</li>';
 	}
 	// H2 real (não <p> dentro do box) pra virar seção no fluxo do artigo — mesmo nível de
@@ -1392,7 +1408,9 @@ add_action( 'wp_head', function (): void {
 	if ( ! is_singular( 'post' ) ) {
 		return;
 	}
-	$raw = get_post_meta( get_the_ID(), '_dsi_dados_tecnicos_raw', true );
+	$post_id   = (int) get_the_ID();
+	$congelado = dsi_teste8_congelado( $post_id );
+	$raw       = get_post_meta( $post_id, '_dsi_dados_tecnicos_raw', true );
 	if ( ! is_string( $raw ) || trim( $raw ) === '' ) {
 		return;
 	}
@@ -1426,7 +1444,12 @@ add_action( 'wp_head', function (): void {
 		$schema['duration'] = $d['duracao_iso'];
 	}
 	if ( ! empty( $d['genero'] ) ) {
-		$schema['genre'] = $d['genero'];
+		$schema['genre'] = $congelado ? $d['genero'] : dsi_generos_para_pt( $d['genero'] );
+	}
+	// O Google exige image em Movie: e a foto do topo da critica.
+	$imagem = $congelado ? false : get_the_post_thumbnail_url( $post_id, 'full' );
+	if ( $imagem ) {
+		$schema['image'] = $imagem;
 	}
 
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
@@ -2523,6 +2546,7 @@ require_once __DIR__ . '/inc/onde-assistir.php';
 require_once __DIR__ . '/inc/filtros-catalogo.php';
 require_once __DIR__ . '/inc/base-filmes.php';
 require_once __DIR__ . '/inc/verbete.php';
+require_once __DIR__ . '/inc/agente-hoje-wp.php';
 
 // Perfil de gosto (2026-09-28): conta, marcacoes, resenhas de leitor. Regras,
 // esquema e repositorio em inc/perfil/ sao PHP puro (o site pode sair do WP);
