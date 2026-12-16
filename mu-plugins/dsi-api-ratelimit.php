@@ -15,7 +15,7 @@ add_filter( 'rest_pre_dispatch', 'dsi_rl_check', 10, 3 );
 add_filter( 'rest_post_dispatch', 'dsi_rl_add_headers', 10, 3 );
 
 function dsi_rl_is_target_route( string $route ): bool {
-	return str_starts_with( ltrim( $route, '/' ), DSI_RL_NAMESPACE );
+	return str_starts_with( strtolower( ltrim( $route, '/' ) ), DSI_RL_NAMESPACE );
 }
 
 /**
