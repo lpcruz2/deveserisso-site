@@ -55,16 +55,18 @@ final class AgenteHojeTest extends TestCase {
 		$this->assertSame( [ 3, 4 ], $ids );
 	}
 
-	public function test_plataforma_vira_filtro_so_com_criticas_suficientes(): void {
+	public function test_plataforma_so_se_solta_sem_nenhuma_critica(): void {
 		$netflix = [ 'pl' => [ 'netflix' ] ];
 		$i = self::indice( [ self::linha( 1, $netflix ), self::linha( 2, $netflix ), self::linha( 3, $netflix ), self::linha( 4 ) ] );
 		$c = dsi_hoje_criterios( [ 'plataformas' => [ 'Netflix' ] ] );
 		$r = dsi_hoje_escolher( $i, $c );
 		$this->assertNotContains( 4, self::ids( $r ) );
 		$this->assertSame( [], $r['afrouxou'] );
-		$r = dsi_hoje_escolher( array_slice( $i, 1, null, true ), $c );
+		$r = dsi_hoje_escolher( array_slice( $i, 2, null, true ), $c );
+		$this->assertSame( [ 3 ], self::ids( $r ) );
+		$r = dsi_hoje_escolher( array_slice( $i, 3, null, true ), $c );
 		$this->assertSame( [ 'plataformas' ], $r['afrouxou'] );
-		$this->assertSame( 4, array_slice( self::ids( $r ), -1 )[0] );
+		$this->assertSame( [ 4 ], self::ids( $r ) );
 		$this->assertStringContainsString( 'Netflix', dsi_hoje_aviso( $r['afrouxou'], $c ) );
 	}
 
@@ -115,7 +117,7 @@ final class AgenteHojeTest extends TestCase {
 	}
 
 	public function test_curadoria_ignora_numero_inventado_repetido_e_link(): void {
-		$r = dsi_hoje_interpretar_curadoria( [ 'abertura' => 'Veja em https://x.com', 'escolhas' => [ [ 'n' => 2, 'motivo' => 'Bom' ], [ 'n' => 2 ], [ 'n' => 40 ], [ 'n' => 'x' ] ], 'refinos' => [ 'Só séries', 'Só séries', 5 ] ], 4 );
+		$r = dsi_hoje_interpretar_curadoria( [ 'abertura' => 'Veja em https://x.com', 'escolhas' => [ [ 'n' => 2, 'motivo' => 'Bom' ], [ 'n' => 2 ], [ 'n' => 40 ], [ 'n' => 'x' ] ], 'opcoes' => [ 'Só séries', 'Só séries', 5 ] ], 4 );
 		$this->assertSame( '', $r['abertura'] );
 		$this->assertSame( 1, array_key_first( $r['escolhas'] ) );
 		$this->assertCount( 3, $r['escolhas'] );
@@ -134,6 +136,52 @@ final class AgenteHojeTest extends TestCase {
 		$this->assertStringNotContainsString( 'mal.example', $html );
 		$this->assertStringContainsString( 'href="https://deveserisso.com.br/x/"', $html );
 		$this->assertStringContainsString( 'mais_parecidos', $html );
+	}
+
+	public function test_formato_muda_a_composicao(): void {
+		$item  = [ 'id' => 9, 'titulo' => 'X', 'meta' => '', 'motivo' => 'm', 'veredito' => 'v', 'tags' => [], 'onde' => '', 'link' => '', 'imagem' => '', 'sim' => 'Quem gosta', 'nao' => 'Quem foge' ];
+		$faz   = fn( string $f ): string => dsi_hoje_html( dsi_hoje_superficie( 'h', [ 'abertura' => 'a', 'formato' => $f, 'pergunta' => 'Com quem?' ], [ $item, $item ], [ 'A dois' ] ) );
+		$this->assertStringContainsString( 'a2-card--destaque', $faz( 'destaque' ) );
+		$this->assertStringNotContainsString( 'a2-card--destaque', $faz( 'grade' ) );
+		$this->assertStringContainsString( 'Quem foge', $faz( 'comparacao' ) );
+		$this->assertStringContainsString( 'Com quem?', $faz( 'grade' ) );
+	}
+
+	public function test_pergunta_segue_o_que_falta_e_nao_se_repete(): void {
+		[ $pistas, $p ] = dsi_hoje_falta( dsi_hoje_criterios( [] ) );
+		$this->assertCount( 4, $pistas );
+		$this->assertSame( 'Vai ver com quem?', $p );
+		$this->assertSame( 'Prefere filme ou série?', dsi_hoje_falta( dsi_hoje_criterios( [] ), [ 'Curador: Vai ver com quem?' ] )[1] );
+		$this->assertSame( [], dsi_hoje_falta( dsi_hoje_criterios( [ 'ocasioes' => [ 'A dois' ], 'tipo' => 'filme', 'tons' => [ 'Leve' ], 'plataformas' => [ 'Netflix' ] ] ) )[0] );
+	}
+
+	public function test_numeros_da_tela_viram_ids(): void {
+		$this->assertSame( [ 70 ], dsi_hoje_numeros( [ 2, 2, 9, 'x' ], [ 60, 70 ] ) );
+		$this->assertSame( [], dsi_hoje_numeros( null, [ 60 ] ) );
+	}
+
+	public function test_quem_pede_um_ator_so_recebe_filme_com_ele(): void {
+		$indice = [ 1 => self::linha( 1, [ 'el' => [ 'Jackie Chan' ] ] ), 2 => self::linha( 2, [ 'el' => [ 'Jackie Chan' ] ] ) ];
+		for ( $i = 3; $i < 9; $i++ ) {
+			$indice[ $i ] = self::linha( $i, [ 'nota' => 9.0, 'verb' => true ] );
+		}
+		$c = dsi_hoje_criterios( [ 'pessoas' => [ 'Jackie Chan' ] ] );
+		$r = dsi_hoje_escolher( $indice, $c );
+		$this->assertCount( 2, $r['linhas'] );
+		$this->assertSame( [], $r['afrouxou'] );
+		$r = dsi_hoje_escolher( $indice, $c, [ 1, 2 ] );
+		$this->assertSame( [ 'pessoas' ], $r['afrouxou'] );
+	}
+
+	public function test_detalhar_um_titulo_mantem_a_lista(): void {
+		$this->assertSame( [ 60, 70, 80 ], dsi_hoje_lista_ativa( [ 70 ], [ 60, 70, 80 ] ) );
+		$this->assertSame( [ 60, 70 ], dsi_hoje_lista_ativa( [], [ 60, 70 ] ) );
+		$this->assertSame( [ 70, 90 ], dsi_hoje_lista_ativa( [ 70, 90 ], [ 60, 70 ] ) );
+	}
+
+	public function test_opcao_com_numero_interno_cai_fora(): void {
+		$r = dsi_hoje_interpretar_curadoria( [ 'escolhas' => [], 'pergunta' => 'Qual?', 'opcoes' => [ 'O 7', 'Com amigos', 'Ver outras opções' ] ], 3 );
+		$this->assertSame( [ 'Com amigos' ], $r['refinos'] );
 	}
 
 	public function test_superficie_sem_cards_ainda_desenha(): void {

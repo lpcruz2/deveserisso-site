@@ -7,9 +7,13 @@
   var CATALOGO = "https://deveserisso.com.br/a2ui/hoje/v1";
   var form = document.getElementById("pedidoForm");
   var campo = document.getElementById("pedido");
-  var area = document.getElementById("superficie");
+  var secao = document.getElementById("agente");
+  var fio = document.getElementById("fio");
+  var exemplo = campo.placeholder;
   var status = document.getElementById("statusLine");
-  var conversa = { contexto: null, vistos: [] };
+  var conversa = nova();
+  var esperando = false;
+  var pendente = null;
   var vez = 0;
   var sessao = "";
   try { sessao = sessionStorage.getItem("dsiHojeSessao") || ""; } catch (e) {}
@@ -111,23 +115,63 @@
     return no("root", dados, 0);
   }
 
-  /* ---------- Conversa ---------- */
-  function ocupado(sim, rotulo) {
-    area.setAttribute("aria-busy", sim ? "true" : "false");
+  /* ---------- Conversa ----------
+     O servidor não guarda nada: a página manda de volta as falas, os critérios, a lista na tela e o que já apareceu.
+     Os turnos ficam em sessionStorage, para a conversa continuar ao voltar de uma crítica. */
+  function nova() { return { contexto: null, historico: [], na_tela: [], vistos: [], fora: [], turnos: [] }; }
+  function guardar() {
+    try { sessionStorage.setItem("dsiHojeConversa", JSON.stringify(conversa)); } catch (e) {}
+  }
+  function bloco(tag, classe, texto) {
+    var n = document.createElement(tag);
+    n.className = classe;
+    if (texto) n.textContent = texto;
+    return n;
+  }
+  function abrirTurno(rotulo) {
+    secao.classList.add("conversando");
+    Array.prototype.forEach.call(fio.children, function (t) { t.classList.add("passado"); });
+    var turno = bloco("div", "turno");
+    turno.appendChild(bloco("p", "fala", rotulo));
+    turno.appendChild(bloco("p", "quem", "Curador do DeveSerIsso"));
+    var resposta = bloco("div", "superficie");
+    turno.appendChild(resposta);
+    fio.appendChild(turno);
+    campo.placeholder = "Responda aqui";
+    return { turno: turno, resposta: resposta };
+  }
+  function rolarAte(turno, suave) {
+    turno.scrollIntoView({ behavior: suave && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant", block: "start" });
+  }
+  function recomecar() {
+    vez++;
+    ocupado(false);
+    conversa = nova();
+    guardar();
+    fio.replaceChildren();
+    secao.classList.remove("conversando");
+    campo.placeholder = exemplo;
+    campo.value = "";
+  }
+  function ocupado(sim) {
+    esperando = sim;
     form.querySelector("button").disabled = sim;
-    status.className = "status";
-    status.textContent = sim ? "Procurando nas críticas: " + rotulo : "";
   }
   function pedir(corpo, rotulo) {
     var minha = ++vez;
     var controle = new AbortController();
     var prazo = setTimeout(function () { controle.abort(); }, 25000);
-    ocupado(true, rotulo);
-    corpo.sessao_id = sessao;
-    corpo.contexto = corpo.contexto === undefined ? conversa.contexto : corpo.contexto;
-    corpo.excluir = conversa.vistos;
+    if (pendente) pendente.remove();
+    var t = abrirTurno(rotulo);
+    pendente = t.turno;
+    t.resposta.appendChild(bloco("p", "pensando", "Procurando nas críticas…"));
+    /* No primeiro pedido os cards do dia somem e a página encolhe: rolagem suave erraria o alvo. */
+    rolarAte(t.turno, fio.children.length > 1);
+    ocupado(true);
+    status.textContent = "Procurando nas críticas";
+    var envio = Object.assign({ sessao_id: sessao, contexto: conversa.contexto, historico: conversa.historico, na_tela: conversa.na_tela, vistos: conversa.vistos, fora: conversa.fora }, corpo);
     return fetch(API + "agente-hoje", {
-      method: "POST", signal: controle.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo)
+      method: "POST", signal: controle.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify(envio)
     }).then(function (r) {
       return r.json().then(function (d) {
         if (!r.ok) { var e = new Error("http"); e.publico = d.erro; throw e; }
@@ -136,21 +180,33 @@
     }).then(function (d) {
       if (minha !== vez) return null;
       var novo = desenhar(d.a2ui);
-      area.replaceChildren(novo);
+      novo.classList.add("entrou");
+      t.resposta.replaceChildren(novo);
+      pendente = null;
+      var topo = t.turno.getBoundingClientRect().top;
+      if (topo < 0 || topo > innerHeight / 2) rolarAte(t.turno, false);
       conversa.contexto = d.criterios;
+      conversa.na_tela = d.na_tela;
+      conversa.fora = d.fora;
       conversa.vistos = conversa.vistos.concat(d.ids).slice(-80);
+      conversa.historico = conversa.historico.concat({ quem: "pessoa", texto: rotulo }, { quem: "curador", texto: d.fala }).slice(-8);
+      conversa.turnos = conversa.turnos.concat({ rotulo: rotulo, a2ui: d.a2ui }).slice(-20);
+      guardar();
       ocupado(false);
-      status.textContent = "Você pediu: " + rotulo;
-      campo.value = "";
-      campo.placeholder = "Ajuste o pedido: só séries, mais leve, na Netflix…";
-      form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      (window.dataLayer = window.dataLayer || []).push({ event: "agente_hoje_resposta", total: d.ids.length });
+      status.textContent = d.texto;
+      /* No computador o cursor já fica no campo; no celular isso abriria o teclado por cima dos cards. */
+      if (matchMedia("(pointer: fine)").matches) campo.focus({ preventScroll: true });
+      (window.dataLayer = window.dataLayer || []).push({ event: "agente_hoje_resposta", total: d.ids.length, turno: conversa.turnos.length });
       return d;
     }).catch(function (e) {
       if (minha !== vez) return null;
       ocupado(false);
-      status.className = "status err";
-      status.textContent = e.publico || "Não consegui responder agora. Tente de novo; os cards abaixo continuam valendo.";
+      var motivo = e.publico || "Não consegui responder agora.";
+      var denovo = bloco("button", "a2-btn", "Tentar de novo");
+      denovo.type = "button";
+      denovo.addEventListener("click", function () { if (!esperando) pedir(corpo, rotulo); });
+      t.resposta.replaceChildren(bloco("p", "falhou", motivo), denovo);
+      status.textContent = motivo;
       return null;
     }).finally(function () { clearTimeout(prazo); });
   }
@@ -158,30 +214,44 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var t = campo.value.trim();
+    if (esperando) return;
     if (!t) { campo.focus(); return; }
+    campo.value = "";
     pedir({ mensagem: t }, t);
   });
-  document.querySelectorAll("[data-pedido]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      conversa.vistos = [];
-      pedir({ mensagem: b.getAttribute("data-pedido"), contexto: null }, b.textContent);
-    });
+  document.getElementById("recomecar").addEventListener("click", function () {
+    recomecar();
+    scrollTo({ top: 0, behavior: "instant" });
   });
-  area.addEventListener("click", function (e) {
+  document.querySelectorAll("[data-pedido]").forEach(function (b) {
+    b.addEventListener("click", function () { if (!esperando) pedir({ mensagem: b.getAttribute("data-pedido") }, b.textContent); });
+  });
+  secao.addEventListener("click", function (e) {
     var botao = e.target.closest("[data-a2ui-evento]");
     if (botao) {
+      if (esperando) return;
       var acao = JSON.parse(botao.getAttribute("data-a2ui-evento"));
       contar("acao", acao.name, acao.context.titulo || acao.context.texto, null);
-      pedir({ acao: acao }, acao.context.titulo ? "mais como " + acao.context.titulo : acao.context.texto);
+      pedir({ acao: acao }, acao.context.titulo ? "Mais como " + acao.context.titulo : acao.context.texto);
       return;
     }
-    var link = e.target.closest("a.a2-btn");
+    var link = e.target.closest(".a2-card a.a2-btn");
     if (link) {
-      var cards = Array.prototype.slice.call(area.querySelectorAll(".a2-card"));
       var card = link.closest(".a2-card");
+      var cards = Array.prototype.slice.call(link.closest(".superficie").querySelectorAll(".a2-card"));
       contar("clique_interno", "ler_critica", new URL(link.href).pathname, cards.indexOf(card) + 1, card.querySelector("h3").textContent);
     }
   });
+
+  /* Conversa aberta nesta aba: volta como estava. */
+  try {
+    var salva = JSON.parse(sessionStorage.getItem("dsiHojeConversa"));
+    if (salva && salva.turnos.length) {
+      salva.turnos.forEach(function (t) { abrirTurno(t.rotulo).resposta.appendChild(desenhar(t.a2ui)); });
+      conversa = salva;
+      rolarAte(fio.lastElementChild, false);
+    }
+  } catch (e) { recomecar(); }
 
   /* Contagem própria do site: sem IP nem identificação da pessoa. */
   function contar(tipo, nome, alvo, posicao, filme) {
@@ -193,7 +263,7 @@
   if (!document.modelContext || typeof document.modelContext.registerTool !== "function") return;
   var TOM = { rir: ["Leve", "Escrachado"], medo: ["Assustador", "Tenso"], chorar: ["Comovente"], adrenalina: ["Eletrizante"], paixao: ["Romântico"] };
   var campos = {
-    pedido: { type: "string", description: "O pedido da pessoa em texto livre, ex.: 'um suspense curto para ver a dois na Netflix'. Com ele, os outros campos são dispensáveis." },
+    pedido: { type: "string", description: "O pedido da pessoa em texto livre, ex.: 'um suspense curto para ver a dois na Netflix', ou a resposta dela à última pergunta do agente. Com ele, os outros campos são dispensáveis." },
     emocao: { type: "string", enum: Object.keys(TOM), description: "Como a pessoa quer se sentir: rir, medo, chorar, adrenalina ou paixao." },
     plataforma: { type: "string", enum: ["netflix", "amazon-prime", "disney", "globoplay", "telecine"], description: "Onde vai assistir." },
     tipo: { type: "string", enum: ["filme", "serie"], description: "Filme ou série." },
@@ -201,21 +271,20 @@
   };
   function ferramenta(p) {
     p = p || {};
-    conversa.vistos = [];
-    var corpo = p.pedido ? { mensagem: String(p.pedido), contexto: null } : { contexto: null, criterios: {
+    var corpo = p.pedido ? { mensagem: String(p.pedido) } : { contexto: null, historico: [], criterios: {
       tons: TOM[p.emocao] || [], plataformas: p.plataforma ? [p.plataforma] : [], tipo: p.tipo || "",
       generos: p.genero ? [p.genero] : [], referencia: p.q || ""
     } };
     var rotulo = p.pedido || [p.tipo, p.genero, p.emocao, p.plataforma, p.q].filter(Boolean).join(", ") || "qualquer clima";
     return pedir(corpo, rotulo).then(function (d) {
       if (!d) return { erro: status.textContent };
-      return { resposta: d.texto, total: d.titulos.length, titulos: d.titulos };
+      return { resposta: d.texto, pergunta: d.pergunta, opcoes: d.opcoes, total: d.titulos.length, titulos: d.titulos };
     });
   }
   document.modelContext.registerTool({
     name: "o_que_assistir_hoje",
     title: "O que assistir hoje?",
-    description: "Indica filmes e séries com crítica no DeveSerIsso a partir de um pedido em texto livre ou de filtros, e mostra os cards na página. Devolve título, motivo, veredito da crítica, onde assistir e link.",
+    description: "Indica filmes e séries com crítica no DeveSerIsso a partir de um pedido em texto livre ou de filtros, e mostra os cards na página. A conversa continua entre as chamadas: para refinar, chame de novo com a resposta à pergunta devolvida. Devolve título, motivo, veredito da crítica, onde assistir, link e a próxima pergunta.",
     inputSchema: { type: "object", properties: Object.assign({ q: { type: "string", description: "Filme ou série parecida." } }, campos) },
     annotations: { readOnlyHint: true, consequentialHint: false },
     execute: ferramenta

@@ -18,6 +18,16 @@ const DSI_HOJE_CATALOGO   = 'https://deveserisso.com.br/a2ui/hoje/v1';
 const DSI_HOJE_MAX_CARDS  = 7; // 1 destaque + 6 na grade
 const DSI_HOJE_CANDIDATOS = 14;
 const DSI_HOJE_MINIMO     = 3;
+// Quantos cards cada formato mostra. Poucos, para a pergunta do agente caber na mesma tela.
+const DSI_HOJE_FORMATOS   = [ 'grade' => 3, 'destaque' => 4, 'comparacao' => 3 ];
+
+// O que ainda vale perguntar, em ordem. Serve de pista para o modelo e de pergunta pronta quando ele falha.
+const DSI_HOJE_PERGUNTAS  = [
+	'ocasioes'    => [ 'com quem vai assistir', 'Vai ver com quem?', [ 'Sozinho', 'A dois', 'Com amigos', 'Em família' ] ],
+	'tipo'        => [ 'se quer filme ou série', 'Prefere filme ou série?', [ 'Filme', 'Série', 'Tanto faz' ] ],
+	'tons'        => [ 'o clima que procura', 'Que clima combina com hoje?', [ 'Leve', 'Tenso', 'Comovente', 'Eletrizante' ] ],
+	'plataformas' => [ 'em qual serviço vai assistir', 'Em qual serviço você vai assistir?', [ 'Netflix', 'Prime Video', 'Disney+', 'Tanto faz' ] ],
+];
 
 const DSI_HOJE_GENEROS = [
 	'Ação', 'Animação', 'Aventura', 'Biografia', 'Comédia', 'Crime', 'Documentário', 'Drama', 'Família', 'Fantasia',
@@ -131,7 +141,7 @@ function dsi_hoje_criterios( $cru ): array {
 	$int    = $cru['intencao'] ?? '';
 
 	return [
-		'intencao'      => in_array( $int, [ 'recomendar', 'sobre_titulo', 'fora_do_tema' ], true ) ? $int : 'recomendar',
+		'intencao'      => in_array( $int, [ 'recomendar', 'sobre_titulo', 'sobre_lista', 'fora_do_tema' ], true ) ? $int : 'recomendar',
 		'tipo'          => in_array( $cru['tipo'] ?? '', [ 'filme', 'serie' ], true ) ? $cru['tipo'] : '',
 		'generos'       => dsi_verbete_lista( $cru['generos'] ?? [], 3, DSI_HOJE_GENEROS ),
 		'sem_generos'   => dsi_verbete_lista( $cru['sem_generos'] ?? [], 5, DSI_HOJE_GENEROS ),
@@ -222,16 +232,19 @@ function dsi_hoje_tem_pessoa( array $linha, array $pessoas ): bool {
  * Pontua o indice e devolve [ 'linhas' => melhores, 'afrouxou' => criterios soltos por falta de critica ].
  *
  * Nunca se solta: tipo, o que a pessoa disse que nao quer e a idade maxima (sem classificacao conhecida,
- * fica de fora). Os demais viram filtro so se sobrarem pelo menos DSI_HOJE_MINIMO criticas.
+ * fica de fora). Os demais valem enquanto houver uma critica que sirva: quem pede um ator nao recebe filme sem ele
+ * para completar a tela. So o genero, que varia de ficha para ficha, exige DSI_HOJE_MINIMO.
+ * $vistos (ja apareceram na conversa) perdem pontos: a lista muda a cada resposta, mas um titulo muito certeiro ainda volta.
  */
-function dsi_hoje_escolher( array $indice, array $c, array $excluir = [], string $semente = '', int $limite = DSI_HOJE_CANDIDATOS ): array {
+function dsi_hoje_escolher( array $indice, array $c, array $excluir = [], string $semente = '', int $limite = DSI_HOJE_CANDIDATOS, array $vistos = [] ): array {
+	$vistos    = array_flip( $vistos );
 	$ref       = $c['referencia_id'] ? ( $indice[ $c['referencia_id'] ] ?? null ) : dsi_hoje_achar_titulo( $indice, $c['referencia'] );
 	$parecidos = $ref ? array_flip( array_values( $ref['par'] ) ) : [];
 	if ( $ref ) {
 		$excluir[] = $ref['id'];
 	}
 	$excluir      = array_flip( array_map( 'intval', $excluir ) );
-	$quer_animado = in_array( 'Animação', $c['generos'], true ) || in_array( 'Em família', $c['ocasioes'], true ) || $c['idade_max'] !== null
+	$quer_animado = in_array( 'Animação', $c['generos'], true ) || in_array( 'Em família', $c['ocasioes'], true ) || $c['idade_max'] !== null || $c['pessoas']
 		|| ( $ref && dsi_hoje_genero_bate( $ref['g'], 'Animação' ) );
 	$temas        = array_unique( array_filter( array_map( 'dsi_filtros_normalizar', array_merge( $c['temas'], $ref['tm'] ?? [] ) ) ) );
 
@@ -298,6 +311,7 @@ function dsi_hoje_escolher( array $indice, array $c, array $excluir = [], string
 			}
 			$s += $l['tipo'] === $ref['tipo'] ? 6 : 0;
 		}
+		$s -= isset( $vistos[ $l['id'] ] ) ? 26 : 0;
 		$s += $l['verb'] ? 8 : 0; // tem opiniao do site, entao o card tem o que dizer
 		$s += max( 0, min( 10, $l['nota'] ) ) * 0.6;
 		$s += ( crc32( $semente . '|' . $l['id'] ) % 600 ) / 100; // varia a ordem entre dias sem passar na frente de um criterio
@@ -308,8 +322,7 @@ function dsi_hoje_escolher( array $indice, array $c, array $excluir = [], string
 	$afrouxou = [];
 	foreach ( [ 'letra', 'pais', 'pessoas', 'plataformas', 'duracao', 'epoca', 'generos' ] as $criterio ) {
 		$ficam = array_values( array_filter( $linhas, fn( array $x ): bool => $x['bate'][ $criterio ] ) );
-		// Letra e pais nao tem "parecido": com uma critica que sirva, as que nao servem saem.
-		if ( count( $ficam ) >= ( in_array( $criterio, [ 'letra', 'pais' ], true ) ? 1 : DSI_HOJE_MINIMO ) ) {
+		if ( count( $ficam ) >= ( $criterio === 'generos' ? DSI_HOJE_MINIMO : 1 ) ) {
 			$linhas = $ficam;
 		} elseif ( count( $ficam ) < count( $linhas ) ) {
 			$afrouxou[] = $criterio;
@@ -352,32 +365,66 @@ function dsi_hoje_texto( $t, int $max ): string {
 	return rtrim( (string) preg_replace( '/\s+\S*$/u', '', mb_substr( $t, 0, $max ) ), ' ,;:' ) . '…';
 }
 
+/** Numeros da lista na tela ("ja vi o primeiro") -> ids das criticas. */
+function dsi_hoje_numeros( $numeros, array $ids ): array {
+	$out = [];
+	foreach ( is_array( $numeros ) ? $numeros : [] as $n ) {
+		if ( is_numeric( $n ) && isset( $ids[ (int) $n - 1 ] ) ) {
+			$out[] = $ids[ (int) $n - 1 ];
+		}
+	}
+	return array_values( array_unique( $out ) );
+}
+
+/** Lista de que "o segundo" fala no proximo pedido: detalhar um titulo da lista nao apaga os outros. */
+function dsi_hoje_lista_ativa( array $mostrados, array $antes ): array {
+	return ! $mostrados || ! array_diff( $mostrados, $antes ) ? $antes : $mostrados;
+}
+
+/** O que falta saber -> [ pistas para o modelo, pergunta pronta, respostas ]. Pergunta ja feita na conversa nao volta. */
+function dsi_hoje_falta( array $c, array $falas = [] ): array {
+	$feitas = implode( "\n", $falas );
+	$pistas = [];
+	$pronta = [ 'Algum desses serve para hoje?', [ 'Já vi todos', 'Algo mais curto', 'Algo mais leve' ] ];
+	foreach ( array_reverse( DSI_HOJE_PERGUNTAS, true ) as $campo => [ $pista, $pergunta, $opcoes ] ) {
+		if ( ! $c[ $campo ] && strpos( $feitas, $pergunta ) === false ) {
+			array_unshift( $pistas, $pista );
+			$pronta = [ $pergunta, $opcoes ];
+		}
+	}
+	return [ $pistas, $pronta[0], $pronta[1] ];
+}
+
 /**
- * Escolha do modelo -> [ 'abertura', 'escolhas' => [ [ indice da candidata, motivo ] ], 'refinos' ].
- * Numero fora da lista ou repetido cai fora; com menos que o minimo, completa na ordem da pontuacao.
+ * Escolha do modelo -> [ 'abertura', 'formato', 'escolhas' => [ indice da candidata => motivo ], 'pergunta', 'refinos' ].
+ * Numero fora da lista ou repetido cai fora; com menos que $minimo, completa na ordem da pontuacao.
  */
-function dsi_hoje_interpretar_curadoria( $json, int $n ): array {
+function dsi_hoje_interpretar_curadoria( $json, int $n, int $minimo = DSI_HOJE_MINIMO ): array {
 	$json     = is_array( $json ) ? $json : [];
+	$formato  = is_string( $json['formato'] ?? null ) && isset( DSI_HOJE_FORMATOS[ $json['formato'] ] ) ? $json['formato'] : 'grade';
 	$escolhas = [];
 	foreach ( is_array( $json['escolhas'] ?? null ) ? $json['escolhas'] : [] as $e ) {
 		$i = is_array( $e ) && is_numeric( $e['n'] ?? null ) ? (int) $e['n'] - 1 : -1;
-		if ( $i >= 0 && $i < $n && ! isset( $escolhas[ $i ] ) && count( $escolhas ) < DSI_HOJE_MAX_CARDS ) {
+		if ( $i >= 0 && $i < $n && ! isset( $escolhas[ $i ] ) && count( $escolhas ) < DSI_HOJE_FORMATOS[ $formato ] ) {
 			$escolhas[ $i ] = dsi_hoje_texto( $e['motivo'] ?? '', 200 );
 		}
 	}
-	for ( $i = 0; $i < $n && count( $escolhas ) < DSI_HOJE_MINIMO; $i++ ) {
+	for ( $i = 0; $i < $n && count( $escolhas ) < $minimo; $i++ ) {
 		$escolhas[ $i ] = $escolhas[ $i ] ?? '';
 	}
 	$refinos = [];
-	foreach ( is_array( $json['refinos'] ?? null ) ? $json['refinos'] : [] as $r ) {
+	foreach ( is_array( $json['opcoes'] ?? null ) ? $json['opcoes'] : [] as $r ) {
 		$r = dsi_hoje_texto( $r, 40 );
-		if ( $r !== '' && count( $refinos ) < 4 ) {
+		// Numero da lista interna nao diz nada a pessoa, e "outras opcoes" ja tem botao fixo.
+		if ( $r !== '' && count( $refinos ) < 4 && ! preg_match( '/^([oa]s? )?\d+$|\boutras? op/iu', $r ) ) {
 			$refinos[] = $r;
 		}
 	}
 	return [
 		'abertura' => dsi_hoje_texto( $json['abertura'] ?? '', 260 ),
+		'formato'  => $formato,
 		'escolhas' => $escolhas,
+		'pergunta' => dsi_hoje_texto( $json['pergunta'] ?? '', 120 ),
 		'refinos'  => array_values( array_unique( $refinos ) ),
 	];
 }
@@ -386,13 +433,13 @@ function dsi_hoje_interpretar_curadoria( $json, int $n ): array {
 function dsi_hoje_aviso( array $afrouxou, array $c ): string {
 	$partes = [];
 	if ( in_array( 'pessoas', $afrouxou, true ) ) {
-		$partes[] = 'Tenho poucas críticas com ' . implode( ' e ', $c['pessoas'] );
+		$partes[] = 'Não tenho crítica com ' . implode( ' e ', $c['pessoas'] );
 	}
 	if ( in_array( 'plataformas', $afrouxou, true ) ) {
-		$partes[] = 'tenho poucas críticas assim em ' . implode( ' e ', array_map( fn( string $p ): string => DSI_HOJE_PLATAFORMAS[ $p ], $c['plataformas'] ) );
+		$partes[] = 'não tenho crítica assim ' . implode( ' nem ', array_map( fn( string $p ): string => ( in_array( $p, [ 'netflix', 'max', 'apple' ], true ) ? 'na ' : 'no ' ) . DSI_HOJE_PLATAFORMAS[ $p ], $c['plataformas'] ) );
 	}
 	if ( in_array( 'epoca', $afrouxou, true ) ) {
-		$partes[] = 'tenho poucas críticas desse período';
+		$partes[] = 'não tenho crítica assim desse período';
 	}
 	if ( in_array( 'generos', $afrouxou, true ) ) {
 		$partes[] = 'tenho poucas críticas de ' . mb_strtolower( implode( ' e ', $c['generos'] ) ) . ' com o resto do pedido';
@@ -404,12 +451,12 @@ function dsi_hoje_aviso( array $afrouxou, array $c ): string {
 		$partes[] = 'não tenho crítica assim desse país';
 	}
 	if ( in_array( 'duracao', $afrouxou, true ) ) {
-		$partes[] = 'tenho poucas críticas assim de até ' . $c['duracao_max'] . ' minutos';
+		$partes[] = 'não tenho crítica assim de até ' . $c['duracao_max'] . ' minutos';
 	}
 	$aviso = '';
 	if ( $partes ) {
 		$t     = implode( ', e ', $partes );
-		$aviso = mb_strtoupper( mb_substr( $t, 0, 1 ) ) . mb_substr( $t, 1 ) . '. Completei com opções próximas. ';
+		$aviso = mb_strtoupper( mb_substr( $t, 0, 1 ) ) . mb_substr( $t, 1 ) . '. Estas são as mais próximas. ';
 	}
 	if ( $c['sem_dado'] !== '' ) {
 		$aviso .= 'Não consigo garantir “' . $c['sem_dado'] . '”, porque as críticas não trazem esse dado.';
@@ -421,7 +468,9 @@ function dsi_hoje_aviso( array $afrouxou, array $c ): string {
  * Superficie A2UI v0.9 com os cards: createSurface, updateComponents e updateDataModel.
  * A grade e os refinos usam um modelo de componente repetido sobre a lista de dados.
  *
- * $itens: cards prontos (id, titulo, meta, motivo, veredito, tags, onde, link, imagem); o primeiro e o destaque.
+ * $topo: abertura, aviso, pergunta e formato. O formato muda a composicao: "grade" (opcoes iguais), "destaque"
+ * (o primeiro grande) ou "comparacao" (lado a lado, com para quem e e para quem nao e).
+ * $itens: cards prontos (id, titulo, meta, motivo, veredito, tags, onde, link, imagem, sim, nao).
  */
 function dsi_hoje_superficie( string $surface_id, array $topo, array $itens, array $refinos ): array {
 	$p      = fn( string $c ): array => [ 'path' => $c ];
@@ -430,20 +479,29 @@ function dsi_hoje_superficie( string $surface_id, array $topo, array $itens, arr
 		$i['link']   = dsi_a2ui_url_permitida( $i['link'] ?? '', DSI_A2UI_HOSTS_LINK ) ? $i['link'] : '';
 		return $i;
 	}, array_slice( $itens, 0, DSI_HOJE_MAX_CARDS ) ) );
+	$formato  = isset( DSI_HOJE_FORMATOS[ $topo['formato'] ?? '' ] ) ? $topo['formato'] : 'destaque';
+	$destaque = $formato === 'destaque' && $itens;
+	$lista    = $destaque ? array_slice( $itens, 1 ) : $itens;
 	$comp   = [];
 	$raiz   = [];
 	// Mesmo card nos dois lugares; muda o prefixo dos ids, o caminho dos dados e o tamanho.
 	$card   = function ( string $id, string $base, string $variante ) use ( &$comp, $p ): void {
 		$grande = $variante === 'destaque';
+		$compara = $variante === 'comparar';
 		$comp[] = [ 'id' => $id, 'component' => 'Card', 'variant' => $variante, 'child' => $id . '_corpo' ];
 		$comp[] = [ 'id' => $id . '_corpo', 'component' => $grande ? 'Row' : 'Column', 'children' => [ $id . '_img', $id . '_txt' ] ];
 		$comp[] = [ 'id' => $id . '_img', 'component' => 'Image', 'url' => $p( $base . 'imagem' ), 'description' => $p( $base . 'titulo' ), 'fit' => 'cover' ];
-		$comp[] = [ 'id' => $id . '_txt', 'component' => 'Column', 'children' => [ $id . '_titulo', $id . '_meta', $id . '_motivo', $id . '_tags', $id . '_veredito', $id . '_onde', $id . '_botoes' ] ];
+		$comp[] = [ 'id' => $id . '_txt', 'component' => 'Column', 'children' => array_merge( [ $id . '_titulo', $id . '_meta', $id . '_motivo' ], $compara ? [ $id . '_sim', $id . '_nao' ] : [ $id . '_tags', $id . '_veredito' ], [ $id . '_onde', $id . '_botoes' ] ) ];
 		$comp[] = [ 'id' => $id . '_titulo', 'component' => 'Text', 'text' => $p( $base . 'titulo' ), 'variant' => 'h3' ];
 		$comp[] = [ 'id' => $id . '_meta', 'component' => 'Text', 'text' => $p( $base . 'meta' ), 'variant' => 'caption' ];
 		$comp[] = [ 'id' => $id . '_motivo', 'component' => 'Text', 'text' => $p( $base . 'motivo' ), 'variant' => 'body' ];
-		$comp[] = [ 'id' => $id . '_tags', 'component' => 'Tags', 'items' => $p( $base . 'tags' ) ];
-		$comp[] = [ 'id' => $id . '_veredito', 'component' => 'Text', 'text' => $p( $base . 'veredito' ), 'variant' => 'quote' ];
+		if ( $compara ) {
+			$comp[] = [ 'id' => $id . '_sim', 'component' => 'Text', 'text' => $p( $base . 'sim' ), 'variant' => 'sim' ];
+			$comp[] = [ 'id' => $id . '_nao', 'component' => 'Text', 'text' => $p( $base . 'nao' ), 'variant' => 'nao' ];
+		} else {
+			$comp[] = [ 'id' => $id . '_tags', 'component' => 'Tags', 'items' => $p( $base . 'tags' ) ];
+			$comp[] = [ 'id' => $id . '_veredito', 'component' => 'Text', 'text' => $p( $base . 'veredito' ), 'variant' => 'quote' ];
+		}
 		$comp[] = [ 'id' => $id . '_onde', 'component' => 'Text', 'text' => $p( $base . 'onde' ), 'variant' => 'caption' ];
 		$comp[] = [ 'id' => $id . '_botoes', 'component' => 'Row', 'children' => [ $id . '_ler', $id . '_mais' ] ];
 		$comp[] = [ 'id' => $id . '_ler', 'component' => 'Button', 'child' => $id . '_ler_t', 'variant' => 'primary',
@@ -460,14 +518,10 @@ function dsi_hoje_superficie( string $surface_id, array $topo, array $itens, arr
 		$comp[] = [ 'id' => 'aviso', 'component' => 'Text', 'text' => $p( '/aviso' ), 'variant' => 'caption' ];
 		$raiz[] = 'aviso';
 	}
-	if ( $itens ) {
-		$card( 'destaque', '/destaque/', 'destaque' );
-		$raiz[] = 'destaque';
-	}
-	if ( count( $itens ) > 1 ) {
-		$card( 'filme', '', 'grade' );
-		$comp[] = [ 'id' => 'grade', 'component' => 'Grid', 'children' => [ 'path' => '/filmes', 'componentId' => 'filme' ] ];
-		$raiz[] = 'grade';
+	// A pergunta vem junto da fala, antes dos cards: e ela que conduz a conversa e precisa estar sempre a vista.
+	if ( ( $topo['pergunta'] ?? '' ) !== '' ) {
+		$comp[] = [ 'id' => 'pergunta', 'component' => 'Text', 'text' => $p( '/pergunta' ), 'variant' => 'pergunta' ];
+		$raiz[] = 'pergunta';
 	}
 	if ( $refinos ) {
 		$comp[] = [ 'id' => 'refino', 'component' => 'Button', 'child' => 'refino_t', 'variant' => 'chip',
@@ -475,6 +529,15 @@ function dsi_hoje_superficie( string $surface_id, array $topo, array $itens, arr
 		$comp[] = [ 'id' => 'refino_t', 'component' => 'Text', 'text' => $p( 'texto' ) ];
 		$comp[] = [ 'id' => 'refinos', 'component' => 'Row', 'children' => [ 'path' => '/refinos', 'componentId' => 'refino' ] ];
 		$raiz[] = 'refinos';
+	}
+	if ( $destaque ) {
+		$card( 'destaque', '/destaque/', 'destaque' );
+		$raiz[] = 'destaque';
+	}
+	if ( $lista ) {
+		$card( 'filme', '', $formato === 'comparacao' ? 'comparar' : 'grade' );
+		$comp[] = [ 'id' => 'grade', 'component' => 'Grid', 'children' => [ 'path' => '/filmes', 'componentId' => 'filme' ] ];
+		$raiz[] = 'grade';
 	}
 	$comp[] = [ 'id' => 'root', 'component' => 'Column', 'children' => $raiz ];
 
@@ -484,8 +547,9 @@ function dsi_hoje_superficie( string $surface_id, array $topo, array $itens, arr
 		[ 'version' => DSI_A2UI_VERSAO, 'updateDataModel' => [ 'surfaceId' => $surface_id, 'path' => '/', 'value' => [
 			'abertura' => (string) ( $topo['abertura'] ?? '' ),
 			'aviso'    => (string) ( $topo['aviso'] ?? '' ),
-			'destaque' => $itens[0] ?? null,
-			'filmes'   => array_slice( $itens, 1 ),
+			'pergunta' => (string) ( $topo['pergunta'] ?? '' ),
+			'destaque' => $destaque ? $itens[0] : null,
+			'filmes'   => $lista,
 			'refinos'  => array_map( fn( string $r ): array => [ 'texto' => $r ], array_values( $refinos ) ),
 		] ] ],
 	];
