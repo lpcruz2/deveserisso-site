@@ -65,6 +65,18 @@ jobs:
           fi
           docker stop htaccess-test
 
+      # 2026-12-16: dois deploys cairam no mesmo dia porque o FTP da Hostinger nao respondeu (curl 28).
+      # Vale para todo curl daqui em diante: desiste da conexao em 20 s e tenta mais 6 vezes, a cada 15 s.
+      # As etapas do FTP-Deploy-Action nao usam curl e seguem sem nova tentativa.
+      - name: Retry curl when the server does not answer
+        run: |
+          cat > ~/.curlrc <<'EOF'
+          connect-timeout = 20
+          retry = 6
+          retry-delay = 15
+          retry-connrefused
+          EOF
+
       - name: Fix title encoding
         env:
           FTP_USER: ${{ secrets.FTP_USER }}
