@@ -14,6 +14,7 @@
   var conversa = nova();
   var esperando = false;
   var pendente = null;
+  var retomou = false;
   var vez = 0;
   var sessao = "";
   try { sessao = sessionStorage.getItem("dsiHojeSessao") || ""; } catch (e) {}
@@ -196,7 +197,7 @@
       status.textContent = d.texto;
       /* No computador o cursor já fica no campo; no celular isso abriria o teclado por cima dos cards. */
       if (matchMedia("(pointer: fine)").matches) campo.focus({ preventScroll: true });
-      (window.dataLayer = window.dataLayer || []).push({ event: "agente_hoje_resposta", total: d.ids.length, turno: conversa.turnos.length });
+      (window.dataLayer = window.dataLayer || []).push({ event: "agente_hoje_resposta", event_label: "turno " + conversa.turnos.length, total: d.ids.length });
       return d;
     }).catch(function (e) {
       if (minha !== vez) return null;
@@ -204,6 +205,8 @@
       var motivo = e.publico || "Não consegui responder agora.";
       var denovo = bloco("button", "a2-btn", "Tentar de novo");
       denovo.type = "button";
+      denovo.setAttribute("data-tentar", "");
+      medir("exibicao", "agente_erro", { alvo: e.name === "AbortError" ? "demorou" : e.message });
       denovo.addEventListener("click", function () { if (!esperando) pedir(corpo, rotulo); });
       t.resposta.replaceChildren(bloco("p", "falhou", motivo), denovo);
       status.textContent = motivo;
@@ -217,6 +220,7 @@
     if (esperando) return;
     if (!t) { campo.focus(); return; }
     campo.value = "";
+    medir("acao", "agente_mensagem", { alvo: "digitada", posicao: conversa.turnos.length + 1 });
     pedir({ mensagem: t }, t);
   });
   document.getElementById("recomecar").addEventListener("click", function () {
@@ -231,15 +235,7 @@
     if (botao) {
       if (esperando) return;
       var acao = JSON.parse(botao.getAttribute("data-a2ui-evento"));
-      contar("acao", acao.name, acao.context.titulo || acao.context.texto, null);
       pedir({ acao: acao }, acao.context.titulo ? "Mais como " + acao.context.titulo : acao.context.texto);
-      return;
-    }
-    var link = e.target.closest(".a2-card a.a2-btn");
-    if (link) {
-      var card = link.closest(".a2-card");
-      var cards = Array.prototype.slice.call(link.closest(".superficie").querySelectorAll(".a2-card"));
-      contar("clique_interno", "ler_critica", new URL(link.href).pathname, cards.indexOf(card) + 1, card.querySelector("h3").textContent);
     }
   });
 
@@ -250,14 +246,52 @@
       salva.turnos.forEach(function (t) { abrirTurno(t.rotulo).resposta.appendChild(desenhar(t.a2ui)); });
       conversa = salva;
       rolarAte(fio.lastElementChild, false);
+      retomou = true;
     }
   } catch (e) { recomecar(); }
 
-  /* Contagem própria do site: sem IP nem identificação da pessoa. */
-  function contar(tipo, nome, alvo, posicao, filme) {
-    var corpo = JSON.stringify({ eventos: [{ tipo: tipo, modulo: "agente_hoje", variante: nome, alvo: String(alvo || "").slice(0, 80), posicao: posicao, filme: filme || "", pagina: location.pathname }] });
-    try { navigator.sendBeacon(API + "engajamento", new Blob([corpo], { type: "text/plain" })); } catch (e) {}
+  /* ---------- Medição ----------
+     Todo clique da página vai para a base do site e para o Google Analytics (dataLayer, lido pelo Cloudflare Zaraz).
+     O que a pessoa digita não passa por aqui: fica só no registro da conversa, no servidor. Nomes em docs/GLOSSARIO.md. */
+  function medir(tipo, modulo, d) {
+    d = d || {};
+    var evento = { tipo: tipo, modulo: modulo, alvo: String(d.alvo || "").slice(0, 80), host: d.host || "", posicao: d.posicao || null, filme: d.filme || "", pagina: location.pathname, sessao: sessao };
+    try { navigator.sendBeacon(API + "engajamento", new Blob([JSON.stringify({ eventos: [evento] })], { type: "text/plain" })); } catch (e) {}
+    (window.dataLayer = window.dataLayer || []).push({
+      event: (tipo === "acao" ? "botao_" : tipo === "exibicao" ? "" : "clique_") + modulo,
+      destino: evento.alvo || evento.host, event_label: String(d.rotulo || d.alvo || "").slice(0, 100), filme: evento.filme
+    });
   }
+  /* Primeiro seletor que casar dá o nome do evento. */
+  var MODULOS = [
+    ["#recomecar", "agente_recomecar"], ["[data-tentar]", "agente_tentar_de_novo"], ["[data-pedido]", "agente_ideia"],
+    ['[data-a2ui-evento*="mais_parecidos"]', "agente_parecido"], ["[data-a2ui-evento]", "agente_resposta"], [".a2-card a", "agente_critica"],
+    ["#recentList a", "recentes"], ["#catList a", "categorias"],
+    ["[data-copy]", "ia_copiar"], ["#ia a", "ia_link"], [".topbar a", "menu"], ["footer a", "rodape"]
+  ];
+  function medirClique(e) {
+    var alvo = e.target.closest && e.target.closest("a[href],button");
+    if (!alvo || (e.type === "auxclick" && e.button !== 1)) return;
+    var achado = MODULOS.filter(function (m) { return alvo.matches(m[0]); })[0];
+    if (!achado || (esperando && alvo.closest("#agente") && alvo.tagName === "BUTTON" && alvo.id !== "recomecar")) return;
+    var card = alvo.closest(".a2-card");
+    var irmaos = card ? card.closest(".superficie").querySelectorAll(".a2-card") : alvo.parentElement.children;
+    var d = { posicao: Array.prototype.indexOf.call(irmaos, card || alvo) + 1, rotulo: (alvo.querySelector("h3") || alvo).textContent.trim(), filme: card ? card.querySelector("h3").textContent : "" };
+    if (alvo.tagName === "BUTTON") {
+      d.alvo = alvo.getAttribute("data-copy") || d.filme || d.rotulo;
+      medir("acao", achado[1], d);
+      return;
+    }
+    var url = new URL(alvo.href);
+    var fora = url.hostname.replace(/^www\./, "") !== location.hostname.replace(/^www\./, "");
+    if (fora) d.host = url.hostname; else d.alvo = url.pathname + url.hash;
+    if (card) d.rotulo = d.filme;
+    medir(fora ? "clique_saida" : "clique_interno", achado[1], d);
+  }
+  document.addEventListener("click", medirClique, true);
+  document.addEventListener("auxclick", medirClique, true);
+
+  if (retomou) medir("exibicao", "agente_retomada", { alvo: "turnos", posicao: conversa.turnos.length });
 
   /* ---------- WebMCP: o agente de IA da pessoa usa o mesmo agente da página ---------- */
   if (!document.modelContext || typeof document.modelContext.registerTool !== "function") return;
@@ -275,6 +309,7 @@
       tons: TOM[p.emocao] || [], plataformas: p.plataforma ? [p.plataforma] : [], tipo: p.tipo || "",
       generos: p.genero ? [p.genero] : [], referencia: p.q || ""
     } };
+    medir("acao", "agente_webmcp", { alvo: "o_que_assistir_hoje" });
     var rotulo = p.pedido || [p.tipo, p.genero, p.emocao, p.plataforma, p.q].filter(Boolean).join(", ") || "qualquer clima";
     return pedir(corpo, rotulo).then(function (d) {
       if (!d) return { erro: status.textContent };
@@ -292,13 +327,12 @@
   document.modelContext.registerTool({
     name: "buscar_no_site",
     title: "Buscar no DeveSerIsso",
-    description: "Busca críticas, listas e artigos do DeveSerIsso por título, ator ou tema e mostra os resultados na seção Buscar da página.",
+    description: "Busca críticas, listas e artigos do DeveSerIsso por título, ator ou tema. Devolve título, resumo e link; não muda a página.",
     inputSchema: { type: "object", properties: { q: { type: "string", description: "Termo de busca." } }, required: ["q"] },
     annotations: { readOnlyHint: true, consequentialHint: false },
     execute: function (p) {
       var termo = String((p && p.q) || "").trim();
-      document.getElementById("searchInput").value = termo;
-      document.getElementById("searchForm").dispatchEvent(new Event("submit", { cancelable: true }));
+      medir("acao", "agente_webmcp", { alvo: "buscar_no_site" });
       return fetch("/wp-json/webmcp/v1/tools/search?q=" + encodeURIComponent(termo)).then(function (r) { return r.json(); });
     }
   });

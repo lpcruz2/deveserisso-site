@@ -84,7 +84,10 @@
       .conversando h1{font-size:1.5rem;margin:0;text-align:left}
       .conversando .lede,.conversando .ideias,.conversando #superficie{display:none}
       .conversando .recomecar{display:inline-flex;flex:none;font-size:.87rem;padding:8px 14px}
-      .conversando .pedido{position:sticky;bottom:12px;z-index:20;box-shadow:var(--shadow);margin-top:18px}
+      /* Barra de resposta fixa no rodape durante toda a conversa, com fundo proprio: nada aparece por tras. */
+      .conversando .barra{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+      body:has(.conversando){padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+      html:has(.conversando){scroll-padding-bottom:100px}
       .conversando .aviso-ia{text-align:center;margin-top:14px}
       .turno{padding:18px 0 6px;scroll-margin-top:66px}
       .turno:last-child{min-height:calc(100svh - 170px)}
@@ -154,7 +157,6 @@
       .passado .a2-card .a2-column .a2-row{margin:0;padding:0}
       .passado .a2-card .a2-btn{border:0;background:none;color:var(--accent);padding:0;min-height:2rem}
       .passado .superficie .a2-text--pergunta{font-size:1rem}
-
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;padding:12px 22px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;min-height:3rem}
       .btn:hover{background:var(--accent-deep)}
       .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
@@ -169,19 +171,14 @@
       .sec-sub{color:var(--muted);margin:0 0 22px;max-width:44rem}
 
       /* ---------- campos ---------- */
-      select,input[type="search"],input[type="text"]{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;min-height:3rem}
-      select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+      input[type="text"]{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;min-height:3rem}
+      input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
       .status{font-size:.88rem;color:var(--muted);margin:14px 0 0;min-height:1.3em}
       .status.err{color:var(--accent);font-weight:700}
 
-      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:18px}
-      .skeleton{border-radius:12px;background:linear-gradient(100deg,var(--bg2) 40%,var(--chip) 50%,var(--bg2) 60%);background-size:200% 100%;animation:sh 1.2s infinite;min-height:180px}
-      @keyframes sh{to{background-position:-200% 0}}
-      @media (prefers-reduced-motion: reduce){.skeleton,.pensando::before,.entrou{animation:none}html{scroll-behavior:auto}}
+      @media (prefers-reduced-motion: reduce){.pensando::before,.entrou{animation:none}html{scroll-behavior:auto}}
 
-      /* ---------- search / recent ---------- */
-      .searchbar{display:flex;gap:10px;flex-wrap:wrap}
-      .searchbar input{flex:1 1 260px}
+      /* ---------- recentes ---------- */
       .article-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:20px}
       .article{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
       .article:hover{border-color:var(--ink)}
@@ -210,7 +207,7 @@
       .foot-in nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
       .foot-in nav a{font-weight:700;font-size:.9rem;text-decoration:none;padding:8px 0;min-height:2.25rem;display:inline-flex;align-items:center}
       .foot-in nav a:hover{color:var(--accent)}
-      .empty{border:1.5px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--muted);font-weight:600;margin-top:20px}
+
     </style>
   </head>
   <body>
@@ -219,7 +216,6 @@
         <a class="brand" href="https://deveserisso.com.br" target="_blank" rel="noopener">Deve<em>Ser</em>Isso</a>
         <nav class="topnav" aria-label="Navegação">
           <a href="#agente">Pedir</a>
-          <a href="#buscar">Buscar</a>
           <a href="#recentes">Recentes</a>
           <a href="#ia">Para sua IA</a>
         </nav>
@@ -236,11 +232,13 @@
           </div>
           <p class="lede">Conte seu humor, com quem vai ver, em qual serviço ou um título de que gostou. O agente procura nas críticas do DeveSerIsso, mostra as opções e conversa com você até fechar a escolha.</p>
           <div id="fio" class="fio" role="group" aria-label="Conversa com o agente"></div>
+          <div class="barra">
           <form class="pedido" id="pedidoForm">
             <label class="so-leitor" for="pedido">O que você quer assistir?</label>
             <input type="text" id="pedido" name="pedido" maxlength="400" autocomplete="off" enterkeyhint="send" placeholder="Ex.: um suspense curto para ver a dois na Netflix" />
             <button class="btn" type="submit">Enviar</button>
           </form>
+          </div>
           <div class="ideias" role="group" aria-label="Ideias de pedido">
             <button type="button" data-pedido="Quero rir hoje">Quero rir</button>
             <button type="button" data-pedido="Quero sentir tensão e medo">Quero tensão</button>
@@ -251,19 +249,6 @@
           <p class="so-leitor" id="statusLine" role="status" aria-live="polite"></p>
           <div id="superficie" class="superficie"><!--CARDS-DO-DIA--></div>
           <p class="aviso-ia">Os textos de abertura e os motivos são escritos por IA a partir das críticas. O veredito é o da crítica publicada.</p>
-        </div>
-      </section>
-
-      <!-- SEARCH -->
-      <section id="buscar" style="padding-top:6px">
-        <div class="wrap">
-          <div class="sec-head"><h2 class="serif">Já tem algo em mente?</h2><div class="rule"></div></div>
-          <p class="sec-sub">Busque por um título, ator ou tema e veja o que o DeveSerIsso já publicou sobre isso — críticas, listas e onde assistir.</p>
-          <form class="searchbar" id="searchForm">
-            <input type="search" id="searchInput" placeholder="Ex.: terror, Adam Sandler, animes de luta…" aria-label="Buscar no DeveSerIsso" />
-            <button class="btn" type="submit">Buscar no site</button>
-          </form>
-          <div id="searchResults"></div>
         </div>
       </section>
 
@@ -337,34 +322,13 @@
         });
       }
 
-      /* ---------- Busca no site ---------- */
+      /* ---------- Cartão de artigo ---------- */
       function articleCard(a) {
         var d = a.dt ? new Date(a.dt + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" }) : "";
         return '<a class="article" href="' + esc(a.u) + '" target="_blank" rel="noopener">' +
           (d ? "<time>" + esc(d) + "</time>" : "") +
           "<h3>" + esc(a.t) + "</h3>" + (a.d ? "<p>" + esc(a.d) + "</p>" : "") + "</a>";
       }
-      document.getElementById("searchForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var term = document.getElementById("searchInput").value.trim();
-        var box = document.getElementById("searchResults");
-        if (!term) { box.innerHTML = ""; return; }
-        box.innerHTML = '<div class="grid"><div class="skeleton"></div><div class="skeleton"></div></div>';
-        fetchJson(API_BASE + "search?q=" + encodeURIComponent(term)).then(function (data) {
-          var els = (data.mainEntity && data.mainEntity.itemListElement) || [];
-          var items = els.map(function (e2) { return { t: e2.item.name, u: e2.item.url, d: e2.item.description, dt: e2.item.datePublished }; });
-          if (!items.length) throw new Error("vazio");
-          box.innerHTML = '<div class="article-list">' + items.slice(0, 9).map(articleCard).join("") + "</div>";
-        }).catch(function () {
-          var low = term.toLowerCase();
-          var fromRecent = RECENT.filter(function (r) { return (r.t + " " + r.d).toLowerCase().indexOf(low) !== -1; });
-          var items = fromRecent.slice(0, 9);
-          box.innerHTML = items.length
-            ? '<div class="article-list">' + items.map(articleCard).join("") + "</div>"
-            : '<div class="empty">Nada encontrado para “' + esc(term) + '” agora. Tente um termo mais simples, como “terror” ou “Netflix”.</div>';
-        });
-      });
-
       /* ---------- Recentes + categorias ---------- */
       function renderRecent(items) {
         document.getElementById("recentList").innerHTML = items.slice(0, 6).map(articleCard).join("");

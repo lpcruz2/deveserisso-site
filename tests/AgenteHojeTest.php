@@ -184,6 +184,12 @@ final class AgenteHojeTest extends TestCase {
 		$this->assertSame( [ 'Com amigos' ], $r['refinos'] );
 	}
 
+	public function test_fala_longa_termina_em_frase_inteira(): void {
+		$frase = 'Uma minissérie britânica de 2021 sobre um golpista real.';
+		$this->assertSame( $frase, dsi_hoje_texto( $frase . ' ' . str_repeat( 'palavra ', 20 ), 120 ) );
+		$this->assertStringContainsString( '…', dsi_hoje_texto( str_repeat( 'palavra ', 20 ), 60 ) );
+	}
+
 	public function test_superficie_sem_cards_ainda_desenha(): void {
 		$html = dsi_hoje_html( dsi_hoje_superficie( 'hoje-2', [ 'abertura' => 'Nada', 'aviso' => '' ], [], [ 'Quero rir' ] ) );
 		$this->assertStringContainsString( 'Nada', $html );

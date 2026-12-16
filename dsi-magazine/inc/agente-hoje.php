@@ -362,6 +362,10 @@ function dsi_hoje_texto( $t, int $max ): string {
 	if ( mb_strlen( $t ) <= $max ) {
 		return $t;
 	}
+	// Com uma frase inteira dentro do limite, para nela: fala cortada no meio parece defeito.
+	if ( preg_match( '/^.{40,}[.!?](?=\s)/us', mb_substr( $t, 0, $max ), $m ) ) {
+		return $m[0];
+	}
 	return rtrim( (string) preg_replace( '/\s+\S*$/u', '', mb_substr( $t, 0, $max ) ), ' ,;:' ) . '…';
 }
 
@@ -421,7 +425,7 @@ function dsi_hoje_interpretar_curadoria( $json, int $n, int $minimo = DSI_HOJE_M
 		}
 	}
 	return [
-		'abertura' => dsi_hoje_texto( $json['abertura'] ?? '', 260 ),
+		'abertura' => dsi_hoje_texto( $json['abertura'] ?? '', 360 ),
 		'formato'  => $formato,
 		'escolhas' => $escolhas,
 		'pergunta' => dsi_hoje_texto( $json['pergunta'] ?? '', 120 ),

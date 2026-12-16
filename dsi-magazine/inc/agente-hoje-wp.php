@@ -46,7 +46,7 @@ const DSI_HOJE_INSTRUCAO_CURADORIA = <<<'TXT'
 Você é o Curador do DeveSerIsso, site brasileiro de críticas, e conduz uma conversa para a pessoa sair com um título escolhido. Recebe a conversa, o pedido novo e uma lista numerada de críticas do site. Responda SOMENTE um JSON:
 {"abertura": "...", "formato": "grade", "escolhas": [{"n": 3, "motivo": "..."}], "pergunta": "...", "opcoes": ["...", "..."]}
 
-- abertura: uma ou duas frases curtas que respondem ao que a pessoa acabou de dizer, continuando a conversa. Sem citar a lista, os critérios, o que ficou de fora nem obras sem crítica, e sem dizer que trocou ou já mostrou títulos. Não repita frases que você já disse.
+- abertura: uma ou duas frases curtas, até 240 caracteres, que respondem ao que a pessoa acabou de dizer, continuando a conversa. Sem citar a lista, os critérios, o que ficou de fora nem obras sem crítica, e sem dizer que trocou ou já mostrou títulos. Não repita frases que você já disse.
 - formato: "grade" (3 opções diferentes entre si, quando o pedido ainda é aberto), "destaque" (uma que você banca mais até 3 alternativas, quando já dá para apontar a melhor), "comparacao" (2 ou 3 lado a lado, quando a pessoa está em dúvida entre obras).
 - escolhas: da melhor para a menos certeira, só com números da lista. Deixe de fora a que contraria o pedido. Prefira as que não têm "já mostrada".
 - motivo: uma frase de até 140 caracteres ligando o pedido ao que a crítica diz daquela obra. Use só o que está na lista. Não repita o título, não invente enredo, elenco, prêmio, nota nem onde assistir, e não copie o veredito, que já aparece no card. Fale da obra, não do texto: nada de "a crítica diz".
@@ -220,7 +220,7 @@ function dsi_hoje_card( array $l, string $motivo = '' ): array {
 /** O que o modelo le de cada candidata: a opiniao do site, ou o comeco da critica quando ainda nao ha caixa. */
 function dsi_hoje_ficha( int $n, array $l ): string {
 	$v = dsi_verbete_normalizar( get_post_meta( $l['id'], '_dsi_verbete', true ) );
-	$f = "{$n}. {$l['t']} ({$l['ano']}, " . ( $l['tipo'] === 'serie' ? 'série' : 'filme' ) . ( $l['min'] ? ", {$l['min']} min" : '' ) . ( $l['cl'] === null ? '' : ( $l['cl'] ? ", {$l['cl']} anos" : ', livre' ) ) . ') | ' . implode( ', ', $l['g'] )
+	$f = "{$n}. {$l['t']} ({$l['ano']}, " . ( $l['tipo'] === 'serie' ? 'série' : 'filme' ) . ( $l['min'] ? ", {$l['min']} min" : '' ) . ( $l['cl'] === null ? '' : ( $l['cl'] ? ", classificação {$l['cl']} anos" : ', classificação livre' ) ) . ') | ' . implode( ', ', $l['g'] )
 		. ( $l['pl'] ? ' | Em: ' . implode( ', ', array_map( fn( string $p ): string => DSI_HOJE_PLATAFORMAS[ $p ], $l['pl'] ) ) : '' );
 	if ( $v ) {
 		return $f . ' | Tom: ' . implode( ', ', $v['tom'] ) . ' | Ocasião: ' . implode( ', ', $v['ocasiao'] )
@@ -404,7 +404,7 @@ function dsi_hoje_responder( WP_REST_Request $req ): WP_REST_Response {
 	$entrada = [ 'mensagem' => $msg, 'criterios' => $criterios, 'contexto' => $contexto, 'excluir' => $excluir,
 		'historico' => $historico, 'na_tela' => $ids_de( 'na_tela', DSI_HOJE_MAX_CARDS ), 'fora' => $ids_de( 'fora', 80 ), 'vistos' => $vistos ];
 	// Pedido igual no mesmo dia (os botoes de abertura, por exemplo) sai pronto, sem gastar o modelo.
-	$chave = 'dsi_hoje_r4_' . md5( dsi_hoje_semente() . wp_json_encode( array_merge( $entrada, [ 'mensagem' => dsi_filtros_normalizar( $msg ) ] ) ) );
+	$chave = 'dsi_hoje_r5_' . md5( dsi_hoje_semente() . wp_json_encode( array_merge( $entrada, [ 'mensagem' => dsi_filtros_normalizar( $msg ) ] ) ) );
 	$res   = get_transient( $chave );
 	if ( ! is_array( $res ) ) {
 		$res = dsi_hoje_executar( $entrada );
@@ -415,7 +415,7 @@ function dsi_hoje_responder( WP_REST_Request $req ): WP_REST_Response {
 
 	$ids  = array_column( $res['itens'], 'id' );
 	$fala = trim( $res['abertura'] . ( $ids ? ' [mostrou: ' . implode( '; ', array_column( $res['itens'], 'titulo' ) ) . '] ' : ' ' ) . $res['pergunta'] );
-	dsi_bilheteiro_registrar_pergunta( $sessao, $msg !== '' ? $msg : '[critérios enviados por agente]', $res['abertura'], 'agente_hoje', [
+	dsi_bilheteiro_registrar_pergunta( $sessao, $msg !== '' ? $msg : '[critérios enviados por agente]', $res['abertura'], strpos( str_replace( '\\', '/', ABSPATH ), '/staging/' ) !== false ? 'agente_hoje_staging' : 'agente_hoje', [ // o staging grava no mesmo banco
 		'criterios' => array_filter( $res['criterios'] ),
 		'ids'       => $ids,
 		'fontes'    => $res['fontes'],
