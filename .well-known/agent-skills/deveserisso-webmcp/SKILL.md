@@ -33,3 +33,14 @@ de um artigo sem parsear HTML.
 Erros vêm como JSON estruturado (`{"code": "...", "message": "...",
 "data": {"status": N}}`), padrão WP REST API — não como página HTML de
 erro.
+
+## Quando usar (when to use)
+
+- Use para achar críticas, listas e guias do Deveserisso sobre filmes, séries, animes, livros e jogos, em português do Brasil: comece por `search`, depois leia o artigo com `get_post` usando o slug devolvido.
+- Use `recent_posts` para saber o que foi publicado por último e `categories` para navegar por tema.
+- Use `assinar-newsletter` somente quando o usuário pedir explicitamente para se inscrever.
+- Não use para notícia em tempo real, bilheteria ou dados técnicos estruturados: o site é editorial.
+
+## Erros
+
+Toda resposta de erro vem em JSON com `code`, `message`, `status`, `hint` (o que fazer) e `docs`.

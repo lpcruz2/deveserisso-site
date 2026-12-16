@@ -2,14 +2,16 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Deveserisso WebMCP API",
-    "description": "API pública de leitura do Deveserisso — busca, artigos e categorias de cinema/séries/animes/livros/jogos, em português do Brasil. Sem autenticação, sem escrita, sem custo. Rate limit: 60 requisições/min por IP (headers RateLimit-* em toda resposta). Versionamento: a versão vai na URL (/v1/); mudanças que quebrem compatibilidade saem como /v2/ com a v1 mantida durante a transição, sem prazo de desligamento definido no momento.",
-    "version": "1.0.0",
+    "description": "API pública de leitura do Deveserisso — busca, artigos e categorias de cinema/séries/animes/livros/jogos, em português do Brasil. Sem autenticação, sem escrita, sem custo. Rate limit: 60 requisições/min por IP (headers RateLimit-* em toda resposta). Versionamento: a versão vai na URL (/v1/); mudanças que quebrem compatibilidade saem como /v2/ com a v1 mantida durante a transição, com aviso de no mínimo 90 dias antes do desligamento. Deprecation policy: uma versão ou rota descontinuada passa a responder com os cabeçalhos Deprecation (RFC 9745) e Sunset (RFC 8594), e o aviso é publicado em https://deveserisso.com.br/desenvolvedores/.",
+    "version": "1.1.1",
     "contact": {
       "url": "https://deveserisso.com.br/desenvolvedores/"
     }
   },
   "servers": [
-    { "url": "https://deveserisso.com.br/wp-json/webmcp/v1" }
+    {
+      "url": "https://deveserisso.com.br/wp-json/webmcp/v1"
+    }
   ],
   "paths": {
     "/tools/search": {
@@ -22,23 +24,63 @@
             "in": "query",
             "required": true,
             "description": "Termo de busca",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Resultados por página (padrão 10, máximo 20)",
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "maximum": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Cursor opaco da próxima página: repita a chamada com o valor de pagination.nextCursor",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
           "200": {
             "description": "Lista de resultados (JSON-LD, schema.org/SearchResultsPage)",
             "content": {
-              "application/json": { "schema": { "$ref": "#/components/schemas/SearchResultsPage" } }
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResultsPage"
+                }
+              }
+            },
+            "headers": {
+              "Deprecation": {
+                "$ref": "#/components/headers/Deprecation"
+              },
+              "Sunset": {
+                "$ref": "#/components/headers/Sunset"
+              }
             }
           },
           "400": {
             "description": "Parâmetro obrigatório ausente",
             "content": {
-              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
             }
           },
-          "429": { "$ref": "#/components/responses/TooManyRequests" }
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
         }
       }
     },
@@ -52,23 +94,43 @@
             "in": "query",
             "required": true,
             "description": "Slug do artigo (parte final da URL, ex: \"matrix\" para /matrix/)",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
           "200": {
             "description": "Artigo completo (JSON-LD, schema.org/Article)",
             "content": {
-              "application/json": { "schema": { "$ref": "#/components/schemas/Article" } }
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Article"
+                }
+              }
+            },
+            "headers": {
+              "Deprecation": {
+                "$ref": "#/components/headers/Deprecation"
+              },
+              "Sunset": {
+                "$ref": "#/components/headers/Sunset"
+              }
             }
           },
           "404": {
             "description": "Slug não encontrado",
             "content": {
-              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
             }
           },
-          "429": { "$ref": "#/components/responses/TooManyRequests" }
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
         }
       }
     },
@@ -81,10 +143,24 @@
           "200": {
             "description": "Lista de categorias (JSON-LD, schema.org/ItemList)",
             "content": {
-              "application/json": { "schema": { "$ref": "#/components/schemas/CategoryList" } }
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryList"
+                }
+              }
+            },
+            "headers": {
+              "Deprecation": {
+                "$ref": "#/components/headers/Deprecation"
+              },
+              "Sunset": {
+                "$ref": "#/components/headers/Sunset"
+              }
             }
           },
-          "429": { "$ref": "#/components/responses/TooManyRequests" }
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
         }
       }
     },
@@ -98,17 +174,55 @@
             "in": "query",
             "required": false,
             "description": "Quantidade de posts a retornar (padrão 10, máximo 20)",
-            "schema": { "type": "integer", "default": 10, "maximum": 20 }
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "maximum": 20
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Mesmo efeito de count; count tem precedência",
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "maximum": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Cursor opaco da próxima página: repita a chamada com o valor de pagination.nextCursor",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
           "200": {
             "description": "Lista de posts recentes (JSON-LD, schema.org/ItemList)",
             "content": {
-              "application/json": { "schema": { "$ref": "#/components/schemas/CategoryList" } }
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentPostList"
+                }
+              }
+            },
+            "headers": {
+              "Deprecation": {
+                "$ref": "#/components/headers/Deprecation"
+              },
+              "Sunset": {
+                "$ref": "#/components/headers/Sunset"
+              }
             }
           },
-          "429": { "$ref": "#/components/responses/TooManyRequests" }
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
         }
       }
     },
@@ -122,7 +236,9 @@
             "in": "header",
             "required": false,
             "description": "Chave opcional gerada pelo chamador. Reenviar a mesma chave dentro de 24h devolve a resposta já processada em vez de inscrever de novo — evita duplicidade em retry de rede.",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -131,8 +247,15 @@
             "application/x-www-form-urlencoded": {
               "schema": {
                 "type": "object",
-                "properties": { "email": { "type": "string", "format": "email" } },
-                "required": [ "email" ]
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                },
+                "required": [
+                  "email"
+                ]
               }
             }
           }
@@ -145,14 +268,28 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": { "type": "boolean" },
-                    "message": { "type": "string" }
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
                   }
                 }
               }
+            },
+            "headers": {
+              "Deprecation": {
+                "$ref": "#/components/headers/Deprecation"
+              },
+              "Sunset": {
+                "$ref": "#/components/headers/Sunset"
+              }
             }
           },
-          "429": { "$ref": "#/components/responses/TooManyRequests" }
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
         }
       }
     }
@@ -162,29 +299,75 @@
       "TooManyRequests": {
         "description": "Limite de requisições excedido (60/min por IP)",
         "headers": {
-          "Retry-After": { "schema": { "type": "integer" }, "description": "Segundos até poder tentar novamente" }
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Segundos até poder tentar novamente"
+          }
         },
         "content": {
-          "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
         }
       }
     },
     "headers": {
-      "RateLimit-Limit": { "schema": { "type": "integer" }, "description": "Limite de requisições na janela atual" },
-      "RateLimit-Remaining": { "schema": { "type": "integer" }, "description": "Requisições restantes na janela atual" },
-      "RateLimit-Reset": { "schema": { "type": "integer" }, "description": "Segundos até a janela resetar" }
+      "RateLimit-Limit": {
+        "schema": {
+          "type": "integer"
+        },
+        "description": "Limite de requisições na janela atual"
+      },
+      "RateLimit-Remaining": {
+        "schema": {
+          "type": "integer"
+        },
+        "description": "Requisições restantes na janela atual"
+      },
+      "RateLimit-Reset": {
+        "schema": {
+          "type": "integer"
+        },
+        "description": "Segundos até a janela resetar"
+      },
+      "Deprecation": {
+        "description": "Enviado só quando a rota ou versão está descontinuada: data da descontinuação (RFC 9745).",
+        "schema": {
+          "type": "string",
+          "example": "@1798761600"
+        }
+      },
+      "Sunset": {
+        "description": "Enviado só quando há desligamento marcado, com no mínimo 90 dias de aviso: data do desligamento (RFC 8594).",
+        "schema": {
+          "type": "string",
+          "example": "Thu, 01 Apr 2027 00:00:00 GMT"
+        }
+      }
     },
     "schemas": {
       "Error": {
         "type": "object",
         "description": "Formato de erro padrão da WP REST API, usado por todas as rotas deste site",
         "properties": {
-          "code": { "type": "string", "example": "rest_missing_callback_param" },
-          "message": { "type": "string" },
+          "code": {
+            "type": "string",
+            "example": "rest_missing_callback_param"
+          },
+          "message": {
+            "type": "string"
+          },
           "data": {
             "type": "object",
             "properties": {
-              "status": { "type": "integer", "example": 400 }
+              "status": {
+                "type": "integer",
+                "example": 400
+              }
             }
           }
         }
@@ -192,36 +375,126 @@
       "SearchResultsPage": {
         "type": "object",
         "properties": {
-          "@context": { "type": "string" },
-          "@type": { "type": "string", "example": "SearchResultsPage" },
+          "@context": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string",
+            "example": "SearchResultsPage"
+          },
           "mainEntity": {
             "type": "object",
             "properties": {
-              "@type": { "type": "string", "example": "ItemList" },
-              "numberOfItems": { "type": "integer" },
-              "itemListElement": { "type": "array", "items": { "type": "object" } }
+              "@type": {
+                "type": "string",
+                "example": "ItemList"
+              },
+              "numberOfItems": {
+                "type": "integer"
+              },
+              "itemListElement": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
             }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        }
+      },
+      "Pagination": {
+        "type": "object",
+        "description": "Paginação por cursor",
+        "properties": {
+          "limit": {
+            "type": "integer"
+          },
+          "totalItems": {
+            "type": "integer"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "RecentPostList": {
+        "type": "object",
+        "properties": {
+          "@context": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string",
+            "example": "ItemList"
+          },
+          "name": {
+            "type": "string"
+          },
+          "numberOfItems": {
+            "type": "integer"
+          },
+          "itemListElement": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
           }
         }
       },
       "Article": {
         "type": "object",
         "properties": {
-          "@context": { "type": "string" },
-          "@type": { "type": "string", "example": "Article" },
-          "name": { "type": "string" },
-          "url": { "type": "string", "format": "uri" },
-          "articleBody": { "type": "string" }
+          "@context": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string",
+            "example": "Article"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "articleBody": {
+            "type": "string"
+          }
         }
       },
       "CategoryList": {
         "type": "object",
         "properties": {
-          "@context": { "type": "string" },
-          "@type": { "type": "string", "example": "ItemList" },
-          "name": { "type": "string" },
-          "numberOfItems": { "type": "integer" },
-          "itemListElement": { "type": "array", "items": { "type": "object" } }
+          "@context": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string",
+            "example": "ItemList"
+          },
+          "name": {
+            "type": "string"
+          },
+          "numberOfItems": {
+            "type": "integer"
+          },
+          "itemListElement": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
         }
       }
     }

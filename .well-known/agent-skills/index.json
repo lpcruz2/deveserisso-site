@@ -4,9 +4,9 @@
     {
       "name": "deveserisso-webmcp",
       "type": "skill-md",
-      "description": "Buscar, listar e ler conteúdo do Deveserisso (filmes, séries, cultura pop em português) via API pública sem autenticação, e assinar a newsletter do site.",
+      "description": "Buscar, listar e ler conteúdo do Deveserisso (filmes, séries, cultura pop em português) via API pública sem autenticação, e assinar a newsletter do site. Use quando o usuário pedir críticas, listas ou recomendações de filmes, séries, animes, livros ou jogos em português do Brasil. Use when the user asks for movie, series, anime, book or game reviews, lists or recommendations in Brazilian Portuguese.",
       "url": "/.well-known/agent-skills/deveserisso-webmcp/SKILL.md",
-      "digest": "sha256:ce198400e274dfd016983eacb49950f6f8718e32d002a100fe00c8343a08d35b"
+      "digest": "sha256:f97cf8866a7b23e392e5145752503532cba193060df15e98ca5fd46f52a16956"
     }
   ]
 }
