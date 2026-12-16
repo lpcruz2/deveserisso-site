@@ -444,5 +444,15 @@ function dsi_hoje_responder( WP_REST_Request $req ): WP_REST_Response {
 function dsi_hoje_html_inicial(): string {
 	$fora  = defined( 'DSI_TESTE8_POSTS' ) && function_exists( 'dsi_teste8_congelado' ) && dsi_teste8_congelado( DSI_TESTE8_POSTS[0] ) ? DSI_TESTE8_POSTS : [];
 	$itens = array_map( 'dsi_hoje_card', dsi_hoje_do_dia( dsi_hoje_indice(), dsi_hoje_semente(), $fora ) );
-	return dsi_hoje_html( dsi_hoje_superficie( 'hoje-inicial', [ 'abertura' => 'As escolhas de hoje, uma para cada clima' ], $itens, [] ) );
+	return dsi_hoje_html( dsi_hoje_superficie( 'hoje-inicial', [ 'abertura' => 'As escolhas de hoje, uma de cada gênero' ], $itens, [] ) );
+}
+
+/** "Publicado recentemente": as seis materias mais novas das categorias Filmes e Series. */
+function dsi_hoje_recentes_html(): string {
+	$html = '';
+	foreach ( get_posts( [ 'category_name' => 'filmes,series', 'numberposts' => 6 ] ) as $p ) {
+		$html .= '<a class="article" href="' . esc_url( get_permalink( $p ) ) . '" target="_blank" rel="noopener"><time datetime="' . get_the_date( 'Y-m-d', $p ) . '">' . esc_html( get_the_date( 'j \d\e M Y', $p ) ) . '</time>'
+			. '<h3>' . esc_html( html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ) ) . '</h3><p>' . esc_html( dsi_hoje_texto( html_entity_decode( dsi_excerpt( 300, $p->ID ), ENT_QUOTES, 'UTF-8' ), 150 ) ) . '</p></a>';
+	}
+	return $html;
 }

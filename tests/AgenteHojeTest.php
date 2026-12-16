@@ -190,6 +190,23 @@ final class AgenteHojeTest extends TestCase {
 		$this->assertStringContainsString( '…', dsi_hoje_texto( str_repeat( 'palavra ', 20 ), 60 ) );
 	}
 
+	public function test_abertura_tem_um_de_cada_genero_e_troca_todo_dia(): void {
+		$i = [];
+		foreach ( DSI_HOJE_GENEROS_DO_DIA as $n => $g ) {
+			for ( $k = 1; $k <= 3; $k++ ) {
+				$id       = $n * 10 + $k;
+				$i[ $id ] = self::linha( $id, [ 'g' => [ $g ], 'verb' => true, 'nota' => 7.5 ] );
+			}
+		}
+		$hoje   = dsi_hoje_do_dia( $i, '2026-12-16' );
+		$amanha = dsi_hoje_do_dia( $i, '2026-12-17' );
+		$generos = array_map( fn( array $l ): string => $l['g'][0], $hoje );
+		$this->assertCount( 7, array_unique( $generos ) );
+		$this->assertSame( [], array_intersect( array_column( $hoje, 'id' ), array_column( $amanha, 'id' ) ) );
+		$this->assertTrue( $hoje[0]['g'][0] !== $amanha[0]['g'][0] );
+		$this->assertNotContains( $hoje[0]['id'], array_column( dsi_hoje_do_dia( $i, '2026-12-16', [ $hoje[0]['id'] ] ), 'id' ) );
+	}
+
 	public function test_superficie_sem_cards_ainda_desenha(): void {
 		$html = dsi_hoje_html( dsi_hoje_superficie( 'hoje-2', [ 'abertura' => 'Nada', 'aviso' => '' ], [], [ 'Quero rir' ] ) );
 		$this->assertStringContainsString( 'Nada', $html );

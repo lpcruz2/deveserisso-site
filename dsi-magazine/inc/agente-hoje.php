@@ -34,6 +34,9 @@ const DSI_HOJE_GENEROS = [
 	'Ficção Científica', 'Guerra', 'História', 'Mistério', 'Musical', 'Romance', 'Suspense', 'Terror', 'Faroeste',
 ];
 
+// Generos da abertura, do mais raro ao mais comum no site: um titulo de cada por dia.
+const DSI_HOJE_GENEROS_DO_DIA = [ 'Terror', 'Ficção Científica', 'Suspense', 'Romance', 'Ação', 'Comédia', 'Drama' ];
+
 const DSI_HOJE_PLATAFORMAS = [
 	'netflix'      => 'Netflix',
 	'amazon-prime' => 'Prime Video',
@@ -336,19 +339,42 @@ function dsi_hoje_escolher( array $indice, array $c, array $excluir = [], string
 	];
 }
 
-/** Seis criticas de tons diferentes para a pagina abrir com cards prontos, sem modelo. */
-function dsi_hoje_do_dia( array $indice, string $semente, array $fora = [], int $quantas = DSI_HOJE_MAX_CARDS ): array {
-	$boas = array_filter( $indice, fn( array $l ): bool => $l['verb'] && $l['nota'] >= 7 && ! in_array( $l['id'], $fora, true ) && ! dsi_hoje_genero_bate( $l['g'], 'Animação' ) );
-	usort( $boas, fn( array $a, array $b ): int => crc32( $semente . $a['id'] ) <=> crc32( $semente . $b['id'] ) );
-	$out  = [];
-	$tons = [];
-	foreach ( $boas as $l ) {
-		if ( count( $out ) < $quantas && ! in_array( $l['tom'][0] ?? '', $tons, true ) ) {
-			$tons[] = $l['tom'][0] ?? '';
-			$out[]  = $l;
+/**
+ * Abertura da pagina: um titulo de cada genero, trocando todo dia, sem modelo.
+ * Cada critica entra em um genero so (os mais raros escolhem primeiro) e a fila de cada um anda uma casa por dia:
+ * nada se repete no dia, nem de um dia para o outro, ate a fila do genero dar a volta.
+ */
+function dsi_hoje_do_dia( array $indice, string $data, array $fora = [] ): array {
+	$filas = array_fill_keys( DSI_HOJE_GENEROS_DO_DIA, [] );
+	foreach ( $indice as $l ) {
+		if ( ! $l['verb'] || in_array( $l['id'], $fora, true ) || dsi_hoje_genero_bate( $l['g'], 'Animação' ) ) {
+			continue;
+		}
+		foreach ( DSI_HOJE_GENEROS_DO_DIA as $g ) {
+			if ( dsi_hoje_genero_bate( array_slice( $l['g'], 0, 2 ), $g ) ) { // os dois que aparecem no card
+				if ( ! dsi_hoje_genero_bate( [ $l['g'][0] ], $g ) ) {
+					[ $l['g'][0], $l['g'][1] ] = [ $l['g'][1], $l['g'][0] ]; // o card mostra primeiro o genero que ele representa
+				}
+				$filas[ $g ][] = $l;
+				break;
+			}
 		}
 	}
-	return $out;
+	$dia = intdiv( (int) strtotime( $data . ' 00:00:00 UTC' ), 86400 );
+	$out = [];
+	foreach ( $filas as $fila ) {
+		// So as bem avaliadas; em genero com poucas, as sete melhores.
+		usort( $fila, fn( array $a, array $b ): int => $b['nota'] <=> $a['nota'] ?: $a['id'] <=> $b['id'] );
+		$boas = count( array_filter( $fila, fn( array $l ): bool => $l['nota'] >= 7 ) );
+		$fila = array_slice( $fila, 0, max( 7, $boas ) );
+		usort( $fila, fn( array $a, array $b ): int => crc32( 'dia' . $a['id'] ) <=> crc32( 'dia' . $b['id'] ) );
+		if ( $fila ) {
+			$out[] = $fila[ $dia % count( $fila ) ];
+		}
+	}
+	// O card grande tambem passa de genero em genero.
+	$corte = $out ? $dia % count( $out ) : 0;
+	return array_merge( array_slice( $out, $corte ), array_slice( $out, 0, $corte ) );
 }
 
 /** Texto do modelo para a tela: sem endereco, sem marcacao, com tamanho maximo na fronteira de palavra. */

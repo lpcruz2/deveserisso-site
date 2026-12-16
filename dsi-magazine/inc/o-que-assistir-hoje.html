@@ -192,10 +192,10 @@
 
       /* ---------- IA section ---------- */
       .ia-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
-      .ia-card{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px}
+      .ia-card{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px;display:flex;flex-direction:column}
       .ia-card h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.4rem;margin:0 0 8px}
-      .ia-card p{color:inherit;opacity:.82;font-size:.92rem;margin:0 0 14px}
-      .codebox{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}
+      .ia-card p{color:inherit;opacity:.82;font-size:.92rem;margin:0 0 14px;flex:1}
+      .codebox{min-height:4rem;display:flex;gap:8px;align-items:stretch;margin-bottom:12px}
       .codebox code{flex:1;background:rgba(127,127,127,.18);border:1px solid rgba(127,127,127,.35);border-radius:8px;padding:10px 12px;font-size:.8rem;word-break:break-all;display:flex;align-items:center;font-family:ui-monospace,Menlo,monospace}
       .copy-btn{flex:none;background:var(--gold);color:#221a08;border:none;border-radius:8px;font:inherit;font-weight:800;font-size:.85rem;padding:10px 14px;cursor:pointer;min-height:2.75rem}
       .ia-card a.ext{color:var(--gold);font-weight:800;text-decoration:none;display:inline-flex;padding:6px 0;min-height:2.25rem;align-items:center}
@@ -256,8 +256,8 @@
       <section id="recentes" style="padding-top:6px">
         <div class="wrap">
           <div class="sec-head"><h2 class="serif">Publicado recentemente</h2><div class="rule"></div></div>
-          <p class="sec-sub">As críticas e listas mais novas do DeveSerIsso, para quem quer algo fresquinho.</p>
-          <div class="article-list" id="recentList"></div>
+          <p class="sec-sub">As críticas e listas mais novas de filmes e séries.</p>
+          <div class="article-list" id="recentList"><!--RECENTES--></div>
           <div class="cats" id="catList" aria-label="Categorias do site"></div>
         </div>
       </section>
@@ -304,44 +304,16 @@
     </footer>
     <script>
       "use strict";
-      var API_BASE = "https://deveserisso.com.br/wp-json/webmcp/v1/tools/";
-      var RECENT = [{"t":"Melhores Séries de Crime Baseadas em Fatos Reais","u":"https://deveserisso.com.br/melhores-series-de-crime-baseadas-em-fatos-reais/","d":"Mindhunter, Narcos e Olhos que Condenam são o ponto de partida mais seguro, porque unem produção forte a um caso real que o público reconhece.","dt":"2026-11-29"},{"t":"The Last Kingdom: Veja crítica e onde assistir!","u":"https://deveserisso.com.br/the-last-kingdom/","d":"Criado por vikings e nascido saxão, Uhtred de Bebbanburg luta para reconquistar suas terras num reino que Alfredo, o Grande, tenta manter de pé contra as invasões nórdicas. A série cresce a cada tempo","dt":"2026-10-11"},{"t":"Filme e Séries com Z para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-z/","d":"47 filmes e 19 séries que começam com a letra Z, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com Y para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-y/","d":"12 filmes e 18 séries que começam com a letra Y, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com X para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-x/","d":"23 filmes e 5 séries que começam com a letra X, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com W para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-w/","d":"43 filmes e 29 séries que começam com a letra W, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com V para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-v/","d":"273 filmes e 77 séries que começam com a letra V, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com U para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-u/","d":"498 filmes e 84 séries que começam com a letra U, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com T para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-t/","d":"514 filmes e 246 séries que começam com a letra T, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com S para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-s/","d":"705 filmes e 296 séries que começam com a letra S, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com P para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-p/","d":"606 filmes e 176 séries que começam com a letra P, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com O para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-o/","d":"2.012 filmes e 540 séries que começam com a letra O, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com L para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-l/","d":"296 filmes e 110 séries que começam com a letra L, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com K para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-k/","d":"96 filmes e 48 séries que começam com a letra K, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com J para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-j/","d":"239 filmes e 79 séries que começam com a letra J, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com I para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-i/","d":"216 filmes e 85 séries que começam com a letra I, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com H para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-h/","d":"231 filmes e 128 séries que começam com a letra H, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com G para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-g/","d":"231 filmes e 114 séries que começam com a letra G, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com D para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-d/","d":"550 filmes e 224 séries que começam com a letra D, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"},{"t":"Filme e Séries com C para ganhar no Stop/Adedonha","u":"https://deveserisso.com.br/filmes-com-a-letra-c/","d":"822 filmes e 276 séries que começam com a letra C, para jogar Stop ou Adedonha e escolher o que assistir. Pôsteres, notas e lista completa em ordem alfabética.","dt":"2026-09-30"}];
       var CATS = [{"t":"Animação","u":"https://deveserisso.com.br/animacao-e-ilustracao/","d":"2 artigos"},{"t":"Animes e Mangá","u":"https://deveserisso.com.br/animes-e-manga/","d":"20 artigos"},{"t":"Curiosidades","u":"https://deveserisso.com.br/tag/curiosidades/","d":"8 artigos"},{"t":"Dicas","u":"https://deveserisso.com.br/dicas-e-tutoriais/","d":"2 artigos"},{"t":"Filmes","u":"https://deveserisso.com.br/filmes/","d":"745 artigos"},{"t":"Jogos","u":"https://deveserisso.com.br/jogos/","d":"3 artigos"},{"t":"Livros","u":"https://deveserisso.com.br/livros/","d":"19 artigos"},{"t":"Programação da TV","u":"https://deveserisso.com.br/programacao-tv/","d":"25 artigos"},{"t":"Quadrinhos","u":"https://deveserisso.com.br/quadrinhos/","d":"4 artigos"},{"t":"Séries","u":"https://deveserisso.com.br/series/","d":"183 artigos"},{"t":"Trailers Legendados","u":"https://deveserisso.com.br/trailers-legendados/","d":"14 artigos"}];
       function esc(s) {
         return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
         });
       }
-      function fetchJson(url, timeoutMs) {
-        var ctrl = new AbortController();
-        var t = setTimeout(function () { ctrl.abort(); }, timeoutMs || 9000);
-        return fetch(url, { signal: ctrl.signal }).then(function (r) {
-          clearTimeout(t);
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        });
-      }
-
-      /* ---------- Cartão de artigo ---------- */
-      function articleCard(a) {
-        var d = a.dt ? new Date(a.dt + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" }) : "";
-        return '<a class="article" href="' + esc(a.u) + '" target="_blank" rel="noopener">' +
-          (d ? "<time>" + esc(d) + "</time>" : "") +
-          "<h3>" + esc(a.t) + "</h3>" + (a.d ? "<p>" + esc(a.d) + "</p>" : "") + "</a>";
-      }
-      /* ---------- Recentes + categorias ---------- */
-      function renderRecent(items) {
-        document.getElementById("recentList").innerHTML = items.slice(0, 6).map(articleCard).join("");
-      }
-      renderRecent(RECENT);
+      /* ---------- Categorias ---------- */
       document.getElementById("catList").innerHTML = CATS.map(function (c) {
         return '<a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.t) + (c.d ? " <small>· " + esc(c.d) + "</small>" : "") + "</a>";
       }).join("");
-      fetchJson(API_BASE + "recent_posts?count=6", 7000).then(function (data) {
-        var els = data.itemListElement || [];
-        if (els.length) renderRecent(els.map(function (e2) { return { t: e2.item.name, u: e2.item.url, d: e2.item.description, dt: e2.item.datePublished }; }));
-      }).catch(function () { /* mantém a seleção salva */ });
-
       /* ---------- Copiar (MCP / API / llms) ---------- */
       document.querySelectorAll("[data-copy]").forEach(function (btn) {
         btn.addEventListener("click", function () {
