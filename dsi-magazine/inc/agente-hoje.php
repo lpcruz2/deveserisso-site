@@ -35,6 +35,17 @@ const DSI_HOJE_GENEROS = [
 ];
 
 // Generos da abertura, do mais raro ao mais comum no site: um titulo de cada por dia.
+/** Botao que abre a busca => criterios que ele solta. Clicado, o codigo solta direto, sem o modelo. */
+const DSI_HOJE_ABRIR = [
+	'De qualquer época'   => [ 'ano_min', 'ano_max' ],
+	'De qualquer duração' => [ 'duracao_max' ],
+	'Em qualquer serviço' => [ 'plataformas' ],
+	'Filme ou série'      => [ 'tipo' ],
+	'De qualquer país'    => [ 'pais' ],
+	'Com outros atores'   => [ 'pessoas' ],
+	'Com qualquer letra'  => [ 'letra' ],
+];
+
 const DSI_HOJE_GENEROS_DO_DIA = [ 'Terror', 'Ficção Científica', 'Suspense', 'Romance', 'Ação', 'Comédia', 'Drama' ];
 
 const DSI_HOJE_PLATAFORMAS = [
@@ -248,6 +259,7 @@ function dsi_hoje_escolher( array $indice, array $c, array $excluir = [], string
 	}
 	$excluir      = array_flip( array_map( 'intval', $excluir ) );
 	$quer_animado = in_array( 'Animação', $c['generos'], true ) || in_array( 'Em família', $c['ocasioes'], true ) || $c['idade_max'] !== null || $c['pessoas']
+		|| $c['pais'] === 'JP' // quase todo o cinema japones do site e animacao
 		|| ( $ref && dsi_hoje_genero_bate( $ref['g'], 'Animação' ) );
 	$temas        = array_unique( array_filter( array_map( 'dsi_filtros_normalizar', array_merge( $c['temas'], $ref['tm'] ?? [] ) ) ) );
 
@@ -337,6 +349,32 @@ function dsi_hoje_escolher( array $indice, array $c, array $excluir = [], string
 		'afrouxou' => $afrouxou,
 		'ref'      => $ref,
 	];
+}
+
+/** Em coproducao, so ficam os paises cujo idioma e o original da obra: filme espanhol com dinheiro japones nao e filme japones. */
+function dsi_hoje_paises( array $paises, string $idioma ): array {
+	$fala = [ 'JP' => 'ja', 'KR' => 'ko', 'BR' => 'pt', 'PT' => 'pt', 'FR' => 'fr', 'IT' => 'it', 'DE' => 'de', 'TR' => 'tr', 'CN' => 'zh', 'HK' => 'zh cn', 'TW' => 'zh',
+		'ES' => 'es ca eu gl', 'MX' => 'es', 'AR' => 'es', 'UY' => 'es', 'CO' => 'es' ];
+	$ficam = array_values( array_filter( $paises, fn( string $p ): bool => ! isset( $fala[ $p ] ) || in_array( $idioma, explode( ' ', $fala[ $p ] ), true ) ) );
+	return count( $paises ) > 1 && $idioma !== '' && $ficam ? $ficam : $paises;
+}
+
+/** Criterios sem o que o botao de abrir a busca solta; null quando o texto nao e um desses botoes. */
+function dsi_hoje_soltar( array $c, string $botao ): ?array {
+	$campos = DSI_HOJE_ABRIR[ $botao ] ?? null;
+	return $campos ? array_merge( $c, array_intersect_key( dsi_hoje_criterios( [] ), array_flip( $campos ) ) ) : null;
+}
+
+/** Botoes que de fato aumentam a lista quando sobraram menos de DSI_HOJE_MINIMO criticas. */
+function dsi_hoje_aberturas( array $indice, array $c, array $excluir = [] ): array {
+	$botoes = [];
+	foreach ( array_keys( DSI_HOJE_ABRIR ) as $botao ) {
+		$solto = dsi_hoje_soltar( $c, $botao );
+		if ( $solto != $c && count( dsi_hoje_escolher( $indice, $solto, $excluir, '', DSI_HOJE_MINIMO )['linhas'] ) >= DSI_HOJE_MINIMO ) {
+			$botoes[] = $botao;
+		}
+	}
+	return array_slice( $botoes, 0, 3 );
 }
 
 /**

@@ -207,6 +207,24 @@ final class AgenteHojeTest extends TestCase {
 		$this->assertNotContains( $hoje[0]['id'], array_column( dsi_hoje_do_dia( $i, '2026-12-16', [ $hoje[0]['id'] ] ), 'id' ) );
 	}
 
+	public function test_com_poucas_opcoes_so_oferece_botao_que_traz_filme_novo(): void {
+		$i = self::indice( [ self::linha( 1, [ 'pa' => [ 'JP' ] ] ), self::linha( 2 ), self::linha( 3 ), self::linha( 4 ), self::linha( 5, [ 'tipo' => 'serie' ] ) ] );
+		$c = dsi_hoje_criterios( [ 'tipo' => 'filme', 'pais' => 'JP', 'temas' => [ 'cotidiano' ] ] );
+		$this->assertSame( [ 1 ], self::ids( dsi_hoje_escolher( $i, $c ) ) );
+		$this->assertSame( [ 'De qualquer país' ], dsi_hoje_aberturas( $i, $c ) );
+		$solto = dsi_hoje_soltar( $c, 'De qualquer país' );
+		$this->assertSame( '', $solto['pais'] );
+		$this->assertSame( 'filme', $solto['tipo'] );
+		$this->assertNull( dsi_hoje_soltar( $c, 'Sozinho' ) );
+	}
+
+	public function test_pais_de_coproducao_segue_o_idioma_original(): void {
+		$this->assertSame( [ 'ES' ], dsi_hoje_paises( [ 'ES', 'JP' ], 'es' ) );
+		$this->assertSame( [ 'CN', 'HK', 'US' ], dsi_hoje_paises( [ 'CN', 'HK', 'US' ], 'zh' ) );
+		$this->assertSame( [ 'JP' ], dsi_hoje_paises( [ 'JP' ], 'en' ) );
+		$this->assertSame( [ 'FR', 'BE' ], dsi_hoje_paises( [ 'FR', 'BE' ], '' ) );
+	}
+
 	public function test_superficie_sem_cards_ainda_desenha(): void {
 		$html = dsi_hoje_html( dsi_hoje_superficie( 'hoje-2', [ 'abertura' => 'Nada', 'aviso' => '' ], [], [ 'Quero rir' ] ) );
 		$this->assertStringContainsString( 'Nada', $html );

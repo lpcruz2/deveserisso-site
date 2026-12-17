@@ -16,7 +16,7 @@ const DSI_HOJE_INSTRUCAO_PEDIDO = <<<'TXT'
 Você lê o pedido de uma pessoa que quer escolher um filme ou série e devolve SOMENTE um JSON com os critérios. Nunca sugira títulos.
 
 Campos (use lista vazia, "" ou null quando a pessoa não falou nem deu a entender):
-- intencao: "recomendar" (quer indicação), "sobre_titulo" (pergunta sobre uma obra específica, ex.: "Interestelar é bom?"), "sobre_lista" (pergunta, compara, pede detalhe ou escolhe entre os títulos que estão na tela: "qual é mais curto?", "me fala do segundo", "vou ver esse"), "fora_do_tema" (não tem a ver com filme, série ou o que assistir).
+- intencao: "recomendar" (quer indicação), "sobre_titulo" (pergunta sobre uma obra específica, ex.: "Interestelar é bom?"), "sobre_lista" (pergunta, compara, pede detalhe ou escolhe entre os títulos que estão na tela: "qual é mais curto?", "me fala do segundo", "vou ver esse", "esse serve"), "fora_do_tema" (não tem a ver com filme, série ou o que assistir).
 - tipo: "filme", "serie" ou "".
 - generos: até 3, desta lista: Ação, Animação, Aventura, Biografia, Comédia, Crime, Documentário, Drama, Família, Fantasia, Ficção Científica, Guerra, História, Mistério, Musical, Romance, Suspense, Terror, Faroeste. Só quando a pessoa citar o gênero ou ele for evidente.
 - sem_generos: gêneros que a pessoa NÃO quer, mesma lista.
@@ -67,12 +67,12 @@ add_action( 'rest_api_init', function (): void {
 
 // O indice e refeito sozinho a cada 6 h e quando uma critica muda.
 add_action( 'save_post_post', function (): void {
-	delete_transient( 'dsi_hoje_indice_v2' );
+	delete_transient( 'dsi_hoje_indice_v3' );
 } );
 
 /** Uma linha enxuta por critica com ficha tecnica, so com o que a escolha usa. */
 function dsi_hoje_indice(): array {
-	$indice = get_transient( 'dsi_hoje_indice_v2' );
+	$indice = get_transient( 'dsi_hoje_indice_v3' );
 	if ( is_array( $indice ) && $indice ) {
 		return $indice;
 	}
@@ -123,7 +123,7 @@ function dsi_hoje_indice(): array {
 			'verb' => $v !== null,
 		];
 	}
-	set_transient( 'dsi_hoje_indice_v2', $indice, 6 * HOUR_IN_SECONDS );
+	set_transient( 'dsi_hoje_indice_v3', $indice, 6 * HOUR_IN_SECONDS );
 	return $indice;
 }
 
@@ -136,8 +136,8 @@ function dsi_hoje_extras( array $ids ): array {
 		return [];
 	}
 	$dados = [];
-	foreach ( (array) $wpdb->get_results( "SELECT tmdb_id, tipo, runtime, paises FROM {$wpdb->prefix}dsi_tmdb_enriquecimento", ARRAY_A ) as $l ) {
-		$dados[ $l['tmdb_id'] . ':' . $l['tipo'] ] = [ 'min' => (int) $l['runtime'], 'paises' => preg_split( '/[^A-Z]+/', (string) $l['paises'], -1, PREG_SPLIT_NO_EMPTY ) ];
+	foreach ( (array) $wpdb->get_results( "SELECT tmdb_id, tipo, runtime, idioma, paises FROM {$wpdb->prefix}dsi_tmdb_enriquecimento", ARRAY_A ) as $l ) {
+		$dados[ $l['tmdb_id'] . ':' . $l['tipo'] ] = [ 'min' => (int) $l['runtime'], 'paises' => dsi_hoje_paises( preg_split( '/[^A-Z]+/', (string) $l['paises'], -1, PREG_SPLIT_NO_EMPTY ), (string) $l['idioma'] ) ];
 	}
 	$out = [];
 	foreach ( $vinculo as $id => $v ) {
@@ -276,7 +276,8 @@ function dsi_hoje_executar( array $entrada ): array {
 		return array_merge( $vazia, [ 'abertura' => 'Aqui eu só ajudo a escolher filme e série.', 'pergunta' => $pergunta, 'refinos' => $opcoes, 'criterios' => $antes ] );
 	}
 
-	$lista = $c['intencao'] === 'sobre_lista' && $na_tela;
+	$lista   = $c['intencao'] === 'sobre_lista' && $na_tela;
+	$escassa = false;
 	if ( $lista ) {
 		// Duvida sobre o que ja esta na tela: nada de busca nova, e os criterios da conversa continuam.
 		$c          = $antes ?: dsi_hoje_criterios( [] );
@@ -285,10 +286,22 @@ function dsi_hoje_executar( array $entrada ): array {
 		$aviso      = '';
 	} else {
 		$r          = dsi_hoje_escolher( $indice, $c, array_merge( $entrada['excluir'], $fora ), dsi_hoje_semente(), DSI_HOJE_CANDIDATOS, $entrada['vistos'] );
+		$quantas    = count( $r['linhas'] );
+		$repetidas  = ! array_diff( array_column( $r['linhas'], 'id' ), $entrada['vistos'] );
+		if ( $c['intencao'] === 'recomendar' && $quantas && $quantas < DSI_HOJE_MINIMO && $repetidas ) {
+			// As poucas que atendem ja apareceram: abre a busca em vez de mostrar a mesma lista de novo.
+			$mostradas = array_column( $r['linhas'], 'id' );
+			$aberta    = dsi_hoje_escolher( $indice, $c, array_merge( $entrada['excluir'], $fora, $mostradas ), dsi_hoje_semente(), DSI_HOJE_CANDIDATOS, $entrada['vistos'] );
+			if ( $aberta['linhas'] ) {
+				$r                  = $aberta;
+				$entrada['excluir'] = array_merge( $entrada['excluir'], $mostradas );
+			}
+		}
 		$candidatas = $r['linhas'];
 		$ref        = $c['intencao'] === 'sobre_titulo' ? $r['ref'] : null;
 		$aviso      = dsi_hoje_aviso( $r['afrouxou'], $c );
 		$quantas    = count( $candidatas );
+		$escassa    = $c['intencao'] === 'recomendar' && ( $quantas < DSI_HOJE_MINIMO || ( $quantas === DSI_HOJE_MINIMO && $repetidas ) );
 		if ( $entrada['excluir'] || $fora ) {
 			$aviso = str_ireplace( 'não tenho crítica', 'Não tenho outra crítica', $aviso );
 		} elseif ( ! $r['afrouxou'] && $quantas && $quantas < DSI_HOJE_MINIMO ) {
@@ -309,6 +322,13 @@ function dsi_hoje_executar( array $entrada ): array {
 	}
 
 	[ $pistas, $pergunta, $opcoes ] = dsi_hoje_falta( $c, $falas );
+	if ( $escassa ) {
+		// Com tao poucas opcoes, perguntar companhia ou servico nao muda a lista: a pergunta e se a busca pode abrir.
+		$pistas   = [];
+		$uma      = count( $candidatas ) === 1;
+		$pergunta = $uma ? 'Esse serve ou abro a busca?' : 'Algum desses serve ou abro a busca?';
+		$opcoes   = array_merge( $uma ? [ 'Esse serve' ] : [], dsi_hoje_aberturas( $indice, $c, array_merge( $entrada['excluir'], $fora ) ) );
+	}
 	$fichas = [];
 	foreach ( $candidatas as $i => $l ) {
 		$fichas[] = dsi_hoje_ficha( $i + 1, $l ) . ( ! $lista && in_array( $l['id'], $entrada['vistos'], true ) ? ' | já mostrada' : '' );
@@ -319,7 +339,8 @@ function dsi_hoje_executar( array $entrada ): array {
 			. ( $c['sem_dado'] !== '' ? "\nNão temos como confirmar isto, e já avisamos: {$c['sem_dado']}. Não diga que alguma obra atende nem toque nesse ponto, nem na abertura." : '' )
 			. ( $antes ? "\nAntes ela já tinha pedido: " . wp_json_encode( array_filter( $antes ), JSON_UNESCAPED_UNICODE ) : '' )
 			. ( $lista ? "\nEla fala dos títulos que já estão na tela. Responda à dúvida na abertura, podendo citar título, duração e serviço. Nas escolhas, use só os que interessam à resposta, mesmo que seja um." : '' )
-			. ( $aviso !== '' ? "\nA página já mostra este aviso, não repita nem contradiga: {$aviso} Se houver poucas opções, pergunte como ampliar a busca." : '' )
+			. ( $aviso !== '' ? "\nA página já mostra este aviso, não repita nem contradiga: {$aviso}" : '' )
+			. ( $escassa ? "\nA pergunta desta vez já está escrita: \"{$pergunta}\" Na abertura, fale só do que torna a obra boa para o pedido: não pergunte nada, não prometa ampliar a busca e não peça mais dados." : '' )
 			. ( $ref ? "\nEla pergunta sobre esta obra, que já vai aparecer em destaque; as escolhas são as parecidas. Na abertura, responda à pergunta com base nesta crítica:\n" . dsi_hoje_ficha( 0, $ref ) : '' )
 			. ( ! $lista && $pistas ? "\nAinda não sei: " . implode( '; ', $pistas ) : '' )
 			. "\n\nCríticas do site:\n" . implode( "\n", $fichas ),
@@ -327,9 +348,11 @@ function dsi_hoje_executar( array $entrada ): array {
 		12
 	);
 	$fontes['curadoria'] = $json ? 'modelo' : 'codigo';
-	$cur = dsi_hoje_interpretar_curadoria( $json, count( $candidatas ), $lista ? 1 : DSI_HOJE_MINIMO );
+	$cur = dsi_hoje_interpretar_curadoria( $json, count( $candidatas ), $lista || $escassa ? 1 : DSI_HOJE_MINIMO ); // com poucas, a que contraria o pedido pode sair
 	if ( ! $json ) {
 		$cur['escolhas'] = array_fill( 0, min( $lista ? count( $candidatas ) : 3, count( $candidatas ) ), '' );
+	}
+	if ( ! $json || $escassa ) {
 		$cur['pergunta'] = $pergunta;
 		$cur['refinos']  = $opcoes;
 	}
@@ -397,6 +420,10 @@ function dsi_hoje_responder( WP_REST_Request $req ): WP_REST_Response {
 		$criterios = $contexto;
 		$excluir   = $vistos;
 	}
+	// "De qualquer país", "Em qualquer serviço": solta o criterio sem depender do modelo.
+	if ( $contexto && $criterios === null ) {
+		$criterios = dsi_hoje_soltar( $contexto, $msg );
+	}
 	if ( $msg === '' && $criterios === null ) {
 		return new WP_REST_Response( [ 'erro' => 'Conte o que você quer assistir.' ], 400 );
 	}
@@ -404,7 +431,7 @@ function dsi_hoje_responder( WP_REST_Request $req ): WP_REST_Response {
 	$entrada = [ 'mensagem' => $msg, 'criterios' => $criterios, 'contexto' => $contexto, 'excluir' => $excluir,
 		'historico' => $historico, 'na_tela' => $ids_de( 'na_tela', DSI_HOJE_MAX_CARDS ), 'fora' => $ids_de( 'fora', 80 ), 'vistos' => $vistos ];
 	// Pedido igual no mesmo dia (os botoes de abertura, por exemplo) sai pronto, sem gastar o modelo.
-	$chave = 'dsi_hoje_r5_' . md5( dsi_hoje_semente() . wp_json_encode( array_merge( $entrada, [ 'mensagem' => dsi_filtros_normalizar( $msg ) ] ) ) );
+	$chave = 'dsi_hoje_r6_' . md5( dsi_hoje_semente() . wp_json_encode( array_merge( $entrada, [ 'mensagem' => dsi_filtros_normalizar( $msg ) ] ) ) );
 	$res   = get_transient( $chave );
 	if ( ! is_array( $res ) ) {
 		$res = dsi_hoje_executar( $entrada );
