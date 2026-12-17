@@ -123,7 +123,7 @@ add_action( 'wp_enqueue_scripts', function (): void {
 		'dsi-engajamento',
 		get_stylesheet_directory_uri() . '/assets/js/engajamento.js',
 		[],
-		'1.4.0',
+		'1.5.0', // 1.5.0: envio por fetch (TikTok)
 		[ 'strategy' => 'defer', 'in_footer' => true ]
 	);
 	$cfg = [

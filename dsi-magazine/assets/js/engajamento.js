@@ -6,8 +6,8 @@
  * precisar editar os posts (2026-12-12).
  *
  * Nao guarda IP, nao guarda a URL de destino (so o dominio) e nao usa cookie
- * nem identificador no navegador nesta fase. O envio e por sendBeacon, que nao
- * atrasa a navegacao.
+ * nem identificador no navegador nesta fase. O envio e por fetch com keepalive,
+ * que nao atrasa a navegacao (sendBeacon nao chega do navegador do TikTok, 2026-12-17).
  *
  * Em posts, mede tambem ate onde a materia foi lida (tipo 'exibicao').
  *
@@ -45,18 +45,22 @@
 		} );
 	}
 
+	// fetch com keepalive primeiro: no navegador do TikTok, sendBeacon diz que
+	// enviou e nao entrega (2026-12-17: ~1.800 aberturas, 9 envios). text/plain:
+	// pedido simples, sem preflight; o servidor le o corpo cru.
+	function postar( corpo ) {
+		try {
+			fetch( cfg.url, { method: 'POST', body: corpo, keepalive: true, headers: { 'Content-Type': 'text/plain' } } ).catch( function () {} );
+			return;
+		} catch ( e ) { /* navegador sem fetch: tenta sendBeacon */ }
+		try {
+			navigator.sendBeacon( cfg.url, new Blob( [ corpo ], { type: 'text/plain' } ) );
+		} catch ( e ) { /* sem rede: perde o evento, sem erro na pagina */ }
+	}
+
 	function enviar( evento, rotulo ) {
 		paraAnalytics( evento, rotulo );
-		var corpo = JSON.stringify( { eventos: [ evento ] } );
-		try {
-			// text/plain: pedido simples, sem preflight; o servidor le o corpo cru.
-			if ( navigator.sendBeacon && navigator.sendBeacon( cfg.url, new Blob( [ corpo ], { type: 'text/plain' } ) ) ) {
-				return;
-			}
-		} catch ( e ) { /* cai no fetch */ }
-		try {
-			fetch( cfg.url, { method: 'POST', body: corpo, keepalive: true, headers: { 'Content-Type': 'text/plain' } } );
-		} catch ( e ) { /* sem rede: perde o evento, sem erro na pagina */ }
+		postar( JSON.stringify( { eventos: [ evento ] } ) );
 	}
 
 	// Filme do clique, do mais confiavel pro menos: atributo, busca na propria
@@ -217,13 +221,7 @@
 
 		function despachar() {
 			if ( ! fila.length ) { return; }
-			var lote = JSON.stringify( { eventos: fila.splice( 0, 20 ) } );
-			try {
-				if ( navigator.sendBeacon && navigator.sendBeacon( cfg.url, new Blob( [ lote ], { type: 'text/plain' } ) ) ) { return; }
-			} catch ( e ) { /* cai no fetch */ }
-			try {
-				fetch( cfg.url, { method: 'POST', body: lote, keepalive: true, headers: { 'Content-Type': 'text/plain' } } );
-			} catch ( e ) { /* sem rede: perde, sem erro na pagina */ }
+			postar( JSON.stringify( { eventos: fila.splice( 0, 20 ) } ) );
 		}
 
 		var relogio = setInterval( function () {
