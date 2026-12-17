@@ -17,6 +17,7 @@
   var retomou = false;
   var vez = 0;
   var sessao = "";
+  var fila = [];
   try { sessao = sessionStorage.getItem("dsiHojeSessao") || ""; } catch (e) {}
   if (!sessao) {
     sessao = "hoje-" + Math.random().toString(36).slice(2, 12);
@@ -184,6 +185,7 @@
       novo.classList.add("entrou");
       t.resposta.replaceChildren(novo);
       pendente = null;
+      observarCards(novo);
       var topo = t.turno.getBoundingClientRect().top;
       if (topo < 0 || topo > innerHeight / 2) rolarAte(t.turno, false);
       conversa.contexto = d.criterios;
@@ -255,12 +257,47 @@
      O que a pessoa digita não passa por aqui: fica só no registro da conversa, no servidor. Nomes em docs/GLOSSARIO.md. */
   function medir(tipo, modulo, d) {
     d = d || {};
-    var evento = { tipo: tipo, modulo: modulo, alvo: String(d.alvo || "").slice(0, 80), host: d.host || "", posicao: d.posicao || null, filme: d.filme || "", pagina: location.pathname, sessao: sessao };
-    try { navigator.sendBeacon(API + "engajamento", new Blob([JSON.stringify({ eventos: [evento] })], { type: "text/plain" })); } catch (e) {}
+    var evento = { tipo: tipo, modulo: modulo, alvo: String(d.alvo || "").slice(0, 80), host: d.host || "", posicao: d.posicao || null, filme: d.filme || "", variante: d.momento || "", pagina: location.pathname, sessao: sessao };
+    fila.push(evento);
+    if (modulo !== "agente_filme_visto") despachar();
+    else if (fila.length === 1) setTimeout(despachar, 2000);
     (window.dataLayer = window.dataLayer || []).push({
       event: (tipo === "acao" ? "botao_" : tipo === "exibicao" ? "" : "clique_") + modulo,
-      destino: evento.alvo || evento.host, event_label: String(d.rotulo || d.alvo || "").slice(0, 100), filme: evento.filme
+      destino: evento.alvo || evento.host, event_label: String(d.rotulo || d.alvo || "").slice(0, 100), filme: evento.filme, momento: evento.variante
     });
+  }
+  /* Os filmes vistos juntam-se num envio só; clique ou saída da página despacha o que estiver na fila. */
+  function despachar() {
+    if (!fila.length) return;
+    try { navigator.sendBeacon(API + "engajamento", new Blob([JSON.stringify({ eventos: fila.splice(0, 20) })], { type: "text/plain" })); } catch (e) { fila = []; }
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") despachar(); });
+
+  /* Onde o card ou botão está: "abertura" (cards do dia) ou "turno-N" da conversa. */
+  function momento(n) {
+    var turno = n.closest(".turno");
+    return turno ? "turno-" + (Array.prototype.indexOf.call(fio.children, turno) + 1) : n.closest(".superficie") ? "abertura" : "";
+  }
+  function posicaoDoCard(card) {
+    return Array.prototype.indexOf.call(card.closest(".superficie").querySelectorAll(".a2-card"), card) + 1;
+  }
+  /* Filme visto: o título do card ficou 1 segundo inteiro na tela. Cada card conta uma vez. */
+  function observarCards(raiz) {
+    if (!window.IntersectionObserver) return;
+    var relogios = new Map();
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (x) {
+        clearTimeout(relogios.get(x.target));
+        if (!x.isIntersecting) return;
+        relogios.set(x.target, setTimeout(function () {
+          var card = x.target.closest(".a2-card"), link = card.querySelector("a[href]");
+          if (!card.isConnected || document.visibilityState !== "visible") return;
+          obs.unobserve(x.target);
+          medir("exibicao", "agente_filme_visto", { alvo: link ? new URL(link.href).pathname : "", filme: x.target.textContent, rotulo: x.target.textContent, posicao: posicaoDoCard(card), momento: momento(card) });
+        }, 1000));
+      });
+    }, { threshold: 1 });
+    raiz.querySelectorAll(".a2-card h3").forEach(function (h) { obs.observe(h); });
   }
   /* Primeiro seletor que casar dá o nome do evento. */
   var MODULOS = [
@@ -275,8 +312,7 @@
     var achado = MODULOS.filter(function (m) { return alvo.matches(m[0]); })[0];
     if (!achado || (esperando && alvo.closest("#agente") && alvo.tagName === "BUTTON" && alvo.id !== "recomecar")) return;
     var card = alvo.closest(".a2-card");
-    var irmaos = card ? card.closest(".superficie").querySelectorAll(".a2-card") : alvo.parentElement.children;
-    var d = { posicao: Array.prototype.indexOf.call(irmaos, card || alvo) + 1, rotulo: (alvo.querySelector("h3") || alvo).textContent.trim(), filme: card ? card.querySelector("h3").textContent : "" };
+    var d = { momento: momento(alvo), posicao: card ? posicaoDoCard(card) : Array.prototype.indexOf.call(alvo.parentElement.children, alvo) + 1, rotulo: (alvo.querySelector("h3") || alvo).textContent.trim(), filme: card ? card.querySelector("h3").textContent : "" };
     if (alvo.tagName === "BUTTON") {
       d.alvo = alvo.getAttribute("data-copy") || d.filme || d.rotulo;
       medir("acao", achado[1], d);
@@ -291,6 +327,7 @@
   document.addEventListener("click", medirClique, true);
   document.addEventListener("auxclick", medirClique, true);
 
+  if (!retomou) observarCards(document.getElementById("superficie"));
   if (retomou) medir("exibicao", "agente_retomada", { alvo: "turnos", posicao: conversa.turnos.length });
 
   /* ---------- WebMCP: o agente de IA da pessoa usa o mesmo agente da página ---------- */
