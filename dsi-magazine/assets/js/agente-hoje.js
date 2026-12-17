@@ -224,6 +224,10 @@
     medir("acao", "agente_mensagem", { alvo: "digitada", posicao: conversa.turnos.length + 1 });
     pedir({ mensagem: t }, t);
   });
+  /* Enter envia, como num campo de uma linha; Shift+Enter quebra a linha. */
+  campo.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+  });
   document.getElementById("recomecar").addEventListener("click", function () {
     recomecar();
     scrollTo({ top: 0, behavior: "instant" });
