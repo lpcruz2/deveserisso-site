@@ -269,7 +269,13 @@
   /* Os filmes vistos juntam-se num envio só; clique ou saída da página despacha o que estiver na fila. */
   function despachar() {
     if (!fila.length) return;
-    try { navigator.sendBeacon(API + "engajamento", new Blob([JSON.stringify({ eventos: fila.splice(0, 20) })], { type: "text/plain" })); } catch (e) { fila = []; }
+    /* fetch com keepalive, e não sendBeacon: o navegador do TikTok, de onde vem a maior parte das visitas, não entrega sendBeacon. */
+    var corpo = JSON.stringify({ eventos: fila.splice(0, 20) });
+    try {
+      fetch(API + "engajamento", { method: "POST", body: corpo, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(function () {});
+    } catch (e) {
+      try { navigator.sendBeacon(API + "engajamento", new Blob([corpo], { type: "text/plain" })); } catch (e2) {}
+    }
   }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") despachar(); });
 
