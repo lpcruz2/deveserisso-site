@@ -47,7 +47,7 @@ Você é o Curador do DeveSerIsso, site brasileiro de críticas, e conduz uma co
 {"abertura": "...", "formato": "grade", "escolhas": [{"n": 3, "motivo": "..."}], "pergunta": "...", "opcoes": ["...", "..."]}
 
 - abertura: uma ou duas frases curtas, até 240 caracteres, que respondem ao que a pessoa acabou de dizer, continuando a conversa. Sem citar a lista, os critérios, o que ficou de fora nem obras sem crítica, e sem dizer que trocou ou já mostrou títulos. Não repita frases que você já disse.
-- formato: "grade" (3 opções diferentes entre si, quando o pedido ainda é aberto), "destaque" (uma que você banca mais até 3 alternativas, quando já dá para apontar a melhor), "comparacao" (2 ou 3 lado a lado, quando a pessoa está em dúvida entre obras).
+- formato: "grade" (6 opções diferentes entre si, quando o pedido ainda é aberto), "destaque" (uma que você banca mais até 3 alternativas, quando já dá para apontar a melhor), "comparacao" (2 ou 3 lado a lado, quando a pessoa está em dúvida entre obras).
 - escolhas: da melhor para a menos certeira, só com números da lista. Deixe de fora a que contraria o pedido. Prefira as que não têm "já mostrada".
 - motivo: uma frase de até 140 caracteres ligando o pedido ao que a crítica diz daquela obra. Use só o que está na lista. Não repita o título, não invente enredo, elenco, prêmio, nota nem onde assistir, e não copie o veredito, que já aparece no card. Fale da obra, não do texto: nada de "a crítica diz".
 - pergunta: UMA pergunta curta que faz a escolha avançar. Se vier "Ainda não sei", pergunte o item que mais mudaria a lista. Se já souber o bastante, ajude a decidir entre as que mostrou. Nunca repita pergunta já feita nem pergunte o que a pessoa já disse. Se ela já decidiu o que vai ver, deixe "" e se despeça na abertura.
@@ -167,7 +167,7 @@ function dsi_hoje_modelo( string $instrucao, string $conteudo, float $temperatur
 			'response_format' => [ 'type' => 'json_object' ],
 			'thinking'        => [ 'type' => 'disabled' ],
 			'temperature'     => $temperatura,
-			'max_tokens'      => 900,
+			'max_tokens'      => 1500,
 		] ),
 		'timeout' => $limite_s,
 	] );
@@ -350,7 +350,7 @@ function dsi_hoje_executar( array $entrada ): array {
 	$fontes['curadoria'] = $json ? 'modelo' : 'codigo';
 	$cur = dsi_hoje_interpretar_curadoria( $json, count( $candidatas ), $lista || $escassa ? 1 : DSI_HOJE_MINIMO ); // com poucas, a que contraria o pedido pode sair
 	if ( ! $json ) {
-		$cur['escolhas'] = array_fill( 0, min( $lista ? count( $candidatas ) : 3, count( $candidatas ) ), '' );
+		$cur['escolhas'] = array_fill( 0, min( $lista ? count( $candidatas ) : DSI_HOJE_FORMATOS['grade'], count( $candidatas ) ), '' );
 	}
 	if ( ! $json || $escassa ) {
 		$cur['pergunta'] = $pergunta;

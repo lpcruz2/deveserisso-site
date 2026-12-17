@@ -19,7 +19,7 @@ const DSI_HOJE_MAX_CARDS  = 7; // 1 destaque + 6 na grade
 const DSI_HOJE_CANDIDATOS = 14;
 const DSI_HOJE_MINIMO     = 3;
 // Quantos cards cada formato mostra. Poucos, para a pergunta do agente caber na mesma tela.
-const DSI_HOJE_FORMATOS   = [ 'grade' => 3, 'destaque' => 4, 'comparacao' => 3 ];
+const DSI_HOJE_FORMATOS   = [ 'grade' => 6, 'destaque' => 4, 'comparacao' => 3 ];
 
 // O que ainda vale perguntar, em ordem. Serve de pista para o modelo e de pergunta pronta quando ele falha.
 const DSI_HOJE_PERGUNTAS  = [
