@@ -135,7 +135,6 @@
     Array.prototype.forEach.call(fio.children, function (t) { t.classList.add("passado"); });
     var turno = bloco("div", "turno");
     turno.appendChild(bloco("p", "fala", rotulo));
-    turno.appendChild(bloco("p", "quem", "Curador do DeveSerIsso"));
     var resposta = bloco("div", "superficie");
     turno.appendChild(resposta);
     fio.appendChild(turno);

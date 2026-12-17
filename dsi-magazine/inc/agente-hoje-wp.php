@@ -473,7 +473,7 @@ function dsi_hoje_responder( WP_REST_Request $req ): WP_REST_Response {
 function dsi_hoje_html_inicial(): string {
 	$fora  = defined( 'DSI_TESTE8_POSTS' ) && function_exists( 'dsi_teste8_congelado' ) && dsi_teste8_congelado( DSI_TESTE8_POSTS[0] ) ? DSI_TESTE8_POSTS : [];
 	$itens = array_map( 'dsi_hoje_card', dsi_hoje_do_dia( dsi_hoje_indice(), dsi_hoje_semente(), $fora ) );
-	return dsi_hoje_html( dsi_hoje_superficie( 'hoje-inicial', [ 'abertura' => 'As escolhas de hoje, uma de cada gênero' ], $itens, [] ) );
+	return dsi_hoje_html( dsi_hoje_superficie( 'hoje-inicial', [ 'abertura' => 'Ou comece pelas minhas escolhas de hoje, uma de cada gênero' ], $itens, [] ) );
 }
 
 /** "Publicado recentemente": as seis materias mais novas das categorias Filmes e Series. */
