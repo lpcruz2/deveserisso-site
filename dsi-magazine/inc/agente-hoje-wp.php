@@ -422,6 +422,8 @@ function dsi_hoje_responder( WP_REST_Request $req ): WP_REST_Response {
 		'aviso'     => $res['aviso'],
 		'formato'   => $res['formato'],
 		'pergunta'  => $res['pergunta'],
+		'opcoes'    => $res['refinos'],
+		'filmes'    => array_map( fn( array $i ): array => [ 'id' => $i['id'], 'titulo' => $i['titulo'], 'motivo' => $i['motivo'] ], $res['itens'] ), // o que cada card disse
 	] );
 
 	$resp = new WP_REST_Response( [
