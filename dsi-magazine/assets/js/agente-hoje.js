@@ -120,7 +120,21 @@
   /* ---------- Conversa ----------
      O servidor não guarda nada: a página manda de volta as falas, os critérios, a lista na tela e o que já apareceu.
      Os turnos ficam em sessionStorage, para a conversa continuar ao voltar de uma crítica. */
-  function nova() { return { contexto: null, historico: [], na_tela: [], vistos: [], fora: [], turnos: [] }; }
+  function nova() { return { contexto: null, historico: [], na_tela: [], vistos: [], fora: [], turnos: [], curtidos: [] }; }
+  /* Coração: marca local, sem nova rodada com o servidor. Guarda o id do filme na conversa. */
+  function pintarCoracao(botao, sim) {
+    botao.classList.toggle("curtido", sim);
+    botao.setAttribute("aria-pressed", sim ? "true" : "false");
+    botao.textContent = sim ? "♥ Gostei" : "♡ Gostei";
+  }
+  function chaveCoracao(acao) { return String((acao.context && (acao.context.id || acao.context.titulo)) || ""); }
+  function marcarCurtidos(raiz) {
+    var lista = conversa.curtidos || [];
+    raiz.querySelectorAll('[data-a2ui-evento*="\\"name\\":\\"gostei\\""]').forEach(function (b) {
+      b.setAttribute("aria-pressed", "false");
+      if (lista.indexOf(chaveCoracao(JSON.parse(b.getAttribute("data-a2ui-evento")))) >= 0) pintarCoracao(b, true);
+    });
+  }
   function guardar() {
     try { sessionStorage.setItem("dsiHojeConversa", JSON.stringify(conversa)); } catch (e) {}
   }
@@ -183,6 +197,7 @@
       var novo = desenhar(d.a2ui);
       novo.classList.add("entrou");
       t.resposta.replaceChildren(novo);
+      marcarCurtidos(novo);
       pendente = null;
       observarCards(novo);
       var topo = t.turno.getBoundingClientRect().top;
@@ -238,8 +253,16 @@
   secao.addEventListener("click", function (e) {
     var botao = e.target.closest("[data-a2ui-evento]");
     if (botao) {
-      if (esperando) return;
       var acao = JSON.parse(botao.getAttribute("data-a2ui-evento"));
+      if (acao.name === "gostei") {
+        var chave = chaveCoracao(acao), lista = conversa.curtidos = conversa.curtidos || [], pos = lista.indexOf(chave);
+        if (!chave) return;
+        if (pos < 0) lista.push(chave); else lista.splice(pos, 1);
+        pintarCoracao(botao, pos < 0);
+        guardar();
+        return;
+      }
+      if (esperando) return;
       pedir({ acao: acao }, acao.context.titulo ? "Mais como " + acao.context.titulo : acao.context.texto);
     }
   });
@@ -248,8 +271,12 @@
   try {
     var salva = JSON.parse(sessionStorage.getItem("dsiHojeConversa"));
     if (salva && salva.turnos.length) {
-      salva.turnos.forEach(function (t) { abrirTurno(t.rotulo).resposta.appendChild(desenhar(t.a2ui)); });
       conversa = salva;
+      salva.turnos.forEach(function (t) {
+        var d = desenhar(t.a2ui);
+        abrirTurno(t.rotulo).resposta.appendChild(d);
+        marcarCurtidos(d);
+      });
       rolarAte(fio.lastElementChild, false);
       retomou = true;
     }
@@ -311,7 +338,7 @@
   /* Primeiro seletor que casar dá o nome do evento. */
   var MODULOS = [
     ["#recomecar", "agente_recomecar"], ["[data-tentar]", "agente_tentar_de_novo"], ["[data-pedido]", "agente_ideia"],
-    ['[data-a2ui-evento*="mais_parecidos"]', "agente_parecido"], ["[data-a2ui-evento]", "agente_resposta"], [".a2-card a", "agente_critica"],
+    ['[data-a2ui-evento*="\\"name\\":\\"gostei\\""]', "agente_gostei"], ['[data-a2ui-evento*="mais_parecidos"]', "agente_parecido"], ["[data-a2ui-evento]", "agente_resposta"], [".a2-card a", "agente_critica"],
     ["#recentList a", "recentes"], ["#catList a", "categorias"],
     ["[data-copy]", "ia_copiar"], ["#ia a", "ia_link"], [".topbar a", "menu"], ["footer a", "rodape"]
   ];
@@ -319,7 +346,9 @@
     var alvo = e.target.closest && e.target.closest("a[href],button");
     if (!alvo || (e.type === "auxclick" && e.button !== 1)) return;
     var achado = MODULOS.filter(function (m) { return alvo.matches(m[0]); })[0];
-    if (!achado || (esperando && alvo.closest("#agente") && alvo.tagName === "BUTTON" && alvo.id !== "recomecar")) return;
+    if (!achado || (esperando && achado[1] !== "agente_gostei" && alvo.closest("#agente") && alvo.tagName === "BUTTON" && alvo.id !== "recomecar")) return;
+    /* Lido antes de o clique trocar o estado: coração já marcado vira "desgostei". */
+    if (achado[1] === "agente_gostei" && alvo.classList.contains("curtido")) achado = [achado[0], "agente_desgostei"];
     var card = alvo.closest(".a2-card");
     var d = { momento: momento(alvo), posicao: card ? posicaoDoCard(card) : Array.prototype.indexOf.call(alvo.parentElement.children, alvo) + 1, rotulo: (alvo.querySelector("h3") || alvo).textContent.trim(), filme: card ? card.querySelector("h3").textContent : "" };
     if (alvo.tagName === "BUTTON") {
@@ -336,7 +365,7 @@
   document.addEventListener("click", medirClique, true);
   document.addEventListener("auxclick", medirClique, true);
 
-  if (!retomou) observarCards(document.getElementById("superficie"));
+  if (!retomou) { observarCards(document.getElementById("superficie")); marcarCurtidos(document.getElementById("superficie")); }
   if (retomou) medir("exibicao", "agente_retomada", { alvo: "turnos", posicao: conversa.turnos.length });
 
   /* ---------- WebMCP: o agente de IA da pessoa usa o mesmo agente da página ---------- */

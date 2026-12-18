@@ -136,6 +136,9 @@ final class AgenteHojeTest extends TestCase {
 		$this->assertStringNotContainsString( 'mal.example', $html );
 		$this->assertStringContainsString( 'href="https://deveserisso.com.br/x/"', $html );
 		$this->assertStringContainsString( 'mais_parecidos', $html );
+		// Um coração por card, no mesmo formato dos outros botões de evento.
+		$this->assertSame( 2, substr_count( $html, '&quot;name&quot;:&quot;gostei&quot;' ) );
+		$this->assertSame( 2, substr_count( $html, '♡ Gostei' ) );
 	}
 
 	public function test_formato_muda_a_composicao(): void {

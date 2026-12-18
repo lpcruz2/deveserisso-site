@@ -431,7 +431,7 @@ function dsi_hoje_responder( WP_REST_Request $req ): WP_REST_Response {
 	$entrada = [ 'mensagem' => $msg, 'criterios' => $criterios, 'contexto' => $contexto, 'excluir' => $excluir,
 		'historico' => $historico, 'na_tela' => $ids_de( 'na_tela', DSI_HOJE_MAX_CARDS ), 'fora' => $ids_de( 'fora', 80 ), 'vistos' => $vistos ];
 	// Pedido igual no mesmo dia (os botoes de abertura, por exemplo) sai pronto, sem gastar o modelo.
-	$chave = 'dsi_hoje_r6_' . md5( dsi_hoje_semente() . wp_json_encode( array_merge( $entrada, [ 'mensagem' => dsi_filtros_normalizar( $msg ) ] ) ) );
+	$chave = 'dsi_hoje_r7_' . md5( dsi_hoje_semente() . wp_json_encode( array_merge( $entrada, [ 'mensagem' => dsi_filtros_normalizar( $msg ) ] ) ) );
 	$res   = get_transient( $chave );
 	if ( ! is_array( $res ) ) {
 		$res = dsi_hoje_executar( $entrada );

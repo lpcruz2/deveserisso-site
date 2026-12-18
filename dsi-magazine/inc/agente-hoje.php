@@ -571,13 +571,17 @@ function dsi_hoje_superficie( string $surface_id, array $topo, array $itens, arr
 			$comp[] = [ 'id' => $id . '_veredito', 'component' => 'Text', 'text' => $p( $base . 'veredito' ), 'variant' => 'quote' ];
 		}
 		$comp[] = [ 'id' => $id . '_onde', 'component' => 'Text', 'text' => $p( $base . 'onde' ), 'variant' => 'caption' ];
-		$comp[] = [ 'id' => $id . '_botoes', 'component' => 'Row', 'children' => [ $id . '_ler', $id . '_mais' ] ];
+		$comp[] = [ 'id' => $id . '_botoes', 'component' => 'Row', 'children' => [ $id . '_ler', $id . '_mais', $id . '_gostei' ] ];
 		$comp[] = [ 'id' => $id . '_ler', 'component' => 'Button', 'child' => $id . '_ler_t', 'variant' => 'primary',
 			'action' => [ 'functionCall' => [ 'call' => 'openUrl', 'args' => [ 'url' => $p( $base . 'link' ) ] ] ] ];
 		$comp[] = [ 'id' => $id . '_ler_t', 'component' => 'Text', 'text' => 'Ler a crítica' ];
 		$comp[] = [ 'id' => $id . '_mais', 'component' => 'Button', 'child' => $id . '_mais_t',
 			'action' => [ 'event' => [ 'name' => 'mais_parecidos', 'context' => [ 'id' => $p( $base . 'id' ), 'titulo' => $p( $base . 'titulo' ) ] ] ] ];
 		$comp[] = [ 'id' => $id . '_mais_t', 'component' => 'Text', 'text' => 'Mais como este' ];
+		// Coração: a pessoa marca que gostou da recomendação. Só o navegador trata o clique (sem nova rodada).
+		$comp[] = [ 'id' => $id . '_gostei', 'component' => 'Button', 'child' => $id . '_gostei_t', 'variant' => 'gostei',
+			'action' => [ 'event' => [ 'name' => 'gostei', 'context' => [ 'id' => $p( $base . 'id' ), 'titulo' => $p( $base . 'titulo' ) ] ] ] ];
+		$comp[] = [ 'id' => $id . '_gostei_t', 'component' => 'Text', 'text' => '♡ Gostei' ];
 	};
 
 	$comp[] = [ 'id' => 'abertura', 'component' => 'Text', 'text' => $p( '/abertura' ), 'variant' => 'h2' ];
