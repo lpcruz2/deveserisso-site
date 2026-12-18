@@ -118,6 +118,10 @@
       .a2-card>.a2-column{display:flex;flex-direction:column;height:100%}
       .a2-card .a2-column .a2-row{margin-top:auto;padding-top:4px}
       .a2-card .a2-btn{font-size:.87rem;padding:8px 14px}
+      /* Os três botões do card ficam sempre numa linha só. */
+      .superficie .a2-card .a2-column .a2-row{flex-wrap:nowrap;gap:6px}
+      .a2-card .a2-row .a2-btn{flex:0 1 auto;min-width:0;white-space:nowrap;font-size:.8rem;padding:8px 11px;line-height:1.2;min-height:0}
+      @media(max-width:400px){.superficie .a2-card .a2-column .a2-row{gap:4px}.a2-card .a2-row .a2-btn{font-size:.74rem;padding:8px 6px}}
       .a2-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
       .a2-btn--primary:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
       .a2-btn--gostei{border-color:var(--line);color:var(--muted)}
