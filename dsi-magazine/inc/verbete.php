@@ -144,7 +144,7 @@ function dsi_verbete_html( ?array $v ): string {
 	$dl = '';
 	foreach ( $linhas as $rotulo => $html ) {
 		if ( $html !== '' ) {
-			$dl .= '<dt>' . $rotulo . '</dt><dd>' . $html . '</dd>';
+			$dl .= '<dt' . ( 'Onde assistir' === $rotulo ? ' id="onde-assistir"' : '' ) . '>' . $rotulo . '</dt><dd>' . $html . '</dd>';
 		}
 	}
 
