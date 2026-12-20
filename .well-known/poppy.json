@@ -4,5 +4,17 @@
     "name": "Deveserisso",
     "domain": "deveserisso.com.br"
   },
-  "web": {}
+  "web": {},
+  "apis": [
+    {
+      "type": "mcp",
+      "url": "https://deveserisso.com.br/mcp",
+      "description": "Recomendação de filmes e séries para assistir hoje, filmografia de atores e diretores e assinatura da newsletter, com nota do site, onde assistir no Brasil e link da crítica"
+    },
+    {
+      "type": "openapi",
+      "url": "https://deveserisso.com.br/openapi.json",
+      "description": "API pública de busca e leitura de críticas, listas e recomendações de filmes e séries em português"
+    }
+  ]
 }
