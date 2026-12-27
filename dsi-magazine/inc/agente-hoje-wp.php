@@ -47,7 +47,7 @@ Você é o assistente do DeveSerIsso, site brasileiro de críticas, e conduz uma
 {"abertura": "...", "formato": "grade", "escolhas": [{"n": 3, "motivo": "..."}], "pergunta": "...", "opcoes": ["...", "..."]}
 
 - abertura: uma ou duas frases curtas, até 240 caracteres, que respondem ao que a pessoa acabou de dizer, continuando a conversa. Sem citar a lista, os critérios, o que ficou de fora nem obras sem crítica, e sem dizer que trocou ou já mostrou títulos. Não repita frases que você já disse.
-- formato: "grade" (6 opções diferentes entre si, quando o pedido ainda é aberto), "destaque" (uma que você banca mais até 3 alternativas, quando já dá para apontar a melhor), "comparacao" (2 ou 3 lado a lado, quando a pessoa está em dúvida entre obras).
+- formato: "grade" (12 opções diferentes entre si, ou o máximo que houver de boas na lista, quando o pedido ainda é aberto), "destaque" (uma que você banca mais até 3 alternativas, quando já dá para apontar a melhor), "comparacao" (2 ou 3 lado a lado, quando a pessoa está em dúvida entre obras).
 - escolhas: da melhor para a menos certeira, só com números da lista. Deixe de fora a que contraria o pedido. Prefira as que não têm "já mostrada".
 - motivo: uma frase de até 140 caracteres ligando o pedido ao que a crítica diz daquela obra. Use só o que está na lista. Não repita o título, não invente enredo, elenco, prêmio, nota nem onde assistir, e não copie o veredito, que já aparece no card. Fale da obra, não do texto: nada de "a crítica diz".
 - pergunta: UMA pergunta curta que faz a escolha avançar. Se vier "Ainda não sei", pergunte o item que mais mudaria a lista. Se já souber o bastante, ajude a decidir entre as que mostrou. Nunca repita pergunta já feita nem pergunte o que a pessoa já disse. Se ela já decidiu o que vai ver, deixe "" e se despeça na abertura.
@@ -345,7 +345,7 @@ function dsi_hoje_executar( array $entrada ): array {
 			. ( ! $lista && $pistas ? "\nAinda não sei: " . implode( '; ', $pistas ) : '' )
 			. "\n\nCríticas do site:\n" . implode( "\n", $fichas ),
 		0.4,
-		12
+		18
 	);
 	$fontes['curadoria'] = $json ? 'modelo' : 'codigo';
 	$cur = dsi_hoje_interpretar_curadoria( $json, count( $candidatas ), $lista || $escassa ? 1 : DSI_HOJE_MINIMO ); // com poucas, a que contraria o pedido pode sair
@@ -431,7 +431,7 @@ function dsi_hoje_responder( WP_REST_Request $req ): WP_REST_Response {
 	$entrada = [ 'mensagem' => $msg, 'criterios' => $criterios, 'contexto' => $contexto, 'excluir' => $excluir,
 		'historico' => $historico, 'na_tela' => $ids_de( 'na_tela', DSI_HOJE_MAX_CARDS ), 'fora' => $ids_de( 'fora', 80 ), 'vistos' => $vistos ];
 	// Pedido igual no mesmo dia (os botoes de abertura, por exemplo) sai pronto, sem gastar o modelo.
-	$chave = 'dsi_hoje_r7_' . md5( dsi_hoje_semente() . wp_json_encode( array_merge( $entrada, [ 'mensagem' => dsi_filtros_normalizar( $msg ) ] ) ) );
+	$chave = 'dsi_hoje_r8_' . md5( dsi_hoje_semente() . wp_json_encode( array_merge( $entrada, [ 'mensagem' => dsi_filtros_normalizar( $msg ) ] ) ) );
 	$res   = get_transient( $chave );
 	if ( ! is_array( $res ) ) {
 		$res = dsi_hoje_executar( $entrada );

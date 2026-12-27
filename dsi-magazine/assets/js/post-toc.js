@@ -23,11 +23,17 @@
   // ---- 2. Garante IDs nos headings ----
   headings.forEach((el, i) => {
     if (!el.id) {
-      el.id = 'toc-' + i + '-' + el.textContent
+      // Sem acentos na URL: "séries" vira "series" (NFD separa a letra do acento)
+      const slug = el.textContent
         .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
         .replace(/[^\w\s-]/g, '')
+        .trim()
         .replace(/\s+/g, '-')
-        .slice(0, 40);
+        .slice(0, 50)
+        .replace(/-+$/, '');
+      el.id = slug || 'secao-' + i;
     }
   });
 
@@ -84,6 +90,21 @@
       if (!target) return;
       const top = target.getBoundingClientRect().top + window.scrollY - 80; // 80px de offset p/ masthead sticky
       window.scrollTo({ top, behavior: 'smooth' });
+      // Grava o #âncora na URL sem recarregar (link direto, compartilhar, botão voltar)
+      if (history.pushState && location.hash !== '#' + target.id) {
+        history.pushState(null, '', '#' + target.id);
+      }
     });
   });
+
+  // ---- 6. Voltar/avançar entre âncoras e abertura direta com #âncora ----
+  function irParaHash(suave) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    const top = target.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top, behavior: suave ? 'smooth' : 'auto' });
+  }
+  window.addEventListener('popstate', () => irParaHash(true));
+  if (location.hash) irParaHash(false);
 })();

@@ -219,6 +219,18 @@ function dsi_bilheteiro_montar_contexto_filmes( array $filmes ): string {
 	return implode( "\n\n", $blocos );
 }
 
+// Titulo de que a conversa esta falando (o widget devolve `titulo_foco`), para o modelo entender
+// "como e a historia?". Relatorio semanal 2026-12-14: o Curador nao sabia de qual titulo era a pergunta.
+// So entra se for um titulo da lista, porque o valor vem do cliente.
+function dsi_bilheteiro_linha_foco( array $filmes, string $foco ): string {
+	foreach ( array_values( $filmes ) as $i => $filme ) {
+		if ( $foco !== '' && (string) ( $filme['titulo'] ?? '' ) === $foco ) {
+			return "\n\nTítulo de que vocês estavam falando: " . ( $i + 1 ) . ') ' . $foco . '. Se a pergunta não citar outro título nem falar da lista toda, ela é sobre este.';
+		}
+	}
+	return '';
+}
+
 // Normaliza um item vindo do cliente pro formato que
 // dsi_bilheteiro_montar_contexto_filmes() espera. Existe porque /recomendar-filme
 // usa nomes de campo DIFERENTES nos dois ramos que ja mostra na tela --

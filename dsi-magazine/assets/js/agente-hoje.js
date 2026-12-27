@@ -282,6 +282,16 @@
     }
   } catch (e) { recomecar(); }
 
+  /* Pedido vindo da home ("O que você quer ver hoje?"): #pedido=texto. Roda uma vez e limpa o endereço. */
+  try {
+    var vindo = /^#pedido=(.+)$/.exec(location.hash);
+    if (vindo) {
+      var texto = decodeURIComponent(vindo[1]).trim().slice(0, 400);
+      history.replaceState(null, "", location.pathname + location.search);
+      if (texto && !esperando) pedir({ mensagem: texto }, texto);
+    }
+  } catch (e) {}
+
   /* ---------- Medição ----------
      Todo clique da página vai para a base do site e para o Google Analytics (dataLayer, lido pelo Cloudflare Zaraz).
      O que a pessoa digita não passa por aqui: fica só no registro da conversa, no servidor. Nomes em docs/GLOSSARIO.md. */

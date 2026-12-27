@@ -100,6 +100,8 @@ foreach ( (array) get_option( 'dsi_home_faixas', [ 'filmes', 'series', 'animes-e
 </section>
 <?php endif; ?>
 
+<?php do_action( 'dsi_home_pergunta' ); ?>
+
 <!-- ===== GRADE DENSA ===== -->
 <?php if ( $grid_posts ) : ?>
 <section class="dsi-portal-grid-sec" aria-label="Últimas do site">
@@ -117,6 +119,7 @@ foreach ( (array) get_option( 'dsi_home_faixas', [ 'filmes', 'series', 'animes-e
     $pq_text = get_option( 'dsi_pull_quote_text', '"Cinema, para mim, sempre foi a forma mais honesta de mentir."' );
     $pq_attr = get_option( 'dsi_pull_quote_attr', '— Citação editorial · Deveserisso' );
     $pq_thumb = get_option( 'dsi_pull_quote_image', '' );
+    $pq_url   = get_option( 'dsi_pull_quote_url', '' );
     ?>
     <div class="dsi-pullquote__image">
         <?php if ( $pq_thumb ) : ?>
@@ -133,6 +136,9 @@ foreach ( (array) get_option( 'dsi_home_faixas', [ 'filmes', 'series', 'animes-e
             <span class="dsi-pullquote__mark" aria-hidden="true">"</span>
         </blockquote>
         <p class="dsi-pullquote__attr"><?php echo esc_html( $pq_attr ); ?></p>
+        <?php if ( $pq_url ) : ?>
+        <a class="dsi-pullquote__link" href="<?php echo esc_url( $pq_url ); ?>">Ver as frases mais famosas do cinema →</a>
+        <?php endif; ?>
     </div>
 </section>
 

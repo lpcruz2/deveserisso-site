@@ -389,6 +389,9 @@
 	}
 
 	function montarWidget() {
+		// Home e categorias nao mostram o balao (a home tem o proprio bloco
+		// "O que voce quer ver hoje?"); 2026-12-19, pedido do gestor.
+		if ( document.body.classList.contains( 'dsi-is-home' ) || document.body.classList.contains( 'dsi-is-archive' ) ) return;
 		injetarEstilos();
 
 		// Modo LP (2026-09-25): pagina de midia paga marca onde o chat deve
@@ -410,7 +413,7 @@
 		raiz.className = 'dsi-bh-widget' + ( modoLP ? ' dsi-bh-widget--lp' : '' );
 		raiz.innerHTML =
 			'<button class="dsi-bh-bolha" type="button" aria-expanded="false">' +
-				'<span class="dsi-bh-bolha-emoji" aria-hidden="true">🎬</span> Sem ideia do que ver?' +
+				'<span class="dsi-bh-bolha-emoji" aria-hidden="true">🎬</span> Fale com o curador' +
 			'</button>' +
 			'<div class="dsi-bh-painel">' +
 				'<div class="dsi-bh-cabecalho">' +
@@ -877,7 +880,7 @@
 			// achado do gestor 2026-09-20: sem isso, o painel abria vazio ate a
 			// primeira pergunta chegar, e quem tava usando nao entendia o que
 			// fazer ali (ainda mais se a chamada demorasse ou desse 429).
-			addBot( 'Oi! Sou o seu curador pessoal e vou te ajudar a encontrar o que assistir hoje.' );
+			addBot( 'Oi! Sou o curador do Deveserisso. Posso conversar sobre um filme ou série e indicar títulos parecidos.' );
 			var carregando = renderBot( '<span class="dsi-bh-digitando">...</span>' );
 			chamarBilheteiro( '' ).then( function ( data ) {
 				carregando.remove();
@@ -893,11 +896,11 @@
 		function oferecerEscolhaPagina( retomada ) {
 			var nome = '<strong>' + escapeHtml( pagina.titulo ) + '</strong>';
 			addBot( retomada
-				? 'Agora você está lendo sobre ' + nome + '. Quer conversar sobre ' + ( pagina.tipo === 'serie' ? 'essa série' : 'esse filme' ) + ' ou prefere uma recomendação?'
-				: 'Oi! Sou o seu curador pessoal. Quer conversar sobre ' + nome + ' ou prefere que eu te indique algo para assistir hoje?' );
+				? 'Agora você está lendo sobre ' + nome + '. Quer conversar sobre ' + ( pagina.tipo === 'serie' ? 'essa série' : 'esse filme' ) + ' ou ver títulos parecidos?'
+				: 'Oi! Sou o curador do Deveserisso. Posso conversar sobre ' + nome + ' ou sugerir títulos parecidos.' );
 			addOpcoes( [
 				{ rotulo: pagina.tipo === 'serie' ? 'Conversar sobre esta série' : 'Conversar sobre este filme', acao: escolherConversa },
-				{ rotulo: 'Quero uma recomendação', acao: escolherRecomendacao }
+				{ rotulo: 'Ver títulos parecidos', acao: escolherRecomendacao }
 			] );
 		}
 
