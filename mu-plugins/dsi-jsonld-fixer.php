@@ -150,8 +150,9 @@ function dsi_jfix_end(): void {
 				$node = dsi_jfix_organization( $node );
 				break;
 			case 'WebSite':
-				$node['name']       = 'Deveserisso';
-				$node['inLanguage'] = 'pt-BR';
+				$node['name']          = 'Deveserisso';
+				$node['alternateName'] = 'Deve Ser Isso';
+				$node['inLanguage']    = 'pt-BR';
 				break;
 		}
 
@@ -452,9 +453,11 @@ function dsi_jfix_person( array $node, string $field ): array {
  */
 function dsi_jfix_organization( array $node ): array {
 	// Nome da entidade = nome do site (igual ao rótulo do item no Wikidata); o slogan fica na description.
-	$node['name']         = 'Deveserisso';
-	$node['foundingDate'] = '2009';
-	$node['founder']      = [
+	$node['name']          = 'Deveserisso';
+	$node['alternateName'] = 'Deve Ser Isso';
+	$node['logo']          = dsi_jfix_logo();
+	$node['foundingDate']  = '2009';
+	$node['founder']       = [
 		'@type' => 'Person',
 		'name'  => 'Leonardo Cruz',
 		'url'   => home_url( '/author/lpcruz2/' ),
@@ -513,8 +516,21 @@ function dsi_jfix_organization( array $node ): array {
 	return $node;
 }
 
-/** Publisher: URL não deve apontar para /blog (subdiretório WP) */
+/** Logo Play (o SASWP ainda publica o logo antigo, 140x100, abaixo do mínimo de 112x112 do Google). */
+function dsi_jfix_logo(): array {
+	return [
+		'@type'  => 'ImageObject',
+		'url'    => 'https://deveserisso.com.br/blog/wp-content/uploads/2026/12/play-icone-192.png',
+		'width'  => 192,
+		'height' => 192,
+	];
+}
+
+/** Publisher: logo Play e URL que não aponte para /blog (subdiretório WP) */
 function dsi_jfix_publisher_url( array $node ): array {
+	if ( isset( $node['publisher']['logo'] ) ) {
+		$node['publisher']['logo'] = dsi_jfix_logo();
+	}
 	if ( ! isset( $node['publisher']['url'] ) ) {
 		return $node;
 	}
