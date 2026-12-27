@@ -30,6 +30,12 @@ RewriteEngine On
 RewriteRule ^blog/aprovados-e-bom-e-vale-a-pena-assistir-confira-trailer-sinopse-e-mais/?$ https://deveserisso.com.br/aprovados/ [R=301,L]
 </IfModule>
 # END Redirect - aprovados legado
+# BEGIN Redirect - AMP citado na Wikipedia (2026-12-27)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(blog/)?qual-filme-esta-passando-na-globo-campeoes-de-bilheteria/amp/?$ https://deveserisso.com.br/qual-filme-esta-passando-na-globo-campeoes-de-bilheteria/ [R=301,L]
+</IfModule>
+# END Redirect - AMP citado na Wikipedia
 # BEGIN Web Stories removidas (2026-12-15)
 # As 4 historias sairam do ar. As que tem pagina equivalente dao 301; as listagens
 # /web-stories/ e /rapidinhas/ (com feed e paginacao) dao 410. Os 301 vem antes do 410.
@@ -360,6 +366,20 @@ RewriteRule ^quase-uma-rockstar-promete-mostrar-um-lado-otimista-da-sociedade/?$
 RewriteRule ^melhores-filmes-recentes-para-assistir-na-netflix-nessa-semana/?$ https://deveserisso.com.br/lancamentos-da-netflix/ [R=301,L]
 </IfModule>
 # END 301 - Novidades da Netflix da semana
+
+# BEGIN 301/410 - Listas da Netflix unidas ou retiradas (2026-12-27)
+# Posts 35721, 55668, 64873, 35310 (unidos) e 67416, 57190, 57192 (retirados) em rascunho no WP.
+# Rollback: remover este bloco + voltar os posts a publicado.
+<IfModule mod_rewrite.c>
+RewriteRule ^melhores-filmes-de-drama-romantico-na-netflix/?$ https://deveserisso.com.br/melhores-filmes-romanticos-netflix-now-amazon/ [R=301,L]
+RewriteRule ^filmes-parecidos-com-356-dias-da-netflix-para-assistir-hoje/?$ https://deveserisso.com.br/melhores-filmes-romanticos-netflix-now-amazon/ [R=301,L]
+RewriteRule ^melhores-filmes-da-netflix-segundo-avaliacoes-do-imdb/?$ https://deveserisso.com.br/melhores-filmes-netflix-para-assistir-hoje/ [R=301,L]
+RewriteRule ^melhores-filmes-originais-netlfix-segundo-imdb/?$ https://deveserisso.com.br/melhores-filmes-netflix-para-assistir-hoje/ [R=301,L]
+RewriteRule ^melhores-filmes-sobre-fe-e-espiritualidade-para-assistir-na-netflix/?$ - [G,L]
+RewriteRule ^melhores-filmes-religiosos-para-assistir-na-netflix/?$ - [G,L]
+RewriteRule ^melhores-filmes-de-terror-baseados-em-fatos-reais-na-netflix/?$ https://deveserisso.com.br/melhores-filmes-terror-netflix/ [R=301,L]
+</IfModule>
+# END 301/410 - Listas da Netflix unidas ou retiradas
 
 # BEGIN 301 - Listas pequenas agrupadas em guias (2026-10-10)
 # 13 listas absorvidas pelos guias de destino, em rascunho no WP. Lista e criterio: experimentos/triagem-2026-10/consolidacao/.
