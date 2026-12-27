@@ -226,6 +226,8 @@ $stats = [
     <?php endif; ?>
 </section>
 
+<?php dsi_pagination( [ 'total' => $max_pages, 'show_next' => false ] ); ?>
+
 <!-- Outros autores -->
 <?php
 $other_authors = get_users( [
