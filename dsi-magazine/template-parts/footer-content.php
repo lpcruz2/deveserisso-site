@@ -50,6 +50,11 @@ $year = date( 'Y' );
                     </a>
                 </li>
                 <li>
+                    <a href="https://www.tiktok.com/@deveserisso.dsi" target="_blank" rel="noopener noreferrer">
+                        TikTok
+                    </a>
+                </li>
+                <li>
                     <a href="https://www.facebook.com/deveserisso/" target="_blank" rel="noopener noreferrer">
                         Facebook
                     </a>
