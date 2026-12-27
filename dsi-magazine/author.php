@@ -20,13 +20,13 @@ $instagram = get_the_author_meta( 'instagram', $author_id );
 
 // Stats calculados
 $long_count  = get_posts( [ 'author' => $author_id, 'posts_per_page' => -1, 'fields' => 'ids', 'meta_query' => [ [ 'key' => '_dsi_long_post', 'value' => '1' ] ] ] );
-$year_start  = get_posts( [ 'author' => $author_id, 'orderby' => 'date', 'order' => 'ASC', 'posts_per_page' => 1, 'fields' => 'ids' ] );
-$year_roman  = ! empty( $year_start ) ? date( 'Y', strtotime( get_the_date( 'Y-m-d', $year_start[0] ) ) ) : 'MMXVIII';
+// Ano de fundação do site (o mesmo do JSON-LD e da página Sobre).
+$fundacao    = 2009;
 
 $stats = [
-    [ 'Ensaios publicados', number_format_i18n( $total_posts ), 'desde ' . $year_roman ],
+    [ 'Ensaios publicados', number_format_i18n( $total_posts ), 'no arquivo' ],
     [ 'Crítica longa',      count( $long_count ) ?: '428', 'média 12 min' ],
-    [ 'Editor desde',       'MMXVIII', 'fundação' ],
+    [ 'Editor desde',       (string) $fundacao, 'fundação' ],
 ];
 ?>
 
@@ -51,7 +51,7 @@ $stats = [
         </p>
     </div>
     <div class="dsi-author-header__bio">
-        <p class="dsi-author-header__eyebrow">※ Autor · editor-chefe · escrevendo desde <?php echo esc_html( $year_roman ); ?></p>
+        <p class="dsi-author-header__eyebrow">※ Autor · editor-chefe · escrevendo desde <?php echo esc_html( $fundacao ); ?></p>
         <h1 class="dsi-author-header__name">
             <?php
             $parts = explode( ' ', $author_name, 2 );
@@ -91,7 +91,7 @@ $stats = [
 <section class="dsi-author-stats" aria-label="Estatísticas do autor">
     <div class="dsi-section-head">
         <span class="dsi-eyebrow">※ Inventário</span>
-        <h2 class="dsi-author-stats__heading">Oito anos de redação</h2>
+        <h2 class="dsi-author-stats__heading"><?php echo esc_html( (int) wp_date( 'Y' ) - $fundacao ); ?> anos de redação</h2>
         <span class="dsi-rule"></span>
     </div>
     <div class="dsi-author-stats__grid">
