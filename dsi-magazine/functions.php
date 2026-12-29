@@ -722,6 +722,13 @@ add_action( 'admin_post_dsi_save_conteudo', function (): void {
 // 20. NEWSLETTER — Integração MailerLite
 // =============================================================================
 
+// Cache de pagina limitado a 10h (2026-12-29): as paginas levam o nonce da
+// newsletter e do contato, que o WordPress so garante por 12h. Com os 7 dias do
+// plugin, o envio daria 403. Templates com TTL menor redefinem depois deste hook.
+add_action( 'template_redirect', function (): void {
+	do_action( 'litespeed_control_set_ttl', 10 * HOUR_IN_SECONDS );
+}, 1 );
+
 // Registra newsletter.js e injeta nonce + ajaxUrl
 add_action( 'wp_enqueue_scripts', function (): void {
 	wp_enqueue_script(
