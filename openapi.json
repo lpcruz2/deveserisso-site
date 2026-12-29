@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Deveserisso WebMCP API",
-    "description": "API pública de leitura do Deveserisso — busca, artigos e categorias de cinema/séries/animes/livros/jogos, em português do Brasil. Sem autenticação, sem escrita, sem custo. Rate limit: 60 requisições/min por IP (headers RateLimit-* em toda resposta). Versionamento: a versão vai na URL (/v1/); mudanças que quebrem compatibilidade saem como /v2/ com a v1 mantida durante a transição, com aviso de no mínimo 90 dias antes do desligamento. Deprecation policy: uma versão ou rota descontinuada passa a responder com os cabeçalhos Deprecation (RFC 9745) e Sunset (RFC 8594), e o aviso é publicado em https://deveserisso.com.br/desenvolvedores/.",
-    "version": "1.1.1",
+    "description": "API pública de leitura do Deveserisso — busca, artigos e categorias de cinema/séries/animes/livros/jogos, em português do Brasil. Sem autenticação e sem custo. Somente leitura, exceto POST /tools/assinar-newsletter, que inscreve um e-mail na newsletter. Rate limit: 60 requisições/min por IP (headers RateLimit-* em toda resposta). Versionamento: a versão vai na URL (/v1/); mudanças que quebrem compatibilidade saem como /v2/ com a v1 mantida durante a transição, com aviso de no mínimo 90 dias antes do desligamento. Deprecation policy: uma versão ou rota descontinuada passa a responder com os cabeçalhos Deprecation (RFC 9745) e Sunset (RFC 8594), e o aviso é publicado em https://deveserisso.com.br/desenvolvedores/.",
+    "version": "1.1.2",
     "contact": {
       "url": "https://deveserisso.com.br/desenvolvedores/"
     }

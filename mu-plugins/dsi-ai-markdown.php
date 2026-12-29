@@ -301,6 +301,14 @@ function dsi_agentmd_send_markdown( WP_Post $post, string $user_agent ): void {
 	if ( function_exists( 'dsi_render_dados_tecnicos_box' ) ) {
 		$html = dsi_insert_before_aval_widget( $html, dsi_render_dados_tecnicos_box( $post->ID ) );
 	}
+	// /o-que-assistir-hoje/ e um app desenhado pelo template, com post_content
+	// vazio: sem isto o .md saia so com o frontmatter.
+	$hoje = $post->post_name === 'o-que-assistir-hoje' && function_exists( 'dsi_hoje_html_inicial' );
+	if ( $hoje ) {
+		$html = dsi_agentmd_hoje_html();
+		// Mesmo prazo da pagina: os cards trocam a meia-noite.
+		do_action( 'litespeed_control_set_ttl', min( 3 * HOUR_IN_SECONDS, max( 60, ( new DateTimeImmutable( 'tomorrow', wp_timezone() ) )->getTimestamp() - time() ) ) );
+	}
 	$body = dsi_agentmd_html_to_markdown( $html );
 	// Bloco do verbete (veredito, tom, onde assistir): tambem sai fora do the_content().
 	if ( function_exists( 'dsi_verbete_do_post' ) ) {
@@ -310,6 +318,9 @@ function dsi_agentmd_send_markdown( WP_Post $post, string $user_agent ): void {
 	$description = get_post_meta( $post->ID, '_yoast_wpseo_metadesc', true );
 	if ( ! $description ) {
 		$description = wp_strip_all_tags( get_the_excerpt( $post ) );
+	}
+	if ( ! $description && $hoje ) {
+		$description = 'Indicações do dia entre as críticas do Deveserisso, e um agente que escolhe pelo que você quer sentir, com quem vai assistir e em qual serviço.';
 	}
 
 	$frontmatter = sprintf(
@@ -328,6 +339,25 @@ function dsi_agentmd_send_markdown( WP_Post $post, string $user_agent ): void {
 	header( 'X-Robots-Tag: noindex' );
 	echo $frontmatter . $body;
 	exit;
+}
+
+/**
+ * Conteudo de /o-que-assistir-hoje/ para a versao .md: como pedir uma
+ * indicacao por maquina, as escolhas do dia (os mesmos cards da pagina, sem
+ * botoes nem imagens) e as materias recentes.
+ */
+function dsi_agentmd_hoje_html(): string {
+	$cards = preg_replace( [ '#<button\b.*?</button>#s', '#<img\b[^>]*>#' ], '', dsi_hoje_html_inicial() );
+
+	$recentes = '';
+	foreach ( get_posts( [ 'category_name' => 'filmes,series', 'numberposts' => 6 ] ) as $p ) {
+		$recentes .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ) ) . '</a></li>';
+	}
+
+	return '<p>Na página, um agente de IA indica o que assistir entre as críticas do site, a partir do que você quer sentir, com quem vai assistir e em qual serviço.</p>'
+		. '<p>Agentes podem pedir o mesmo pelo servidor MCP ' . esc_url( home_url( '/mcp' ) ) . ', ferramenta recomendar_para_hoje.</p>'
+		. $cards
+		. '<h2>Publicado recentemente</h2><ul>' . $recentes . '</ul>';
 }
 
 // Visita normal (sem sufixo .md) a um post/pagina -- so loga se o UA for
