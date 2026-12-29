@@ -59,6 +59,11 @@ $year = date( 'Y' );
                         Facebook
                     </a>
                 </li>
+                <li>
+                    <a href="https://github.com/lpcruz2/deveserisso-site" target="_blank" rel="noopener noreferrer">
+                        GitHub
+                    </a>
+                </li>
             </ul>
         </div>
 

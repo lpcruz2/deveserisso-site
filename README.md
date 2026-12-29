@@ -2,6 +2,18 @@
 
 Tema WordPress filho customizado para [deveserisso.com.br](https://deveserisso.com.br). Portal de cultura pop, filmes, séries e entretenimento com foco em performance, SEO técnico e design responsivo.
 
+## API do Deveserisso, servidor MCP, SDK e CLI
+
+Críticas e listas de filmes, séries, animes, livros e jogos em português do Brasil, abertas para programas e agentes de IA. Sem autenticação. Documentação completa: [deveserisso.com.br/desenvolvedores](https://deveserisso.com.br/desenvolvedores/).
+
+- **Servidor MCP** (Streamable HTTP): `https://deveserisso.com.br/mcp`, com as ferramentas `mostrar_filmografia`, `recomendar_para_hoje` e `assinar_newsletter`
+- **API REST**: [especificação OpenAPI](https://deveserisso.com.br/openapi.json)
+- **SDK e CLI**: pacote [`deveserisso`](https://www.npmjs.com/package/deveserisso) no npm (Node 18+)
+
+```sh
+npx deveserisso buscar matrix
+```
+
 ## Stack
 
 - **WordPress** 6.x com tema pai `cream-magazine`
