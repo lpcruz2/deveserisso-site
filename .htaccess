@@ -6,6 +6,14 @@ RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteRule .* - [E=Cache-Control:no-cache]
 </IfModule>
 # END DSI Markdown sem cache
+# BEGIN DSI CacheLookup (2026-12-29)
+# Sem isto na raiz, o LiteSpeed guarda a pagina e nunca a entrega: toda visita
+# roda PHP e as rajadas viram HTTP 500. Fica fora do bloco do plugin.
+<IfModule LiteSpeed>
+RewriteEngine On
+CacheLookup on
+</IfModule>
+# END DSI CacheLookup
 # BEGIN Really Simple Security Redirect
 <IfModule mod_rewrite.c>
 RewriteEngine on
