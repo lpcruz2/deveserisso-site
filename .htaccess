@@ -12,6 +12,10 @@ RewriteRule .* - [E=Cache-Control:no-cache]
 <IfModule LiteSpeed>
 RewriteEngine On
 CacheLookup on
+# Quem esta logado nao usa nem grava a pagina publica: ela leva o nonce de
+# visitante, e o admin-ajax recusa (403) o envio dos formularios.
+RewriteCond %{HTTP_COOKIE} wordpress_logged_in_ [NC]
+RewriteRule .* - [E=Cache-Control:no-cache]
 </IfModule>
 # END DSI CacheLookup
 # BEGIN Really Simple Security Redirect
