@@ -90,33 +90,34 @@ jobs:
           putenv('DB_PASS=' . getenv('DB_PASS'));
           include 'scripts/fix-encoding.php';
           PHPEOF
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T /tmp/fix-encoding-runner.php "ftp://45.151.121.68/fix-encoding-runner.php"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T /tmp/fix-encoding-runner.php "ftp://srv1530.hstgr.io/fix-encoding-runner.php"
           curl -s https://deveserisso.com.br/fix-encoding-runner.php
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -X "DELE fix-encoding-runner.php" "ftp://45.151.121.68/" || true
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -X "DELE fix-encoding-runner.php" "ftp://srv1530.hstgr.io/" || true
 
       - name: Deploy .htaccess, purge script, llms.txt, robots.txt, AGENTS.md, api-catalog, ai-catalog (gateado por validação)
         env:
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASS: ${{ secrets.FTP_PASS }}
         run: |
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T .htaccess "ftp://45.151.121.68/.htaccess"
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T purge_ls.php "ftp://45.151.121.68/purge_ls.php"
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T dsi-wk.php "ftp://45.151.121.68/dsi-wk.php"
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T llms.txt "ftp://45.151.121.68/llms.txt"
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T robots.txt "ftp://45.151.121.68/robots.txt"
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T AGENTS.md "ftp://45.151.121.68/AGENTS.md"
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs -T ".well-known/api-catalog" "ftp://45.151.121.68/.well-known/api-catalog"
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs -T ".well-known/ai-catalog.json" "ftp://45.151.121.68/.well-known/ai-catalog.json"
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs -T ".well-known/poppy.json" "ftp://45.151.121.68/.well-known/poppy.json"
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs -T ".well-known/agent-skills/index.json" "ftp://45.151.121.68/.well-known/agent-skills/index.json"
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs -T ".well-known/agent-skills/deveserisso-webmcp/SKILL.md" "ftp://45.151.121.68/.well-known/agent-skills/deveserisso-webmcp/SKILL.md"
-          curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T openapi.json "ftp://45.151.121.68/openapi.json"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T .htaccess "ftp://srv1530.hstgr.io/.htaccess"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T purge_ls.php "ftp://srv1530.hstgr.io/purge_ls.php"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T dsi-wk.php "ftp://srv1530.hstgr.io/dsi-wk.php"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T llms.txt "ftp://srv1530.hstgr.io/llms.txt"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T robots.txt "ftp://srv1530.hstgr.io/robots.txt"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T AGENTS.md "ftp://srv1530.hstgr.io/AGENTS.md"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs -T ".well-known/api-catalog" "ftp://srv1530.hstgr.io/.well-known/api-catalog"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs -T ".well-known/ai-catalog.json" "ftp://srv1530.hstgr.io/.well-known/ai-catalog.json"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs -T ".well-known/poppy.json" "ftp://srv1530.hstgr.io/.well-known/poppy.json"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs -T ".well-known/agent-skills/index.json" "ftp://srv1530.hstgr.io/.well-known/agent-skills/index.json"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs -T ".well-known/agent-skills/deveserisso-webmcp/SKILL.md" "ftp://srv1530.hstgr.io/.well-known/agent-skills/deveserisso-webmcp/SKILL.md"
+          curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" -T openapi.json "ftp://srv1530.hstgr.io/openapi.json"
 
       - name: Deploy to staging
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: 45.151.121.68
-          protocol: ftp
+          server: srv1530.hstgr.io
+          protocol: ftps
+          security: strict
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
           server-dir: /staging/wp-content/themes/dsi-magazine/
@@ -139,8 +140,9 @@ jobs:
       - name: Deploy mu-plugins to staging
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: 45.151.121.68
-          protocol: ftp
+          server: srv1530.hstgr.io
+          protocol: ftps
+          security: strict
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
           server-dir: /staging/wp-content/mu-plugins/
@@ -155,8 +157,9 @@ jobs:
       - name: FTP Deploy (produção)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: 45.151.121.68
-          protocol: ftp
+          server: srv1530.hstgr.io
+          protocol: ftps
+          security: strict
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
           server-dir: /blog/wp-content/themes/dsi-magazine/
@@ -169,8 +172,9 @@ jobs:
       - name: Deploy mu-plugins (produção)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: 45.151.121.68
-          protocol: ftp
+          server: srv1530.hstgr.io
+          protocol: ftps
+          security: strict
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
           server-dir: /blog/wp-content/mu-plugins/

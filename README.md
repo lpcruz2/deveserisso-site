@@ -100,8 +100,8 @@ Acompanhe em: **GitHub** → **Actions** → escolha o workflow
 
 ```bash
 # Upload via FTP
-curl --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs \
-  -T arquivo.php "ftp://45.151.121.68/caminho/arquivo.php"
+curl --ssl-reqd --user "$FTP_USER:$FTP_PASS" -Q "CWD /" --ftp-create-dirs \
+  -T arquivo.php "ftp://srv1530.hstgr.io/caminho/arquivo.php"
 
 # Purgar cache
 curl -s "https://deveserisso.com.br/purge_ls.php"
@@ -169,7 +169,7 @@ O tema registra 7 tamanhos automáticos no `functions.php`:
 
 ### Deploy falha no GitHub Actions
 1. Verifique os **Secrets** estão configurados
-2. Teste FTP manualmente: `curl --user "$USER:$PASS" -Q "CWD /" ftp://45.151.121.68`
+2. Teste FTP manualmente: `curl --ssl-reqd --user "$USER:$PASS" -Q "CWD /" ftp://srv1530.hstgr.io`
 3. Veja logs do workflow em GitHub → Actions
 
 ### CSS/JS não atualiza
