@@ -38,3 +38,7 @@ require_once __DIR__ . '/../dsi-magazine/inc/engajamento/repositorio.php';
 // libera o arquivo fora do WordPress.
 define( 'DSI_GONE410_TESTE', true );
 require_once __DIR__ . '/../mu-plugins/dsi-gone-410.php';
+
+// Tabelas e categorias da versao Markdown: funcoes puras, sem WordPress.
+define( 'DSI_AGENTMD_TESTE', true );
+require_once __DIR__ . '/../mu-plugins/dsi-ai-markdown-blocos.php';

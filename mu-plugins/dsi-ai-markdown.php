@@ -23,6 +23,12 @@ function dsi_agentmd_alternate_link(): void {
 		return;
 	}
 
+	if ( is_category() && ! is_paged() ) {
+		$url = rtrim( get_category_link( get_queried_object_id() ), '/' ) . '.md';
+		printf( '<link rel="alternate" type="text/markdown" href="%s">' . "\n", esc_url( $url ) );
+		return;
+	}
+
 	if ( ! is_singular( [ 'post', 'page' ] ) || post_password_required() ) {
 		return;
 	}
@@ -135,6 +141,10 @@ function dsi_agentmd_devolve_rota(): void {
 		return;
 	}
 
+	if ( dsi_agentmd_categoria_do_caminho( $path ) ) {
+		return;
+	}
+
 	$_SERVER['REQUEST_URI']  = '/' . $path . '/';
 	$_SERVER['QUERY_STRING'] = '';
 	unset( $_GET['dsi_markdown'], $_REQUEST['dsi_markdown'] );
@@ -174,6 +184,10 @@ function dsi_agentmd_serve_via_md_suffix(): void {
 
 	$post = get_page_by_path( $path, OBJECT, [ 'post', 'page' ] );
 	if ( ! $post instanceof WP_Post || $post->post_status !== 'publish' ) {
+		$categoria = dsi_agentmd_categoria_do_caminho( $path );
+		if ( $categoria ) {
+			dsi_agentmd_send_categoria_markdown( $categoria );
+		}
 		return;
 	}
 
@@ -191,6 +205,76 @@ function dsi_agentmd_serve_via_md_suffix(): void {
 
 	$user_agent = sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ?? '' );
 	dsi_agentmd_send_markdown( $post, $user_agent );
+}
+
+/**
+ * Categoria cujo endereço é exatamente $path ("filmes" ou "pai/filha").
+ * Confere pelos slugs, sem get_term_link: em plugins_loaded o $wp_rewrite
+ * ainda não existe.
+ */
+function dsi_agentmd_categoria_do_caminho( string $path ): ?WP_Term {
+	if ( ! taxonomy_exists( 'category' ) ) {
+		create_initial_taxonomies();
+	}
+
+	$pai   = 0;
+	$termo = null;
+	foreach ( explode( '/', $path ) as $slug ) {
+		$termo = get_term_by( 'slug', $slug, 'category' );
+		if ( ! $termo instanceof WP_Term || (int) $termo->parent !== $pai ) {
+			return null;
+		}
+		$pai = (int) $termo->term_id;
+	}
+
+	return $termo;
+}
+
+/** /categoria.md -- descrição, subcategorias e as 30 publicações mais recentes. */
+function dsi_agentmd_send_categoria_markdown( WP_Term $categoria ): void {
+	$texto = static fn( string $t ): string => trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $t ), ENT_QUOTES, 'UTF-8' ) ) );
+	$md_de = static fn( string $url ): string => rtrim( $url, '/' ) . '.md';
+
+	$subcategorias = [];
+	foreach ( get_categories( [ 'parent' => $categoria->term_id ] ) as $filha ) {
+		$subcategorias[] = [ 'nome' => $texto( $filha->name ), 'url' => $md_de( get_category_link( $filha ) ) ];
+	}
+
+	$consulta = new WP_Query( [
+		'cat'            => $categoria->term_id,
+		'post_status'    => 'publish',
+		'posts_per_page' => 30,
+		'has_password'   => false,
+	] );
+
+	$posts = [];
+	foreach ( $consulta->posts as $p ) {
+		$posts[] = [
+			'titulo' => $texto( get_the_title( $p ) ),
+			'url'    => $md_de( get_permalink( $p ) ),
+			'data'   => get_the_date( 'Y-m-d', $p ),
+			'resumo' => wp_trim_words( $texto( get_the_excerpt( $p ) ), 30 ),
+		];
+	}
+
+	$body = dsi_agentmd_categoria_markdown( [
+		'nome'          => $texto( $categoria->name ),
+		'url'           => get_category_link( $categoria ),
+		'descricao'     => $texto( $categoria->description ),
+		'total'         => (int) $consulta->found_posts,
+		'subcategorias' => $subcategorias,
+		'posts'         => $posts,
+	] );
+
+	dsi_agentmd_log_request( 0, sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ?? '' ), 'md', null, 200 );
+
+	// A lista muda a cada publicação: no máximo 1 hora em cache.
+	do_action( 'litespeed_control_set_ttl', HOUR_IN_SECONDS );
+	status_header( 200 );
+	header( 'Content-Type: text/markdown; charset=utf-8' );
+	header( 'X-Robots-Tag: noindex' );
+	echo $body;
+	exit;
 }
 
 /**
@@ -701,6 +785,12 @@ function dsi_agentmd_node_to_markdown( DOMNode $node ): string {
 			case 'ol':
 				if ( $child instanceof DOMElement ) {
 					$out .= "\n\n" . dsi_agentmd_list_to_markdown( $child, $tag === 'ol' ) . "\n\n";
+				}
+				break;
+
+			case 'table':
+				if ( $child instanceof DOMElement ) {
+					$out .= "\n\n" . dsi_agentmd_table_to_markdown( $child, 'dsi_agentmd_node_to_markdown' ) . "\n\n";
 				}
 				break;
 
