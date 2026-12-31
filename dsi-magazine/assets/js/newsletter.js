@@ -35,7 +35,7 @@
                     }
                     form.style.display          = 'none';
                     feedback.style.display      = 'block';
-                    feedback.style.color        = '#822c00';
+                    feedback.style.color        = '#c2511d';
                     feedback.textContent        = res.data.message;
                 } else {
                     feedback.style.display      = 'block';
