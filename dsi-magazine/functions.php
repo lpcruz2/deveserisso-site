@@ -745,19 +745,19 @@ add_action( 'wp_enqueue_scripts', function (): void {
 } );
 
 // =============================================================================
-// 21. AVALIAÇÃO (dsi-avaliacoes, mu-plugin externo) — tracking de voto
+// 21. AVALIAÇÃO — caixa "O que você achou?" desligada (2026-12-31)
+// O plugin dsi-avaliacoes (só no servidor) exibia votos sorteados por post.
+// Desligado aqui para dar para reverter pelo Git; os votos gravados ficam no banco.
 // =============================================================================
-add_action( 'wp_enqueue_scripts', function (): void {
-	if ( ! is_singular() ) {
-		return;
+add_action( 'init', function (): void {
+	remove_filter( 'the_content', 'dsi_aval_inject_content' );
+	remove_action( 'wp_enqueue_scripts', 'dsi_aval_enqueue' ); // CSS e JS
+	remove_action( 'wp_head', 'dsi_aval_schema_output' );
+	add_shortcode( 'dsi_avaliacao', '__return_empty_string' );
+	foreach ( [ 'dsi_aval_votar', 'dsi_aval_contar' ] as $acao ) {
+		remove_all_actions( 'wp_ajax_' . $acao );
+		remove_all_actions( 'wp_ajax_nopriv_' . $acao );
 	}
-	wp_enqueue_script(
-		'dsi-aval-tracking',
-		get_stylesheet_directory_uri() . '/assets/js/aval-tracking.js',
-		[],
-		'1.0.0',
-		[ 'strategy' => 'defer', 'in_footer' => true ]
-	);
 } );
 
 // =============================================================================

@@ -44,6 +44,8 @@ $itens          = array_values( array_filter( $itens, fn( array $i ): bool => ! 
 if ( count( $itens ) < 3 ) {
 	return;
 }
+// Os escolhidos continuam sendo os mais parecidos; só a exibição é de A a Z, sem acento pesar na ordem.
+usort( $itens, fn( array $a, array $b ): int => strnatcasecmp( remove_accents( $a['titulo'] ), remove_accents( $b['titulo'] ) ) );
 $excluir = array_map( fn( array $i ): array => [ 'id' => $i['id'], 'fonte' => 'catalogo', 'titulo' => $i['titulo'] ], array_merge( $itens, $dsi_no_verbete ) );
 ?>
 <style>
