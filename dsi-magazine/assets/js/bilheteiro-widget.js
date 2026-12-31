@@ -191,6 +191,9 @@
 			'.dsi-bh-reiniciar,.dsi-bh-expandir{background:none;border:none;color:#e8a83c;font-size:16px;cursor:pointer;' +
 			'line-height:1;margin-right:8px;}' +
 			'.dsi-bh-thread{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;}' +
+			// Alvos do cabecalho (WCAG 2.5.8/2.5.5).
+			'.dsi-bh-cabecalho button{min-width:44px;min-height:44px;}' +
+			'.dsi-bh-cabecalho{padding-block:2px;}' +
 			'.dsi-bh-msg{max-width:85%;padding:8px 11px;border-radius:10px;line-height:1.4;}' +
 			'.dsi-bh-msg--bot{background:#ebe3d2;align-self:flex-start;border-bottom-left-radius:2px;}' +
 			/* Paragrafos das respostas do modelo (2026-10-10). */
@@ -219,7 +222,7 @@
 			   Gemini") -- sempre visivel embaixo do campo de digitar, nao
 			   uma mensagem que soma ao historico. */
 			'.dsi-bh-disclaimer{margin:0;padding:0 10px 8px;font-size:10px;line-height:1.3;' +
-			'color:#8a7f68;text-align:center;}' +
+			'color:#4d4437;text-align:center;}' +
 			'.dsi-bh-filmes{display:flex;flex-direction:column;gap:8px;margin-top:4px;}' +
 			/* Boxes de filme mais altos (2026-09-23, pedido do gestor: "mais
 			   espaco pro texto sobre o filme e ver resenha") -- padding
@@ -452,6 +455,9 @@
 		painel.setAttribute( 'aria-label', 'Chat com o curador' );
 		reiniciarBtn.setAttribute( 'aria-label', reiniciarBtn.title );
 		expandirBtn.setAttribute( 'aria-label', expandirBtn.title );
+		// Mensagem nova e anunciada sem tirar o foco do campo (WCAG 4.1.3).
+		thread.setAttribute( 'role', 'log' );
+		thread.setAttribute( 'aria-label', 'Conversa com o curador' );
 
 		var iniciado        = false;
 		var sessaoId        = gerarSessaoId();

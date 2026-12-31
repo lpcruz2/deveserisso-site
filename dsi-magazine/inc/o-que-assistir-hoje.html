@@ -128,7 +128,7 @@
       .a2-btn--gostei.curtido,.a2-btn--gostei.curtido:hover{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:var(--accent);color:var(--accent)}
       .a2-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
       .a2-tags li{font-size:.78rem;font-weight:700;background:var(--chip);color:var(--chip-ink);padding:4px 10px;border-radius:999px}
-      .a2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:18px}
+      .a2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:18px;margin-top:18px}
       .a2-grid+.a2-row{margin-top:22px}
       .superficie .a2-card--destaque>.a2-row{display:grid;grid-template-columns:1.1fr 1fr;gap:0}
       .a2-card--destaque .a2-img{height:100%;min-height:300px;aspect-ratio:auto}
@@ -187,7 +187,7 @@
       @media (prefers-reduced-motion: reduce){.pensando::before,.entrou{animation:none}html{scroll-behavior:auto}}
 
       /* ---------- recentes ---------- */
-      .article-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:20px}
+      .article-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-top:20px}
       .article{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
       .article:hover{border-color:var(--ink)}
       .article h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.22rem;line-height:1.15;margin:0}
@@ -199,7 +199,7 @@
       .cats small{opacity:.95;font-weight:600}
 
       /* ---------- IA section ---------- */
-      .ia-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+      .ia-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:18px}
       .ia-card{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px;display:flex;flex-direction:column}
       .ia-card h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.4rem;margin:0 0 8px}
       .ia-card p{color:inherit;opacity:.82;font-size:.92rem;margin:0 0 14px;flex:1}

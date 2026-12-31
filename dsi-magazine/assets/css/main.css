@@ -532,3 +532,15 @@ html:not(.dsi-cv-off) .dsi-portal-grid-sec,html:not(.dsi-cv-off) .dsi-portal-ban
 .dsi-masthead__nav{padding-block:3px}
 .dsi-masthead__nav-list>li>a{justify-content:center}
 .dsi-masthead__nav-list .sub-menu a{display:flex;align-items:center;min-height:44px}
+/* === WCAG 2.2 AA (2026-12-31) === */
+/* 1.4.3: contagem das etiquetas */
+.dsi-tag-chip__count{color:#4d4437!important;opacity:1!important}
+/* 1.4.10: sem rolagem lateral a 320 px */
+.dsi-card-row__body{min-width:0;overflow-wrap:anywhere}
+@media(max-width:400px){.dsi-card-row{grid-template-columns:96px minmax(0,1fr)!important;gap:14px!important}.dsi-card-row__thumb{width:96px!important;height:72px!important}}
+/* 1.4.11 e 1.4.3: contorno e texto de exemplo dos campos de comentario (fundo escuro) */
+.dsi-comments__input,.dsi-comments__textarea{border-color:#8a8478}
+.dsi-comments__input:focus,.dsi-comments__textarea:focus{border-color:#e8a83c}
+.dsi-comments__input::placeholder,.dsi-comments__textarea::placeholder{color:#b8b0a0}
+/* 1.4.13: submenu dispensado com Esc */
+.dsi-masthead__nav-list .menu-item-has-children.is-dismissed>.sub-menu{display:none}

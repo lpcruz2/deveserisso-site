@@ -64,11 +64,11 @@ $comment_count = (int) get_comments_number();
             'author' => '<div class="dsi-comments__field-row">'
                 . '<div class="dsi-comments__field">'
                 . '<label for="author" class="dsi-comments__label">Nome <span>*</span></label>'
-                . '<input id="author" name="author" type="text" class="dsi-comments__input" value="' . esc_attr( $commenter['comment_author'] ) . '" required placeholder="Seu nome">'
+                . '<input id="author" name="author" autocomplete="name" type="text" class="dsi-comments__input" value="' . esc_attr( $commenter['comment_author'] ) . '" required placeholder="Seu nome">'
                 . '</div>',
             'email'  => '<div class="dsi-comments__field">'
                 . '<label for="email" class="dsi-comments__label">E-mail <span>*</span></label>'
-                . '<input id="email" name="email" type="email" class="dsi-comments__input" value="' . esc_attr( $commenter['comment_author_email'] ) . '" required placeholder="seu@email.com">'
+                . '<input id="email" name="email" type="email" autocomplete="email" class="dsi-comments__input" value="' . esc_attr( $commenter['comment_author_email'] ) . '" required placeholder="seu@email.com">'
                 . '</div>'
                 . '</div>',
             'url'    => '',

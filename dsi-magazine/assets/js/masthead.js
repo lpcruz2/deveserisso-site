@@ -23,6 +23,28 @@
       });
     });
   });
+  // Submenu do topo: Esc fecha sem precisar tirar o mouse ou o foco (WCAG 1.4.13).
+  // Volta a abrir quando o mouse entra de novo ou o foco sai do item.
+  document.addEventListener('DOMContentLoaded', function () {
+    const pais = document.querySelectorAll('.dsi-masthead__nav-list .menu-item-has-children');
+    pais.forEach(function (pai) {
+      const reabrir = function () { pai.classList.remove('is-dismissed'); };
+      pai.addEventListener('mouseenter', reabrir);
+      pai.addEventListener('focusout', function (e) {
+        if (!pai.contains(e.relatedTarget)) reabrir();
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      pais.forEach(function (pai) {
+        const comFoco = pai.contains(document.activeElement);
+        if (!comFoco && !pai.matches(':hover')) return;
+        if (comFoco) pai.querySelector(':scope > a').focus();
+        pai.classList.add('is-dismissed');
+      });
+    });
+  });
+
   // Submenu do celular: fechado por padrao, abre no botao ao lado do item pai.
   // Os links continuam no HTML (so o CSS esconde), entao nada muda para indexacao.
   document.addEventListener('DOMContentLoaded', function () {
