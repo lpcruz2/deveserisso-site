@@ -18,7 +18,7 @@ add_filter( 'the_content', function ( string $html ): string {
 	$url   = esc_url( home_url( '/filme-serie-bom-assistir-hoje/' ) );
 	$botao = static fn( string $pos ): string =>
 		'<p class="dsi-cta-lista" style="margin:32px 0;text-align:center"><a href="' . $url . '" data-dsi-cta="' . $pos . '" '
-		. 'style="display:inline-block;background:#9c3f14;color:#f4eee2;padding:14px 26px;font-weight:700;border-radius:2px;text-decoration:none">Sem ideia do que ver?</a></p>';
+		. 'style="display:inline-block;background:#822c00;color:#f4eee2;padding:14px 26px;font-weight:700;border-radius:2px;text-decoration:none">Sem ideia do que ver?</a></p>';
 	$corte = $m[0][3][1];
 	return substr( $html, 0, $corte ) . $botao( 'lista_meio' ) . substr( $html, $corte ) . $botao( 'lista_fim' );
 }, 20 );
