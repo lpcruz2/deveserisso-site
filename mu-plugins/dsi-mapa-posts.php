@@ -22,6 +22,19 @@ function dsi_mapa_posts(): string {
 		)
 	);
 
+	// Ordem alfabética sem contar acento nem o artigo inicial: "O Poderoso Chefão" fica no P.
+	$chaves = array();
+	foreach ( $posts as $post ) {
+		$titulo               = strtolower( remove_accents( html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' ) ) );
+		$chaves[ $post->ID ] = preg_replace( '/^(o|a|os|as|um|uma|the)\s+/', '', trim( $titulo ) );
+	}
+	usort(
+		$posts,
+		function ( $x, $y ) use ( $chaves ) {
+			return strnatcmp( $chaves[ $x->ID ], $chaves[ $y->ID ] );
+		}
+	);
+
 	$grupos = array();
 	foreach ( $posts as $post ) {
 		// Matéria marcada como noindex no Yoast fica de fora.
