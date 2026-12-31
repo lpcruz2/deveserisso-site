@@ -545,11 +545,11 @@ html:not(.dsi-cv-off) .dsi-portal-grid-sec,html:not(.dsi-cv-off) .dsi-portal-ban
 /* 1.4.13: submenu dispensado com Esc */
 .dsi-masthead__nav-list .menu-item-has-children.is-dismissed>.sub-menu{display:none}
 
-/* === Listas com faixa de cartazes: seta no resumo e menu flutuante (2026-12-31) === */
-.dsi-lista-topo aside details>summary{list-style:none}
-.dsi-lista-topo aside details>summary::-webkit-details-marker{display:none}
-.dsi-lista-topo aside details>summary::after{content:" \25BE"}
-.dsi-lista-topo aside details[open]>summary::after{content:" \25B4"}
+/* === Seta no resumo (todas as matérias) e menu flutuante (2026-12-31) === */
+body.single-post aside details>summary{list-style:none}
+body.single-post aside details>summary::-webkit-details-marker{display:none}
+body.single-post aside details>summary::after{content:" \25BE"}
+body.single-post aside details[open]>summary::after{content:" \25B4"}
 .dsi-menu-ativo .dsi-toc,.dsi-menu-ativo .dsi-bh-bolha{display:none!important}
 body:has(.dsi-bh-painel.aberto) .dsi-menu{display:none}
 .dsi-menu button{font-family:Manrope,system-ui,sans-serif;cursor:pointer;border:0}
@@ -574,8 +574,8 @@ body:has(.dsi-bh-painel.aberto) .dsi-menu{display:none}
 @media(min-width:769px){
 body.single-post .dsi-toc{display:none!important}
 body.single-post .dsi-single__layout{display:block!important}
-body.single-post #dsi-post-content{max-width:760px;margin-inline:auto}
-body.single-post.dsi-lista-topo #dsi-post-content{max-width:880px}
+body.single-post #dsi-post-content{max-width:960px;margin-inline:auto}
+body.single-post.dsi-lista-topo #dsi-post-content{max-width:1120px}
 .dsi-menu:not([data-aberto=""]) .dsi-menu__fundo{background:rgba(29,26,20,.25)}
 .dsi-menu[data-aberto="indice"] .dsi-menu__folha{left:auto;right:16px;bottom:20px;width:420px;max-height:calc(100vh - 40px);border-radius:20px}
 }

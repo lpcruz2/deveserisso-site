@@ -33,7 +33,11 @@
         .replace(/\s+/g, '-')
         .slice(0, 50)
         .replace(/-+$/, '');
-      el.id = slug || 'secao-' + i;
+      // A caixa de resumo já usa ids como "onde-assistir": id repetido leva o link ao lugar errado.
+      const base = slug || 'secao-' + i;
+      let id = base;
+      for (let n = 2; document.getElementById(id); n++) id = base + '-' + n;
+      el.id = id;
     }
   });
 

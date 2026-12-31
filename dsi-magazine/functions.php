@@ -77,7 +77,7 @@ function dsi_enqueue_scripts(): void {
 			'dsi-post-toc',
 			get_stylesheet_directory_uri() . '/assets/js/post-toc.js',
 			[],
-			'1.0.1',
+			filemtime( get_stylesheet_directory() . '/assets/js/post-toc.js' ),
 			[ 'strategy' => 'defer', 'in_footer' => true ]
 		);
 	}
