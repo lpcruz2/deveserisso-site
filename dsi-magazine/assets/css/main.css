@@ -544,3 +544,36 @@ html:not(.dsi-cv-off) .dsi-portal-grid-sec,html:not(.dsi-cv-off) .dsi-portal-ban
 .dsi-comments__input::placeholder,.dsi-comments__textarea::placeholder{color:#b8b0a0}
 /* 1.4.13: submenu dispensado com Esc */
 .dsi-masthead__nav-list .menu-item-has-children.is-dismissed>.sub-menu{display:none}
+
+/* === Listas com faixa de cartazes: seta no resumo e menu flutuante no celular (2026-12-31) === */
+.dsi-lista-topo aside details>summary{list-style:none}
+.dsi-lista-topo aside details>summary::-webkit-details-marker{display:none}
+.dsi-lista-topo aside details>summary::after{content:" \25BE"}
+.dsi-lista-topo aside details[open]>summary::after{content:" \25B4"}
+.dsi-menu{display:none}
+@media(max-width:768px){
+.dsi-menu{display:block}
+.dsi-menu-ativo .dsi-toc,.dsi-menu-ativo .dsi-bh-bolha{display:none!important}
+body:has(.dsi-bh-painel.aberto) .dsi-menu{display:none}
+.dsi-menu button{font-family:Manrope,system-ui,sans-serif;cursor:pointer;border:0}
+.dsi-menu__bola{position:fixed;right:16px;bottom:20px;z-index:10001;width:56px;height:56px;padding:0;border-radius:14px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22128%22%20fill%3D%22%23c2511d%22%2F%3E%3Cpath%20fill%3D%22%231d1a14%22%20stroke%3D%22%231d1a14%22%20stroke-width%3D%2232%22%20stroke-linejoin%3D%22round%22%20d%3D%22M192%20136%20384%20256%20192%20376Z%22%2F%3E%3C%2Fsvg%3E") center/cover;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.dsi-menu:not([data-aberto=""]) .dsi-menu__bola{background:#822c00;border-radius:50%;color:#fff;font-size:22px}
+.dsi-menu:not([data-aberto=""]) .dsi-menu__bola::after{content:"\2715"}
+.dsi-menu__fundo,.dsi-menu__cartao,.dsi-menu__folha{display:none}
+.dsi-menu:not([data-aberto=""]) .dsi-menu__fundo{display:block;position:fixed;inset:0;z-index:9999;background:rgba(29,26,20,.6)}
+.dsi-menu[data-aberto="opcoes"] .dsi-menu__cartao{display:flex;flex-direction:column;gap:8px;position:fixed;right:16px;bottom:88px;z-index:10000;width:260px;padding:14px;border-radius:20px;background:#f4eee2;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.dsi-menu__titulo{margin:0!important;font:700 12px/1.4 Manrope,system-ui,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:#822c00!important}
+.dsi-menu__opcao{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;background:#fff;color:#1d1a14;font-size:15px;font-weight:600;text-align:left}
+.dsi-menu__opcao[hidden]{display:none}
+.dsi-menu__opcao--curador::before{content:"";flex:none;width:22px;height:22px;margin-right:10px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23822c00%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h16v12H10l-6%205z%22%2F%3E%3C%2Fsvg%3E") center/cover}
+.dsi-menu[data-aberto="indice"] .dsi-menu__bola{display:none}
+.dsi-menu[data-aberto="indice"] .dsi-menu__folha{display:block;position:fixed;left:0;right:0;bottom:0;z-index:10002;max-height:100vh;max-height:100dvh;overflow-y:auto;padding:2px 16px 14px;border-radius:20px 20px 0 0;background:#f4eee2;box-shadow:0 -6px 24px rgba(0,0,0,.3)}
+.dsi-menu__folha .dsi-menu__titulo{margin:9px 0 5px!important}
+.dsi-menu__grade{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.dsi-menu__grade--uma{grid-template-columns:1fr}
+.dsi-menu__grade a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:#fff;color:#1d1a14!important;font:600 14px/1.2 Manrope,system-ui,sans-serif;text-decoration:none!important}
+.dsi-menu__fechar{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:20px;border-radius:999px;background:#822c00;color:#fff;font-size:15px;font-weight:600}
+}
+
+/* Comentários: link longo alargava a página no celular (453 px em tela de 375) */
+.dsi-comment__body{min-width:0;overflow-wrap:anywhere}

@@ -81,7 +81,78 @@ function dsi_enqueue_scripts(): void {
 			[ 'strategy' => 'defer', 'in_footer' => true ]
 		);
 	}
+
+	// Menu flutuante das listas (celular) -- ver seção 3b
+	if ( dsi_eh_lista_topo() ) {
+		wp_enqueue_script(
+			'dsi-menu-lista',
+			get_stylesheet_directory_uri() . '/assets/js/menu-lista.js',
+			[ 'dsi-post-toc' ],
+			filemtime( get_stylesheet_directory() . '/assets/js/menu-lista.js' ),
+			[ 'strategy' => 'defer', 'in_footer' => true ]
+		);
+	}
 }
+
+// =============================================================================
+// 3b. TOPO DAS LISTAS COM FAIXA DE CARTAZES (dsi-top4)
+// =============================================================================
+// Nessas listas o primeiro cartaz aparecia a 3,7 telas do topo no celular. Fica
+// só o primeiro parágrafo antes dos cartazes; os demais parágrafos e a linha de
+// nomes (p.sub) descem para depois da primeira faixa. O texto do post não muda
+// no banco, só a ordem na exibição. O menu flutuante está em menu-lista.js.
+function dsi_eh_lista_topo(): bool {
+	return is_singular( 'post' )
+		&& str_contains( (string) get_post_field( 'post_content', get_queried_object_id() ), 'dsi-top4' );
+}
+
+add_filter( 'body_class', function ( array $classes ): array {
+	if ( dsi_eh_lista_topo() ) {
+		$classes[] = 'dsi-lista-topo';
+	}
+	return $classes;
+} );
+
+function dsi_reordenar_topo_lista( string $html ): string {
+	$inicio = strpos( $html, '<section class="dsi-top4"' );
+	if ( false === $inicio ) {
+		return $html;
+	}
+	$fim = strpos( $html, '</section>', $inicio );
+	if ( false === $fim ) {
+		return $html;
+	}
+	$intro  = substr( $html, 0, $inicio );
+	$secao  = substr( $html, $inicio, $fim + 10 - $inicio );
+	$resto  = substr( $html, $fim + 10 );
+	$depois = '';
+
+	// Linha de nomes da faixa (p.sub)
+	if ( preg_match( '#<p class="sub">.*?</p>#s', $secao, $sub ) ) {
+		$secao  = str_replace( $sub[0], '', $secao );
+		$depois = $sub[0];
+	}
+
+	// Do segundo parágrafo em diante, só quando depois do primeiro há apenas
+	// parágrafos: imagem, lista ou título no meio deixam a abertura como está.
+	$corte = strpos( $intro, '</p>' );
+	if ( false !== $corte ) {
+		$sobra = substr( $intro, $corte + 4 );
+		if ( '' === trim( (string) preg_replace( '#<p[\s>].*?</p>|<!--.*?-->#s', '', $sobra ) ) ) {
+			$intro   = substr( $intro, 0, $corte + 4 ) . "\n";
+			$depois .= $sobra;
+		}
+	}
+
+	return $intro . $secao . $depois . $resto;
+}
+
+add_filter( 'the_content', function ( $content ) {
+	if ( ! in_the_loop() || ! is_main_query() || ! dsi_eh_lista_topo() ) {
+		return $content;
+	}
+	return dsi_reordenar_topo_lista( (string) $content );
+}, 20 );
 
 // =============================================================================
 // 4. PRELOAD das fontes locais (substituem Google Fonts)
