@@ -61,6 +61,17 @@ $svg_search = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" vi
         <span></span><span></span><span></span>
     </button>
     <div class="dsi-mobile-nav" id="dsi-mobile-nav-search" hidden>
+        <!-- Busca mobile -->
+        <div class="dsi-mobile-nav__search">
+            <form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+                <label for="dsi-mobile-search-input" class="screen-reader-text">Buscar no site</label>
+                <input type="search" id="dsi-mobile-search-input" name="s" class="dsi-mobile-nav__search-input"
+                       placeholder="Buscar no site…" autocomplete="off">
+                <button type="submit" class="dsi-mobile-nav__search-btn" aria-label="Buscar">
+                    <?php echo $svg_search; ?>
+                </button>
+            </form>
+        </div>
         <?php echo dsi_masthead_cta( 'mobile' ); // phpcs:ignore WordPress.Security.EscapeOutput -- HTML montado e escapado na funcao ?>
         <?php
         $dsi_mob_args = dsi_nav_menu_args( 'dsi-mobile-nav__list' );
@@ -74,17 +85,6 @@ $svg_search = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" vi
             echo '</ul>';
         }
         ?>
-        <!-- Busca mobile -->
-        <div class="dsi-mobile-nav__search">
-            <form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-                <label for="dsi-mobile-search-input" class="screen-reader-text">Buscar no site</label>
-                <input type="search" id="dsi-mobile-search-input" name="s" class="dsi-mobile-nav__search-input"
-                       placeholder="Buscar no site…" autocomplete="off">
-                <button type="submit" class="dsi-mobile-nav__search-btn" aria-label="Buscar">
-                    <?php echo $svg_search; ?>
-                </button>
-            </form>
-        </div>
     </div>
 
 </header>
