@@ -1,5 +1,5 @@
 /**
- * menu-lista.js — menu flutuante das matérias com índice (só no celular)
+ * menu-lista.js — menu flutuante das matérias com índice
  * Uma bolinha com o play abre "Índice" e "Fale com o curador". O índice é um
  * painel que sobe de baixo, com rótulos curtos, e substitui o índice do topo.
  */
@@ -24,7 +24,12 @@
     if (/^Novidades/i.test(t)) return curto('Novidades', 'lista');
     if ((m = t.match(/mais (vistos|vistas)/i))) return curto('Mais ' + m[1].toLowerCase(), 'lista');
     if (/^(Lista de )?melhores .*por gênero/i.test(t)) return curto('Por gênero', 'lista');
-    if (/^Melhores/i.test(t)) return curto('Melhores', 'lista');
+    // "Melhores comédias na Netflix" vira "Comédias"; "Melhores filmes de ação…" vira "Ação".
+    if (/^Melhores/i.test(t)) {
+      const genero = t.replace(/\s+(na|da) Netflix( no Brasil)?|\s+(no|do) Globoplay|\s+(no|do) (Amazon )?Prime Video/gi, '')
+        .replace(/^Melhores\s+((filmes|séries)\s+(de\s+)?(?=\S))?/i, '');
+      return curto(/^(filmes|séries)?$/i.test(genero) ? 'Melhores' : maiuscula(genero), 'lista');
+    }
     if (/^Originais/i.test(t)) return curto('Originais', 'lista');
     if ((m = t.match(/^Lançamentos.*?(20\d\d)/i))) return curto('Lançamentos ' + m[1], 'lista');
     if ((m = t.match(/^Como encontrar .*?(Netflix|Globoplay|Prime Video)/i))) return curto('Como buscar na ' + m[1], 'ajuda');

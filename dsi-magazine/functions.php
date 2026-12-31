@@ -82,7 +82,7 @@ function dsi_enqueue_scripts(): void {
 		);
 	}
 
-	// Menu flutuante no celular (índice e curador). O script não monta nada em
+	// Menu flutuante (índice e curador). O script não monta nada em
 	// matéria com menos de dois H2: ali fica só o balão do curador.
 	if ( is_singular( 'post' ) ) {
 		wp_enqueue_script(

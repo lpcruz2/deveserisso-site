@@ -335,7 +335,7 @@ html body .dsi-prose .wp-block-details summary{background:#f4eee2!important;back
 .dsi-masthead__search-submit:hover{background:#822c00}
 .dsi-masthead__search-submit svg{width:14px;height:14px}
 /* === Mobile nav: campo de busca === */
-.dsi-mobile-nav__search{padding:16px 20px 24px;border-top:1px solid #bdb29c}
+.dsi-mobile-nav__search{padding:16px 20px;border-bottom:1px solid #bdb29c}
 .dsi-mobile-nav__search form{display:flex;border:1px solid #1d1a14;overflow:hidden}
 .dsi-mobile-nav__search-input{flex:1;border:none;outline:none;padding:13px 14px;font-family:"Manrope",system-ui,sans-serif;font-size:15px;background:#f4eee2;color:#1d1a14;min-width:0}
 .dsi-mobile-nav__search-input::placeholder{color:#4d4437}
@@ -545,14 +545,11 @@ html:not(.dsi-cv-off) .dsi-portal-grid-sec,html:not(.dsi-cv-off) .dsi-portal-ban
 /* 1.4.13: submenu dispensado com Esc */
 .dsi-masthead__nav-list .menu-item-has-children.is-dismissed>.sub-menu{display:none}
 
-/* === Listas com faixa de cartazes: seta no resumo e menu flutuante no celular (2026-12-31) === */
+/* === Listas com faixa de cartazes: seta no resumo e menu flutuante (2026-12-31) === */
 .dsi-lista-topo aside details>summary{list-style:none}
 .dsi-lista-topo aside details>summary::-webkit-details-marker{display:none}
 .dsi-lista-topo aside details>summary::after{content:" \25BE"}
 .dsi-lista-topo aside details[open]>summary::after{content:" \25B4"}
-.dsi-menu{display:none}
-@media(max-width:768px){
-.dsi-menu{display:block}
 .dsi-menu-ativo .dsi-toc,.dsi-menu-ativo .dsi-bh-bolha{display:none!important}
 body:has(.dsi-bh-painel.aberto) .dsi-menu{display:none}
 .dsi-menu button{font-family:Manrope,system-ui,sans-serif;cursor:pointer;border:0}
@@ -573,6 +570,14 @@ body:has(.dsi-bh-painel.aberto) .dsi-menu{display:none}
 .dsi-menu__grade--uma{grid-template-columns:1fr}
 .dsi-menu__grade a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:#fff;color:#1d1a14!important;font:600 14px/1.2 Manrope,system-ui,sans-serif;text-decoration:none!important}
 .dsi-menu__fechar{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:20px;position:sticky;bottom:0;border-radius:999px;background:#822c00;color:#fff;font-size:15px;font-weight:600}
+/* Computador: matéria em uma coluna centralizada, sem índice lateral; o índice abre numa caixa no canto. */
+@media(min-width:769px){
+body.single-post .dsi-toc{display:none!important}
+body.single-post .dsi-single__layout{display:block!important}
+body.single-post #dsi-post-content{max-width:760px;margin-inline:auto}
+body.single-post.dsi-lista-topo #dsi-post-content{max-width:880px}
+.dsi-menu:not([data-aberto=""]) .dsi-menu__fundo{background:rgba(29,26,20,.25)}
+.dsi-menu[data-aberto="indice"] .dsi-menu__folha{left:auto;right:16px;bottom:20px;width:420px;max-height:calc(100vh - 40px);border-radius:20px}
 }
 
 /* Comentários: link longo alargava a página no celular (453 px em tela de 375) */
