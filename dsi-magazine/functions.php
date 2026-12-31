@@ -82,8 +82,9 @@ function dsi_enqueue_scripts(): void {
 		);
 	}
 
-	// Menu flutuante das listas (celular) -- ver seção 3b
-	if ( dsi_eh_lista_topo() ) {
+	// Menu flutuante no celular (índice e curador). O script não monta nada em
+	// matéria com menos de dois H2: ali fica só o balão do curador.
+	if ( is_singular( 'post' ) ) {
 		wp_enqueue_script(
 			'dsi-menu-lista',
 			get_stylesheet_directory_uri() . '/assets/js/menu-lista.js',
@@ -100,7 +101,7 @@ function dsi_enqueue_scripts(): void {
 // Nessas listas o primeiro cartaz aparecia a 3,7 telas do topo no celular. Fica
 // só o primeiro parágrafo antes dos cartazes; os demais parágrafos e a linha de
 // nomes (p.sub) descem para depois da primeira faixa. O texto do post não muda
-// no banco, só a ordem na exibição. O menu flutuante está em menu-lista.js.
+// no banco, só a ordem na exibição.
 function dsi_eh_lista_topo(): bool {
 	return is_singular( 'post' )
 		&& str_contains( (string) get_post_field( 'post_content', get_queried_object_id() ), 'dsi-top4' );

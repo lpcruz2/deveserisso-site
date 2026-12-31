@@ -572,7 +572,7 @@ body:has(.dsi-bh-painel.aberto) .dsi-menu{display:none}
 .dsi-menu__grade{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .dsi-menu__grade--uma{grid-template-columns:1fr}
 .dsi-menu__grade a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:#fff;color:#1d1a14!important;font:600 14px/1.2 Manrope,system-ui,sans-serif;text-decoration:none!important}
-.dsi-menu__fechar{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:20px;border-radius:999px;background:#822c00;color:#fff;font-size:15px;font-weight:600}
+.dsi-menu__fechar{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:20px;position:sticky;bottom:0;border-radius:999px;background:#822c00;color:#fff;font-size:15px;font-weight:600}
 }
 
 /* Comentários: link longo alargava a página no celular (453 px em tela de 375) */

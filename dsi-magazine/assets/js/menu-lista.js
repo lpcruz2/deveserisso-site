@@ -1,5 +1,5 @@
 /**
- * menu-lista.js — menu flutuante das listas com faixa de cartazes (só no celular)
+ * menu-lista.js — menu flutuante das matérias com índice (só no celular)
  * Uma bolinha com o play abre "Índice" e "Fale com o curador". O índice é um
  * painel que sobe de baixo, com rótulos curtos, e substitui o índice do topo.
  */
@@ -11,6 +11,8 @@
   const titulos = Array.from(content.querySelectorAll('h2[id]')); // ids vêm do post-toc.js
   if (titulos.length < 2) return;
 
+  // Rótulos curtos e grupos só nas listas; nas demais matérias o título vai inteiro.
+  const lista = document.body.classList.contains('dsi-lista-topo');
   const maiuscula = s => s.charAt(0).toUpperCase() + s.slice(1);
 
   // ---- Rótulo curto e grupo de cada H2 ----
@@ -18,6 +20,7 @@
     const t = h.textContent.trim();
     const curto = (rotulo, grupo) => ({ alvo: h, rotulo, grupo });
     let m;
+    if (!lista) return curto(t, 'materia');
     if (/^Novidades/i.test(t)) return curto('Novidades', 'lista');
     if ((m = t.match(/mais (vistos|vistas)/i))) return curto('Mais ' + m[1].toLowerCase(), 'lista');
     if (/^(Lista de )?melhores .*por gênero/i.test(t)) return curto('Por gênero', 'lista');
@@ -68,10 +71,10 @@
   folha.setAttribute('role', 'dialog');
   folha.setAttribute('aria-label', 'Índice do artigo');
 
-  [['lista', 'Na lista'], ['generos', tituloGeneros], ['ajuda', 'Ajuda']].forEach(([grupo, nome]) => {
+  [['materia', 'Nesta matéria'], ['lista', 'Na lista'], ['generos', tituloGeneros], ['ajuda', 'Ajuda']].forEach(([grupo, nome]) => {
     const doGrupo = itens.filter(i => i.grupo === grupo);
     if (!doGrupo.length) return;
-    const grade = el('div', 'dsi-menu__grade' + (grupo === 'ajuda' ? ' dsi-menu__grade--uma' : ''));
+    const grade = el('div', 'dsi-menu__grade' + (grupo === 'ajuda' || (grupo === 'materia' && doGrupo.length <= 10) ? ' dsi-menu__grade--uma' : ''));
     doGrupo.forEach(i => {
       const a = el('a', '', i.rotulo);
       a.href = '#' + i.alvo.id;
@@ -81,6 +84,12 @@
         estado('');
         const topo = () => i.alvo.getBoundingClientRect().top + window.scrollY - 80;
         window.scrollTo({ top: topo(), behavior: 'smooth' });
+        // Imagem e vídeo carregando no caminho empurram o título: um acerto só,
+        // cancelado se o leitor tocar na tela antes.
+        const acerto = setTimeout(() => {
+          if (Math.abs(i.alvo.getBoundingClientRect().top - 80) > 8) window.scrollTo({ top: topo(), behavior: 'smooth' });
+        }, 1200);
+        window.addEventListener('touchstart', () => clearTimeout(acerto), { once: true, passive: true });
         if (history.pushState && location.hash !== '#' + i.alvo.id) {
           history.pushState(null, '', '#' + i.alvo.id);
         }
