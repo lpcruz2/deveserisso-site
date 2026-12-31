@@ -72,7 +72,7 @@ $excluir = array_map( fn( array $i ): array => [ 'id' => $i['id'], 'fonte' => 'c
 			<h2 class="dsi-related__heading">Gostou? Veja parecidos</h2>
 			<span class="dsi-rule"></span>
 		</div>
-		<div class="dsi-related__arrows" aria-label="Navegar carrossel">
+		<div class="dsi-related__arrows" role="group" aria-label="Navegar carrossel">
 			<button type="button" class="dsi-related__arrow" id="dsi-par-prev" aria-label="Anterior">←</button>
 			<button type="button" class="dsi-related__arrow" id="dsi-par-next" aria-label="Próximo">→</button>
 		</div>

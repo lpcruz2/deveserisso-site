@@ -445,6 +445,14 @@
 		var form      = raiz.querySelector( '.dsi-bh-form' );
 		var input     = raiz.querySelector( '.dsi-bh-input' );
 
+		// Nome e papel para leitor de tela. Na landing o chat faz parte da pagina,
+		// nos outros lugares e uma janela sobre ela. Os botoes de simbolo precisam
+		// de aria-label: o "title" perde para o proprio caractere.
+		painel.setAttribute( 'role', modoLP ? 'region' : 'dialog' );
+		painel.setAttribute( 'aria-label', 'Chat com o curador' );
+		reiniciarBtn.setAttribute( 'aria-label', reiniciarBtn.title );
+		expandirBtn.setAttribute( 'aria-label', expandirBtn.title );
+
 		var iniciado        = false;
 		var sessaoId        = gerarSessaoId();
 		var estado          = {};
@@ -641,7 +649,10 @@
 			if ( ! modoLP ) input.focus();
 		}
 		function fecharPainel() {
+			// Quem fecha com o teclado volta para o botao que abriu.
+			var devolverFoco = painel.contains( document.activeElement );
 			painel.classList.remove( 'aberto' );
+			if ( devolverFoco ) bolha.focus();
 			bolha.setAttribute( 'aria-expanded', 'false' );
 			limparAjusteTeclado();
 		}

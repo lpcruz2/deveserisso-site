@@ -209,7 +209,7 @@ $related = new WP_Query( [
             <h2 class="dsi-related__heading">Para continuar lendo</h2>
             <span class="dsi-rule"></span>
         </div>
-        <div class="dsi-related__arrows" aria-label="Navegar carrossel">
+        <div class="dsi-related__arrows" role="group" aria-label="Navegar carrossel">
             <button class="dsi-related__arrow" id="dsi-rel-prev" aria-label="Anterior">←</button>
             <button class="dsi-related__arrow" id="dsi-rel-next" aria-label="Próximo">→</button>
         </div>

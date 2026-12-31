@@ -26,6 +26,9 @@ if ( have_posts() ) {
 }
 ?>
 
+<main id="main-content">
+<h1 class="screen-reader-text">Resultados da busca por <?php echo esc_html( $query ); ?></h1>
+
 <!-- Search Hero -->
 <section class="dsi-search-hero" aria-label="Campo de busca">
     <form class="dsi-search-hero__form"
@@ -73,7 +76,7 @@ if ( have_posts() ) {
             </h2>
             <p class="dsi-lead__excerpt"><?php echo dsi_highlight_search( dsi_excerpt( 200, $top_result->ID ) ); ?></p>
             <div class="dsi-lead__byline">
-                <a href="<?php echo esc_url( get_author_posts_url( $top_result->post_author ) ); ?>" class="dsi-lead__avatar">
+                <a href="<?php echo esc_url( get_author_posts_url( $top_result->post_author ) ); ?>" class="dsi-lead__avatar" tabindex="-1" aria-hidden="true">
                     <?php
                     $av = get_avatar( $top_result->post_author, 52, '', '', [ 'class' => 'dsi-lead__avatar-img' ] );
                     if ( $av ) { echo $av; }
@@ -251,5 +254,6 @@ if ( ! empty( $popular_tags ) ) : ?>
 <?php dsi_pagination( [ 'total' => $max_pages ] ); ?>
 
 <?php get_template_part( 'template-parts/newsletter' ); ?>
+</main>
 <?php get_template_part( 'template-parts/footer-content' ); ?>
 <?php get_footer(); ?>

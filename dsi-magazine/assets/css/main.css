@@ -347,6 +347,7 @@ html body .dsi-prose .wp-block-details summary{background:#f4eee2!important;back
 .dsi-contact-form__label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#4d4437}
 .dsi-contact-form__input,.dsi-contact-form__textarea{font-family:"Manrope",system-ui,sans-serif;font-size:16px;color:#1d1a14;background:#f4eee2;border:1px solid #1d1a14;border-radius:4px;padding:14px 16px;outline:none}
 .dsi-contact-form__input:focus,.dsi-contact-form__textarea:focus{border-color:#822c00}
+.dsi-contact-form__input[aria-invalid="true"],.dsi-contact-form__textarea[aria-invalid="true"]{border:2px solid #b00020}
 .dsi-contact-form__textarea{resize:vertical;min-height:140px}
 .dsi-contact-form__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .dsi-contact-form__btn{align-self:flex-start;background-color:#1d1a14;color:#f4eee2;border:none;border-radius:4px;padding:16px 32px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:background-color .15s ease}
