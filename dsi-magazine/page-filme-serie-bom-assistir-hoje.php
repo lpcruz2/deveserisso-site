@@ -30,9 +30,9 @@ $dsi_top_atores = dsi_lp_top_atores();
 .dsi-lp{width:100%;display:flex;flex-direction:column;align-items:center}
 .dsi-lp__inner{width:100%;max-width:560px;box-sizing:border-box;padding:0 20px 64px}
 .dsi-lp__hero{text-align:center;padding:40px 0 28px;display:flex;flex-direction:column;align-items:center;gap:16px}
-.dsi-lp__eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#c2511d}
+.dsi-lp__eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#822c00}
 .dsi-lp__titulo{margin:0;font-family:"DM Serif Display","Times New Roman",serif;font-weight:400;font-size:40px;line-height:1.08;letter-spacing:-0.02em;color:#1d1a14}
-.dsi-lp__titulo em{font-style:italic;color:#c2511d}
+.dsi-lp__titulo em{font-style:italic;color:#822c00}
 .dsi-lp__sub{margin:0;font-size:16px;line-height:1.5;color:#4a4436;max-width:420px}
 #dsi-bh-lp-slot{width:100%;min-height:260px}
 /* Chat renderizado no HTML, visivel antes do bilheteiro-widget.js (defer)
@@ -49,10 +49,10 @@ $dsi_top_atores = dsi_lp_top_atores();
 .dsi-bh-pre-carga .dsi-bh-msg--bot{background:#ebe3d2;align-self:flex-start;border-bottom-left-radius:2px}
 .dsi-bh-pre-carga .dsi-bh-quebra-gelo-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .dsi-bh-pre-carga .dsi-bh-quebra-gelo{background:#ebe3d2;border:1px dashed #a89a7d;border-radius:999px;padding:10px 8px;font:inherit;font-size:14px;font-weight:600;color:#1d1a14;cursor:pointer;text-align:center}
-.dsi-bh-pre-carga .dsi-bh-quebra-gelo.escolhido{background:#c2511d;border-style:solid;border-color:#c2511d;color:#fff}
+.dsi-bh-pre-carga .dsi-bh-quebra-gelo.escolhido{background:#822c00;border-style:solid;border-color:#822c00;color:#fff}
 .dsi-bh-pre-carga .dsi-bh-form{display:flex;gap:8px;padding:12px;border-top:1px solid #bdb29c}
 .dsi-bh-pre-carga .dsi-bh-input{flex:1;padding:10px 12px;border:1px solid #bdb29c;border-radius:6px;font:inherit;font-size:16px;line-height:1.4;resize:none}
-.dsi-bh-pre-carga .dsi-bh-enviar{background:#c2511d;color:#fff;border:none;border-radius:6px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
+.dsi-bh-pre-carga .dsi-bh-enviar{background:#822c00;color:#fff;border:none;border-radius:6px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
 .dsi-bh-pre-carga .dsi-bh-disclaimer{margin:0;padding:0 12px 10px;font-size:11px;line-height:1.3;color:#8a7f68;text-align:center}
 .dsi-lp__como{padding:48px 0 16px;display:flex;flex-direction:column;gap:36px}
 .dsi-lp__como-head{display:flex;flex-direction:column;gap:16px;text-align:center}
@@ -60,11 +60,11 @@ $dsi_top_atores = dsi_lp_top_atores();
 .dsi-lp__como-titulo{margin:0;font-family:"DM Serif Display","Times New Roman",serif;font-weight:400;font-size:26px;line-height:1.3;color:#1d1a14}
 .dsi-lp__como-texto{margin:0;font-size:14px;color:#4a4436;line-height:1.6}
 .dsi-lp__stat{display:flex;align-items:center;justify-content:center;gap:14px}
-.dsi-lp__stat-numero{font-family:"DM Serif Display","Times New Roman",serif;font-size:32px;color:#c2511d}
-.dsi-lp__stat-texto{font-size:13px;color:#6a5f4d;line-height:1.3;max-width:160px}
+.dsi-lp__stat-numero{font-family:"DM Serif Display","Times New Roman",serif;font-size:32px;color:#822c00}
+.dsi-lp__stat-texto{font-size:13px;color:#4d4437;line-height:1.3;max-width:160px}
 .dsi-lp__passos{display:flex;flex-direction:column;gap:28px}
 .dsi-lp__passo{display:flex;gap:18px;align-items:flex-start}
-.dsi-lp__passo-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#c2511d;color:#fff;display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500}
+.dsi-lp__passo-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#822c00;color:#fff;display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500}
 .dsi-lp__passo-corpo{display:flex;flex-direction:column;gap:6px}
 .dsi-lp__passo-titulo{font-weight:700;font-size:15px;color:#1d1a14}
 .dsi-lp__passo-texto{font-size:14px;color:#4a4436;line-height:1.5}
@@ -76,11 +76,11 @@ $dsi_top_atores = dsi_lp_top_atores();
 .dsi-lp__alta-pos{flex-shrink:0;width:26px;font-family:"DM Serif Display","Times New Roman",serif;font-size:28px;line-height:1;color:#1d1a14}
 .dsi-lp__alta-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .dsi-lp__alta-titulo{font-weight:700;font-size:15px;line-height:1.3;color:#1d1a14}
-.dsi-lp__alta-meta{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6a5f4d}
+.dsi-lp__alta-meta{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4d4437}
 .dsi-lp__alta-btn{flex-shrink:0;background:#ebe3d2;border:1px dashed #a89a7d;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:600;color:#1d1a14;cursor:pointer;white-space:nowrap}
 .dsi-lp__alta-btn:hover{background:#e3d9c2}
 .dsi-lp__alta-btn:focus-visible{outline:2px solid #1d1a14;outline-offset:2px}
-.dsi-lp__alta-apoio{margin:0;text-align:center;font-size:13px;line-height:1.5;color:#6a5f4d}
+.dsi-lp__alta-apoio{margin:0;text-align:center;font-size:13px;line-height:1.5;color:#4d4437}
 /* Acima de ~900px o layout de 1 coluna centralizada (pensado pra trafego
    pago via celular) sobrava vazio nas laterais -- vira duas colunas:
    texto + chat lado a lado no hero, texto + passos lado a lado no

@@ -164,10 +164,10 @@
 		style.id = 'dsi-bh-estilos';
 		style.textContent =
 			'.dsi-bh-bolha{position:fixed;right:20px;bottom:20px;z-index:9999;height:52px;' +
-			'border-radius:999px;border:none;background:#c2511d;color:#fff;font-size:14px;font-weight:600;' +
+			'border-radius:999px;border:none;background:#822c00;color:#fff;font-size:14px;font-weight:600;' +
 			'cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);display:flex;align-items:center;' +
 			'justify-content:center;gap:8px;padding:0 18px;font-family:Manrope,system-ui,sans-serif;}' +
-			'.dsi-bh-bolha:hover{background:#a8461a;}' +
+			'.dsi-bh-bolha:hover{background:#5f240a;}' +
 			'.dsi-bh-bolha .dsi-bh-bolha-emoji{font-size:20px;}' +
 			/* .dsi-bh-painel comeca escondido (display:none) -- so o JS mostra,
 			   trocando pra classe .aberto, ao clicar na bolha (achado do gestor
@@ -195,7 +195,7 @@
 			'.dsi-bh-msg--bot{background:#ebe3d2;align-self:flex-start;border-bottom-left-radius:2px;}' +
 			/* Paragrafos das respostas do modelo (2026-10-10). */
 			'.dsi-bh-p{margin:0 0 10px;}.dsi-bh-p:last-child{margin-bottom:0;}' +
-			'.dsi-bh-msg--user{background:#c2511d;color:#fff;align-self:flex-end;border-bottom-right-radius:2px;' +
+			'.dsi-bh-msg--user{background:#822c00;color:#fff;align-self:flex-end;border-bottom-right-radius:2px;' +
 			'white-space:pre-wrap;}' +
 			/* Boxes de indicacao (2026-09-22, pedido do gestor: "os boxes
 			   precisam pegar a tela toda do chat") -- em vez de herdar o
@@ -213,7 +213,7 @@
 			'.dsi-bh-form{display:flex;gap:6px;padding:10px;border-top:1px solid #bdb29c;}' +
 			'.dsi-bh-input{flex:1;padding:8px 10px;border:1px solid #bdb29c;border-radius:6px;font:inherit;' +
 			'line-height:1.4;resize:none;}' +
-			'.dsi-bh-enviar{background:#c2511d;color:#fff;border:none;border-radius:6px;padding:8px 12px;' +
+			'.dsi-bh-enviar{background:#822c00;color:#fff;border:none;border-radius:6px;padding:8px 12px;' +
 			'font-weight:600;cursor:pointer;}' +
 			/* Disclaimer fixo (2026-09-24, pedido do gestor: "tipo do
 			   Gemini") -- sempre visivel embaixo do campo de digitar, nao
@@ -240,7 +240,7 @@
 			   maiores"). */
 			'.dsi-bh-filme-info strong{display:block;font-size:14px;margin-bottom:2px;}' +
 			/* 3 linhas de sinopse (2026-09-23, pedido do gestor), nao mais 2. */
-			'.dsi-bh-filme-info p{margin:0;font-size:13px;color:#6a5f4d;' +
+			'.dsi-bh-filme-info p{margin:0;font-size:13px;color:#4d4437;' +
 			'display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}' +
 			/* Titulos de secao (2026-09-23, pedido do gestor: "Minhas
 			   indicacoes pra voce" antes da lista com resenha, "Voce tambem
@@ -252,15 +252,15 @@
 			/* Texto de apoio (2026-09-23, pedido do gestor) abaixo do
 			   titulo "Minhas indicacoes para voce" -- explica de onde vem a
 			   recomendacao antes da lista de fato. */
-			'.dsi-bh-secao-apoio{margin:0 0 14px;font-size:12px;color:#6a5f4d;}' +
+			'.dsi-bh-secao-apoio{margin:0 0 14px;font-size:12px;color:#4d4437;}' +
 			/* Fonte maior (2026-09-23, pedido do gestor: "precisa ter fonte
 			   maior") -- 12px -> 14px. */
-			'.dsi-bh-sem-resenha-titulo{margin:2px 0 8px;font-size:14px;color:#6a5f4d;font-weight:600;}' +
-			'.dsi-bh-ver-resenha{display:inline-block;margin-top:2px;font-size:12px;font-weight:600;color:#c2511d;}' +
+			'.dsi-bh-sem-resenha-titulo{margin:2px 0 8px;font-size:14px;color:#4d4437;font-weight:600;}' +
+			'.dsi-bh-ver-resenha{display:inline-block;margin-top:2px;font-size:12px;font-weight:600;color:#822c00;}' +
 			/* Link inline do aviso de limite de mensagens (2026-09-24) --
 			   parece texto sublinhado, nao botao de navegador. */
 			'.dsi-bh-link-reiniciar{background:none;border:none;padding:0;margin:0;' +
-			'color:#c2511d;text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;}' +
+			'color:#822c00;text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;}' +
 			/* Avaliacao (2026-09-22, pedido do gestor: "precisam ter mais
 			   espaco pra pessoas verem que eles existem") -- titulo em cima,
 			   botoes numa linha so mas ocupando a largura inteira do box
@@ -281,13 +281,13 @@
 			'.dsi-bh-a2ui-row{display:flex;gap:10px;align-items:flex-start;min-width:0;}' +
 			'.dsi-bh-a2ui-img{width:72px;flex:0 0 72px;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:#ebe3d2;}' +
 			'.dsi-bh-a2ui-h3{font-size:15px;font-weight:700;line-height:1.25;}' +
-			'.dsi-bh-a2ui-caption{font-size:12px;color:#6a5f4d;}' +
+			'.dsi-bh-a2ui-caption{font-size:12px;color:#4d4437;}' +
 			'.dsi-bh-a2ui-body{font-size:14px;line-height:1.4;}' +
 			'.dsi-bh-a2ui-btn{flex:1 1 0;min-width:0;background:#ebe3d2;border:1px dashed #a89a7d;border-radius:999px;padding:10px 8px;' +
 			'font:inherit;font-size:14px;font-weight:600;color:#1d1a14;cursor:pointer;text-align:center;}' +
 			'.dsi-bh-a2ui-btn:hover{background:#e3d9c2;}' +
 			'.dsi-bh-a2ui-col>.dsi-bh-a2ui-btn{flex:0 0 auto;}' +
-			'.dsi-bh-a2ui-btn--primary{background:#9c3f14;border:1px solid #9c3f14;color:#fff;}' +
+			'.dsi-bh-a2ui-btn--primary{background:#822c00;border:1px solid #822c00;color:#fff;}' +
 			'.dsi-bh-a2ui-btn--primary:hover{background:#1d1a14;}' +
 			'.dsi-bh-a2ui-btn[disabled]{opacity:.6;cursor:default;}' +
 			'.dsi-bh-email-form{margin-top:10px;display:grid;gap:8px;}' +

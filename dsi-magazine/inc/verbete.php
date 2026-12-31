@@ -214,5 +214,5 @@ const DSI_VERBETE_CSS = '.dsi-verbete{background:#fff;border-radius:10px;padding
 	. '.dsi-verbete small{display:block;font-size:14px;color:#5d5648}'
 	. '.dsi-prose .dsi-verbete .dsi-verbete__rotulo{margin:18px 0 6px;font-weight:700}'
 	. '.dsi-prose .dsi-verbete .dsi-verbete__parecidos li{margin:0 0 6px}'
-	. '.dsi-prose .dsi-verbete a{color:#9c3f14;text-decoration:underline}'
+	. '.dsi-prose .dsi-verbete a{color:#822c00;text-decoration:underline}'
 	. '@media(max-width:560px){.dsi-verbete{padding:18px 16px}.dsi-verbete dl{grid-template-columns:minmax(0,1fr);gap:2px}.dsi-verbete dd{margin-bottom:10px}}';

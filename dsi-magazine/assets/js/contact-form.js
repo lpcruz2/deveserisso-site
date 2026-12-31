@@ -34,7 +34,7 @@
                 if ( res.success ) {
                     form.style.display     = 'none';
                     feedback.style.display = 'block';
-                    feedback.style.color   = '#c2511d';
+                    feedback.style.color   = '#822c00';
                     feedback.textContent   = res.data.message;
                 } else {
                     feedback.style.display = 'block';
